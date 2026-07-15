@@ -1,0 +1,22 @@
+{
+  "task_id": "ADV-SAVE-001",
+  "objective": "AdvPlatformのセーブデータにバージョン情報構造体を追加し、Naninovelのカスタム状態保存機構を通じてSaveSchemaVersion・GameContentVersion・ScenarioRevision・AdvPlatformVersion・NaninovelVersion・Timestamp・PlayTime・CurrentScenarioId・CurrentLineIndexを永続化できるようにする。",
+  "allowed_paths": [
+    "Assets/AdvPlatform/Runtime/Save/**",
+    "Assets/AdvPlatform/Tests/EditMode/**"
+  ],
+  "forbidden_paths": [
+    "Assets/Vendor/**",
+    "Assets/Game/**"
+  ],
+  "acceptance_criteria": [
+    "Assets/AdvPlatform/Runtime/Save/AdvSaveVersionInfo.cs が存在し、SaveSchemaVersion・GameContentVersion・ScenarioRevision・AdvPlatformVersion・NaninovelVersion・Timestamp・PlayTime・CurrentScenarioId・CurrentLineIndex の全フィールドを持つシリアライズ可能な型として定義されている",
+    "AdvSaveVersionInfo が Naninovel の ISerializableState または IStatefulService に準拠したカスタムスロット保存機構を通じて読み書きされる実装クラスが存在する（Assets/AdvPlatform/Runtime/Save/ 以下）",
+    "SaveSchemaVersion はコード上の定数または static readonly として現在のスキーマ番号（初期値 1）が定義されており、手動で値を書き換えずに済む設計になっている",
+    "Batchmode コンパイルが成功する（Assets/Vendor/ 以下のファイルに変更がない）",
+    "EditMode テストが存在し（Assets/AdvPlatform/Tests/EditMode/ 以下）、AdvSaveVersionInfo のシリアライズ・デシリアライズを JSON ラウンドトリップで検証し、全フィールドが復元されることをアサートする",
+    "EditMode テストが全件パスする",
+    "Assets/Vendor/ 以下のファイルに対する変更が git diff で1件も検出されない"
+  ],
+  "max_attempts": 3
+}
