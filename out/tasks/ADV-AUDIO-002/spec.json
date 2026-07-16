@@ -1,0 +1,24 @@
+{
+  "task_id": "ADV-AUDIO-002",
+  "objective": "AdvPlatform/Runtime/Audio 配下に、ISfxService インターフェースとそのスタブ実装 StubSfxService を作成する。StubSfxService はすべての再生操作をログ出力のみで処理し、CRI や Naninovel オーディオへの依存を持たない。",
+  "allowed_paths": [
+    "Assets/AdvPlatform/Runtime/Audio/**",
+    "Assets/AdvPlatform/Tests/EditMode/Audio/**"
+  ],
+  "forbidden_paths": [
+    "Assets/Vendor/**",
+    "Assets/Game/**"
+  ],
+  "acceptance_criteria": [
+    "Assets/AdvPlatform/Runtime/Audio/ISfxService.cs が存在し、PlaySfx(string cueId)・StopSfx(string cueId)・StopAllSfx() の3メソッドを定義したインターフェースである",
+    "Assets/AdvPlatform/Runtime/Audio/StubSfxService.cs が存在し、ISfxService を実装している",
+    "StubSfxService の各メソッドは Unity の Debug.Log を使いメソッド名と引数を含むメッセージを出力する（例: [StubSfxService] PlaySfx: cueId=explosion）",
+    "StubSfxService は Naninovel・CRIWARE のアセンブリを using・参照しない",
+    "Assets/AdvPlatform/Runtime/Audio/ 以下に AdvPlatform.Runtime.Audio.asmdef が存在し、当該クラスがそのアセンブリに属する",
+    "Assets/AdvPlatform/Tests/EditMode/Audio/StubSfxServiceTests.cs が存在し、PlaySfx・StopSfx・StopAllSfx それぞれを呼び出しても例外が発生しないことを確認する EditMode テストを含む",
+    "Unity がバッチモード (-batchmode) でコンパイルエラーなく通過する",
+    "EditMode テストがすべて Pass する",
+    "Assets/Vendor/ 配下のファイルに一切の変更差分がない"
+  ],
+  "max_attempts": 3
+}
