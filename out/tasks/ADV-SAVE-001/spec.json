@@ -1,0 +1,25 @@
+{
+  "task_id": "ADV-SAVE-001",
+  "objective": "AdvPlatformのセーブデータに、スキーマバージョン情報を保持する最小構造を実装する。将来のマイグレーション入口を確保することが目的であり、Naninovelのセーブ本体を改造せず、カスタム状態保存の拡張ポイントのみを使用する。",
+  "allowed_paths": [
+    "Assets/AdvPlatform/Runtime/Save/**",
+    "Assets/AdvPlatform/Tests/EditMode/Save/**"
+  ],
+  "forbidden_paths": [
+    "Assets/Vendor/**",
+    "Assets/Game/**"
+  ],
+  "acceptance_criteria": [
+    "Assets/AdvPlatform/Runtime/Save/AdvSaveVersionState.cs が存在する",
+    "AdvSaveVersionState が Naninovel の IEngineService を実装せず、Naninovel のカスタム状態保存（StateManager への登録）を使用していることをコードで確認できる",
+    "AdvSaveVersionState が以下のフィールドをすべて持つ: SaveSchemaVersion (string)、GameContentVersion (string)、ScenarioRevision (string)、AdvPlatformVersion (string)、NaninovelVersion (string)、Timestamp (System.DateTime)、PlayTime (System.TimeSpan)、CurrentScenarioId (string)、CurrentLineIndex (int)",
+    "SaveSchemaVersion の初期値が \"1.0.0\" であることをコードまたはテストで確認できる",
+    "EditMode テストが Assets/AdvPlatform/Tests/EditMode/Save/ 以下に存在する",
+    "EditMode テストにて AdvSaveVersionState のインスタンスを生成し、SaveSchemaVersion が \"1.0.0\" であることをアサートするテストが通る",
+    "EditMode テストにて AdvSaveVersionState をシリアライズ→デシリアライズしてもフィールド値が保持されることをアサートするテストが通る",
+    "Assets/Vendor/ 以下のファイルに差分が存在しない",
+    "Batchmode (-batchmode -runTests -testPlatform EditMode) でコンパイルエラーが発生しない",
+    "Batchmode でのEditMode テストがすべて Pass になる"
+  ],
+  "max_attempts": 3
+}
