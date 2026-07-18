@@ -1,4 +1,10 @@
-"""ADV開発AIパイプライン v2: Lead → Worker → 検品 → シニア(差し戻しループ付き)"""
+"""ADV開発AIパイプライン v2: Lead → Worker → 検品 → シニア(差し戻しループ付き)
+
+差し戻しは2方向:
+  実装が悪い → Qwen Workerへ(指摘を同封して書き直し)
+  仕様が悪い → Claude Leadへ(指示書を改訂)
+上限 MAX_ATTEMPTS 回で打ち切り、人間の判断へエスカレーション。
+"""
 import os
 import sys
 import json
@@ -54,6 +60,7 @@ def extract_text(content) -> str:
         part.get("text", "") for part in content if isinstance(part, dict)
     )
 
+# ===== モデル(3社連合) =====
 lead_llm = ChatAnthropic(
     model=os.environ["CLAUDE_LEAD_MODEL"], max_tokens=1024
 ).with_structured_output(TaskSpec, include_raw=True)
@@ -70,10 +77,21 @@ senior_llm = ChatGoogleGenerativeAI(
     max_output_tokens=4096,
 )
 
+# ===== ノード =====
 def claude_lead(state: TaskState) -> dict:
+    print(">> Lead: 指示書を作成中...", flush=True)
+    user_msg = f"次の要件を作業指示書にしてください。\n\n要件: {state['requirement']}"
+    if state["review_text"] and state["status"] == "review_rejected_spec":
+        user_msg = (
+            "あなたが以前作成した作業指示書に、実行不可能または矛盾した受け入れ条件が"
+            "含まれているとシニアから指摘されました。指摘をすべて解消した改訂版を作成してください。\n\n"
+            f"【元の指示書】\n{json.dumps(state['spec'], ensure_ascii=False, indent=2)}\n\n"
+            f"【シニアの指摘】\n{state['review_text']}\n\n"
+            f"【元の要件】{state['requirement']}"
+        )
     result = lead_llm.invoke([
         ("system", SYSTEM_PROMPT),
-        ("user", f"次の要件を作業指示書にしてください。\n\n要件: {state['requirement']}"),
+        ("user", user_msg),
     ])
     usage = result["raw"].usage_metadata
     cost = (usage["input_tokens"] * PRICE_IN_USD
@@ -85,6 +103,7 @@ def claude_lead(state: TaskState) -> dict:
     }
 
 def qwen_worker(state: TaskState) -> dict:
+    print(f">> Qwen: 設計案を執筆中(挑戦{state['attempt_count'] + 1}回目)...", flush=True)
     spec_json = json.dumps(state["spec"], ensure_ascii=False, indent=2)
     feedback = ""
     if state["review_text"]:  # 差し戻しからの再挑戦なら指摘を同封
@@ -108,11 +127,31 @@ def qwen_worker(state: TaskState) -> dict:
         "status": "worker_done",
     }
 
+CLEANUP_CMD = (
+    'powershell -Command "'
+    "Get-Process Unity -ErrorAction SilentlyContinue | Stop-Process -Force; "
+    "Remove-Item -Force 'D:\\Projects\\Iono.V2\\Temp\\UnityLockfile' -ErrorAction SilentlyContinue"
+    '"'
+)
+
 def unity_check(state: TaskState) -> dict:
-    result = subprocess.run(
-        ["ssh", os.environ["WIN_SSH_TARGET"], os.environ["WIN_CHECK_COMMAND"]],
-        capture_output=True, text=True, timeout=1800,
+    print(">> 検品: 前回の残骸を掃除中...", flush=True)
+    subprocess.run(
+        ["ssh", os.environ["WIN_SSH_TARGET"], CLEANUP_CMD],
+        capture_output=True, text=True, timeout=120,
     )
+    print(">> 検品: Windowsで実行中(数分かかります)...", flush=True)
+    try:
+        result = subprocess.run(
+            ["ssh", os.environ["WIN_SSH_TARGET"], os.environ["WIN_CHECK_COMMAND"]],
+            capture_output=True, text=True, timeout=900,
+        )
+    except subprocess.TimeoutExpired:
+        return {
+            "check_passed": False,
+            "check_report": "検品が15分以内に完了しませんでした(タイムアウト)",
+            "status": "check_failed",
+        }
     passed = result.returncode == 0
     return {
         "check_passed": passed,
@@ -121,13 +160,17 @@ def unity_check(state: TaskState) -> dict:
     }
 
 def senior_review(state: TaskState) -> dict:
+    print(">> シニア: レビュー中...", flush=True)
     spec_json = json.dumps(state["spec"], ensure_ascii=False, indent=2)
     resp = senior_llm.invoke(
         "あなたはUnity ADVゲーム開発チームのシニアエンジニアです。\n"
         "以下の作業指示書と、実装担当AIが書いた設計案をレビューしてください。\n"
         "観点: 指示書との整合 / allowed_paths外への言及 / 実在が不確かなAPIの断定 / テスト方針の妥当性。\n"
         "確信が持てない点は推測で断定せず「要確認」として分けること。\n"
-        "最後に必ず「判定: 承認」または「判定: 差し戻し」の1行で締めること。\n\n"
+        "最後に必ず次のいずれか1行で締めること:\n"
+        "「判定: 承認」\n"
+        "「判定: 差し戻し(実装)」…設計案側に問題がある場合\n"
+        "「判定: 差し戻し(仕様)」…指示書の受け入れ条件自体が実行不可能・矛盾している場合\n\n"
         f"【何回目の提出か】{state['attempt_count']}回目\n"
         f"【機械検品の結果】{'合格' if state['check_passed'] else '不合格'}\n\n"
         f"【作業指示書】\n{spec_json}\n\n"
@@ -135,20 +178,29 @@ def senior_review(state: TaskState) -> dict:
     )
     review = extract_text(resp.content)
     approved = "判定: 承認" in review
+    spec_fault = ("差し戻し(仕様)" in review) or ("差し戻し（仕様）" in review)
+    if approved:
+        status = "approved"
+    elif spec_fault:
+        status = "review_rejected_spec"
+    else:
+        status = "review_rejected_impl"
     return {
         "review_text": review,
         "review_approved": approved,
-        "status": "approved" if approved else "review_rejected",
+        "status": status,
     }
 
-# ===== 配線: 差し戻しループ付きコンベア =====
+# ===== 配線: 2方向差し戻しループ付きコンベア =====
 def after_review(state: TaskState) -> str:
-    """シニアの後の審判: 承認→出口 / 差し戻し→再挑戦(上限あり)"""
+    """シニアの後の審判: 承認→出口 / 仕様差し戻し→Lead / 実装差し戻し→Qwen(上限あり)"""
     if state["review_approved"]:
         return "done"
     if state["attempt_count"] >= MAX_ATTEMPTS:
         return "give_up"
-    return "retry"
+    if state["status"] == "review_rejected_spec":
+        return "retry_lead"
+    return "retry_worker"
 
 builder = StateGraph(TaskState)
 builder.add_node("claude_lead", claude_lead)
@@ -162,7 +214,12 @@ builder.add_edge("unity_check", "senior_review")
 builder.add_conditional_edges(
     "senior_review",
     after_review,
-    {"done": END, "give_up": END, "retry": "qwen_worker"},
+    {
+        "done": END,
+        "give_up": END,
+        "retry_worker": "qwen_worker",
+        "retry_lead": "claude_lead",
+    },
 )
 graph = builder.compile()
 
