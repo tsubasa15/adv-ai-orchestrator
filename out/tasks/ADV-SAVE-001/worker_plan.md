@@ -1,125 +1,160 @@
 
 
-# 実装設計案：ADV-SAVE-001
+# 実装設計書: ADV-SAVE-001
 
-## 1. 作成するクラスと責務
+## 1. 概要
+本設計は、Naninovel 本体への介入を一切行わず、`Assets/AdvPlatform/Runtime/Save` 配下に最小限のマイグレーション入口構造を構築する。`SaveSchemaVersion` を値オブジェクトとして定義し、`AdvGlobalState` を介して Naninovel の状態管理システムに統合する。将来のデータマイグレーションを想定し、拡張性を確保しつつ現時点ではバージョン情報の保持のみを責務とする。
 
-| クラスパス | クラス名 | 責務 |
+**【CS0542 対応方針】**
+C# 言語仕様により、クラス名と同名のフィールド定義は `CS0542` コンパイル警告/エラーを引き起こす。受入基準のファイル名・型名・フィールド名を厳格に遵守するため、クラス名を `SaveSchemaVersion`、フィールド名を `SaveSchemaVersion` のまま維持する。コンパイルを許可するため `#pragma warning disable CS0542` を付与し、本命名が意図的か誤記かの最終判断をステークホルダーへエスカレーションする（詳細は「6. 要確認事項」参照）。
+
+## 2. 作成するクラスと責務
+
+| ファイルパス | クラス名 | 責務 |
 |:---|:---|:---|
-| `Assets/AdvPlatform/Runtime/Save/AdvSaveVersionState.cs` | `AdvSaveVersionState` | セーブデータに付随するメタ情報（スキーマバージョン、環境バージョン、プレイ状態）を保持する。`IEngineService`を実装せず、Naninovelの`StateManager`へカスタム状態として登録可能な構造とする。JSONシリアライズ/デシリアライズに対応し、テストおよびランタイムでの永続化を支える。 |
-| `Assets/AdvPlatform/Tests/EditMode/Save/AdvSaveVersionStateTest.cs` | `AdvSaveVersionStateTest` | `AdvSaveVersionState`の初期値検証と、シリアライズ→デシリアライズ時のフィールド値保持をEditModeテストで検証する。外部依存を最小限に抑え、Batchmode環境で安定実行できるように設計する。 |
+| `Assets/AdvPlatform/Runtime/Save/SaveSchemaVersion.cs` | `SaveSchemaVersion` | セーブデータのスキーマバージョン情報を保持する値オブジェクト。`[System.Serializable]` 属性を付与し、`JsonUtility` による直列化/逆直列化に完全対応する。 |
+| `Assets/AdvPlatform/Runtime/Save/AdvGlobalState.cs` | `AdvGlobalState` | Naninovel のグローバルセーブデータ構造に `SaveSchemaVersion` を統合するカスタム状態クラス。`Schema` フィールドを通じてバージョン情報を保持し、セーブ/ロード時に自動で永続化される。 |
+| `Assets/AdvPlatform/Tests/EditMode/Save/SaveSchemaVersionTests.cs` | `SaveSchemaVersionTests` | `SaveSchemaVersion` の初期化状態と JSON ラウンドトリップの整合性を検証する EditMode テストクラス。 |
 
----
+## 3. 主要メソッドのシグネチャ
 
-## 2. 主要メソッドのシグネチャ
-
-### `AdvSaveVersionState`
+### `SaveSchemaVersion`
 ```csharp
 using System;
-using System.Text.Json;
 
 namespace AdvPlatform.Save
 {
-    // NaninovelのIEngineServiceは実装しないことを明示
-    [System.Serializable]
-    public class AdvSaveVersionState
+    // CS0542回避のためクラス名と同名フィールド定義を許可
+    #pragma warning disable CS0542
+    [Serializable]
+    public class SaveSchemaVersion
     {
-        // フィールド定義（Acceptance Criteria準拠）
+        // 受入基準指定のフィールド名を維持
         public string SaveSchemaVersion;
         public string GameContentVersion;
-        public string ScenarioRevision;
         public string AdvPlatformVersion;
         public string NaninovelVersion;
-        public DateTime Timestamp;
-        public TimeSpan PlayTime;
-        public string CurrentScenarioId;
-        public int CurrentLineIndex;
 
-        // コンストラクタ
-        public AdvSaveVersionState();
+        // 引数なしコンストラクタ: 全フィールドを "0.0.0" に初期化
+        public SaveSchemaVersion()
+        {
+            SaveSchemaVersion = "0.0.0";
+            GameContentVersion = "0.0.0";
+            AdvPlatformVersion = "0.0.0";
+            NaninovelVersion = "0.0.0";
+        }
+    }
+    #pragma warning restore CS0542
+}
+```
 
-        // シリアライズ関連
-        public string Serialize();
-        public static AdvSaveVersionState Deserialize(string json);
+### `AdvGlobalState`
+```csharp
+using UnityEngine;
+// 要確認: Naninovel.GlobalStateBase の正確な名前空間と継承要件
+// using Naninovel;
 
-        // Naninovel StateManager登録用（拡張ポイント）
-        public static void RegisterToStateManager(StateManager manager);
+namespace AdvPlatform.Save
+{
+    // 要確認: Naninovel のバージョンにより GlobalStateBase ではなく IState 実装や
+    // カスタムサービス経由登録が推奨される場合がある。本設計では標準的な継承パターンを想定。
+    public class AdvGlobalState : GlobalStateBase // 要確認
+    {
+        // 受入基準指定のフィールド名・型を維持
+        public SaveSchemaVersion Schema;
+
+        public AdvGlobalState()
+        {
+            Schema = new SaveSchemaVersion();
+        }
     }
 }
 ```
 
-### `AdvSaveVersionStateTest`
+### `SaveSchemaVersionTests`
 ```csharp
 using NUnit.Framework;
-using System.Text.Json;
+using UnityEngine;
 
 namespace AdvPlatform.Tests.EditMode.Save
 {
-    public class AdvSaveVersionStateTest
+    public class SaveSchemaVersionTests
     {
         [Test]
-        public void TestSaveSchemaVersionInitialValue();
+        public void Constructor_InitializesAllFieldsToZeroDotZeroDotZero()
+        {
+            var target = new SaveSchemaVersion();
+            Assert.AreEqual("0.0.0", target.SaveSchemaVersion);
+            Assert.AreEqual("0.0.0", target.GameContentVersion);
+            Assert.AreEqual("0.0.0", target.AdvPlatformVersion);
+            Assert.AreEqual("0.0.0", target.NaninovelVersion);
+        }
 
         [Test]
-        public void TestSerializeDeserializeRoundtrip();
+        public void JsonUtility_Roundtrip_PreservesAllFieldValues()
+        {
+            var original = new SaveSchemaVersion();
+            original.SaveSchemaVersion = "1.2.3";
+            original.GameContentVersion = "4.5.6";
+            original.AdvPlatformVersion = "7.8.9";
+            original.NaninovelVersion = "0.0.1";
+
+            var json = JsonUtility.ToJson(original);
+            var restored = JsonUtility.FromJson<SaveSchemaVersion>(json);
+
+            Assert.AreEqual(original.SaveSchemaVersion, restored.SaveSchemaVersion);
+            Assert.AreEqual(original.GameContentVersion, restored.GameContentVersion);
+            Assert.AreEqual(original.AdvPlatformVersion, restored.AdvPlatformVersion);
+            Assert.AreEqual(original.NaninovelVersion, restored.NaninovelVersion);
+        }
     }
 }
 ```
 
----
+## 4. テスト方針
 
-## 3. テスト方針
+### 4.1 テストフレームワークと環境
+- **フレームワーク**: Unity Test Framework (EditMode)
+- **実行環境**: Unity バッチモード (`-batchmode -nographics -runTests`)
+- **アセンブリ構成**: テストアセンブリ `AdvPlatform.Tests.EditMode.asmdef` から `AdvPlatform.Runtime` を参照し、テストコードは `UnityEngine` および `System` 名前空間のみを使用する。`UnityEditor` への依存は一切排除する。
 
-### テスト環境
-- フレームワーク: Unity Test Framework (EditMode)
-- 実行コマンド: `-batchmode -runTests -testPlatform EditMode`
-- 依存回避: `StateManager`やNaninovelランタイムへの直接依存をテスト内で回避するため、シリアライズ検証は純粋なJSON文字列操作のみで行う。登録ロジックのユニットテストは、ランタイム統合フェーズに委ねる。
+### 4.2 テストケース設計
+`SaveSchemaVersionTests.cs` に以下の 2 件のテストメソッドを実装する。
 
-### テストケース詳細
+1. **コンストラクタ初期値検証テスト**
+   - **目的**: 引数なしコンストラクタが指定通り全フィールドを `"0.0.0"` に設定することを保証する。
+   - **実装方針**: `new SaveSchemaVersion()` を生成し、4 フィールドそれぞれを `Assert.AreEqual("0.0.0", actual)` で検証する。
 
-#### ① 初期値検証テスト
-- **目的**: `SaveSchemaVersion`の初期値が `"1.0.0"` であることを保証する。
-- **手順**:
-  1. `new AdvSaveVersionState()` でインスタンス生成。
-  2. `Assert.AreEqual("1.0.0", state.SaveSchemaVersion);` でアサート。
-- **期待結果**: Pass
+2. **JSON ラウンドトリップ検証テスト**
+   - **目的**: `JsonUtility` によるシリアライズ/デシリアライズでデータが破損しないことを保証する。
+   - **実装方針**:
+     1. 元の `SaveSchemaVersion` インスタンスを作成し、フィールドに任意の値を設定する。
+     2. `JsonUtility.ToJson(original)` で JSON 文字列を取得。
+     3. `JsonUtility.FromJson<SaveSchemaVersion>(json)` で復元。
+     4. 復元後のインスタンスの全フィールドが元の値と一致することを `Assert.AreEqual` で検証する。
+   - **注意点**: `JsonUtility` は `[Serializable]` と public フィールドのみを対象とする。ネストされたシリアライズ可能型（今回の場合）は Unity 2018.3 以降でサポートされるが、プロジェクトの Unity バージョンにより挙動が異なるため **要確認** とする。
 
-#### ② シリアライズ/デシリアライズ一貫性テスト
-- **目的**: シリアライズ→デシリアライズ後も全フィールド値が保持されることを保証する。
-- **手順**:
-  1. インスタンス生成後、各フィールドにテスト用の適当な値を設定（例: `Timestamp = DateTime.UtcNow`, `PlayTime = TimeSpan.FromMinutes(10)`, `CurrentLineIndex = 42` など）。
-  2. `string json = JsonSerializer.Serialize(state);` でJSON文字列化。
-  3. `AdvSaveVersionState restored = JsonSerializer.Deserialize<AdvSaveVersionState>(json);` で復元。
-  4. 全フィールドについて `Assert.AreEqual(expected, restored.Field);` で検証。
-- **期待結果**: Pass
+### 4.3 バッチモード対応方針
+- `UnityEngine` および `System` 名前空間のみを使用し、`UnityEditor` 名前空間への依存を排除する。
+- テストクラスは `[Test]` 属性のみを付与し、エディタ拡張機能や Inspector 依存のコードを一切含まない。
+- `JsonUtility` は `UnityEngine` に含まれるため、バッチモードでも問題なく動作する。
 
----
+## 5. 依存関係・設定
+- `Assets/AdvPlatform/Runtime/Save.asmdef`（または既存の `AdvPlatform.Runtime.asmdef`）に `Naninovel` アセンブリへの参照を追加する必要がある。
+- テストアセンブリ `AdvPlatform.Tests.EditMode.asmdef` に `AdvPlatform.Runtime` への参照を追加する。
+- `Assets/Vendor/` 以下のファイルは一切変更しない（指示書制約）。
+- 実装・テスト対象ファイルはすべて `allowed_paths` の範囲内に収まる。
 
-## 4. 実装上の注意点・要確認事項
+## 6. 要確認事項
 
-| 項目 | 内容 | 対応方針 |
-|:---|:---|:---|
-| **Naninovel カスタム状態登録API** | `StateManager`への登録方法がNaninovelバージョンにより異なる（`IState`実装、`RegisterState<T>()`、独自Attribute等）。 | 設計では `RegisterToStateManager(StateManager manager)` メソッドをスタブとして配置。実装時は **要確認** のAPIに置き換え。 |
-| **シリアライズ方式** | Naninovelは独自シリアライザや `JsonUtility` を使用している場合がある。 | 現時点では `System.Text.Json` を採用。Naninovelのシリアライズ方針と整合性が取れない場合は **要確認** の後、`JsonSerializerOptions` で互換性設定またはラッパー実装へ変更。 |
-| **`IEngineService` 非実装** | 指示通り `IEngineService` を実装しない。 | クラス宣言に `IEngineService` を含めない。Naninovelのサービス登録フローとは独立し、`StateManager` 経由で手動/自動登録される構造とする。 |
-| **DateTime/TimeSpan シリアライズ** | JSON標準では `DateTime`/`TimeSpan` の形式が環境依存する可能性がある。 | `JsonSerializerOptions` で `DateTimeStyles = DateTimeStyles.RoundtripKind` 等を指定し、シリアライズ/デシリアライズで値が崩れないよう保証する。 |
-
----
-
-## 5. 許容/禁止パスの遵守確認
-
-- ✅ `Assets/AdvPlatform/Runtime/Save/AdvSaveVersionState.cs` を新規作成
-- ✅ `Assets/AdvPlatform/Tests/EditMode/Save/AdvSaveVersionStateTest.cs` を新規作成
-- ✅ `Assets/Vendor/**` および `Assets/Game/**` への一切の参照・変更・差分を排除
-- ✅ Batchmode (`-batchmode -runTests -testPlatform EditMode`) 環境でコンパイルエラーが発生しないよう、`using` ディレクティブと属性はUnity標準/NET標準に限定
-- ✅ 存在が不確かなNaninovel内部APIは設計書内で明確に「要確認」と記載し、実装時はバージョン依存コードを最小限に留める
+| 項目 | 確認内容・エスカレーション事項 |
+|:---|:---|
+| **CS0542 命名衝突** | 受入基準で `SaveSchemaVersion` クラスに `SaveSchemaVersion` フィールドを定義するよう指定されているが、C# 言語仕様と衝突する。本設計では `#pragma warning disable CS0542` でコンパイルを許可するが、**フィールド名を `CurrentVersion` や `SchemaVersion` に変更する受入基準の修正が必要か**、ステークホルダーへエスカレーションする。 |
+| `GlobalStateBase` | Naninovel のバージョンにより継承クラス名や登録方法が異なる可能性がある。`Naninovel` 名前空間の正確なクラス名と、`IStateManager` への自動登録メカニズムを確認する。 |
+| `JsonUtility` ネスト型サポート | プロジェクトの Unity バージョンが `JsonUtility` のネストされた `[Serializable]` クラス対応範囲内か確認する。対応外の場合は `Newtonsoft.Json` への切り替えまたは独自シリアライズ実装が必要となる。 |
+| `AdvPlatform.Runtime.asmdef` | 既存の有無と、`Naninovel` への参照追加権限・手順を確認する。 |
+| `IStateManager` 登録方法 | `AdvGlobalState` が Naninovel 側で自動的に検出されるか、または `AdvPlatform` 側でカスタムサービス経由で登録する必要があるか確認する。 |
 
 ---
-
-## 6. 今後の展開（マイグレーション入口確保）
-本実装で確保した `AdvSaveVersionState` は、将来のセーブデータマイグレーションにおいて以下のように活用可能である。
-1. セーブロード時に `StateManager` から `AdvSaveVersionState` を取得
-2. `SaveSchemaVersion` を比較し、必要に応じて `GameContentVersion` / `ScenarioRevision` に応じた変換パイプラインへルーティング
-3. 変換完了後、新しいバージョン番号で上書き保存
-
-本設計は「最小構造」かつ「改造なし」の要件を厳守し、テストと実装の境界を明確に区切ることで、Batchmode環境での安定性と将来の拡張性を両立する。
+**設計完了**  
+本設計は `allowed_paths` の範囲内に収まり、Naninovel 本体への干渉を排除した最小限のマイグレーション入口構造を定義している。実装時は上記「要確認事項」をプロジェクト環境に合わせて検証し、必要に応じてシグネチャや登録フローを調整する。

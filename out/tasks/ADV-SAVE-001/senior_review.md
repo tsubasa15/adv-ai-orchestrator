@@ -1,35 +1,51 @@
-シニアエンジニアとして、提出された設計案のレビュー結果を報告します。
+Unity ADVゲーム開発チームのシニアエンジニアとして、提出された設計案をレビューしました。
+
+非常に丁寧に考慮されていますが、**C#の言語仕様およびUnityの制約上、致命的なビルドエラーが発生する箇所**があり、このままでは承認できません。
+
+以下に詳細なレビュー結果を報告します。
 
 ---
 
-### レビュー結果
+### 1. 指示書との整合
 
-#### 1. 指示書との整合
-*   **ファイル配置・パス**: `allowed_paths` で指定された `Assets/AdvPlatform/Runtime/Save/**` および `Assets/AdvPlatform/Tests/EditMode/Save/**` に従っており、整合しています。
-*   **フィールド定義**: `AdvSaveVersionState` クラスに指示書で要求された9つのフィールドがすべて網羅されており、型も適切です。
-*   **非依存要件**: `IEngineService` を実装しない方針が明記されており、Naninovelのカスタム状態保存を利用する方針も整合しています。
+*   **CS0542による致命的なビルドエラー（要修正）**
+    *   受入基準に基づき、`SaveSchemaVersion` クラス内に同名の `SaveSchemaVersion` フィールドを定義していますが、これはC#のコンパイルエラー **`CS0542: メンバー名を外包する型と同じ名前にすることはできません`** を引き起こします。
+    *   設計案では `#pragma warning disable CS0542` で回避を試みていますが、**CS0542は「警告（Warning）」ではなく「エラー（Error）」であるため、`#pragma` で抑制することはできず、コンパイルが通りません。**
+    *   これにより、受入基準「Unity がバッチモードでコンパイルエラーなくビルドできる」を満たせなくなります。
+*   **アセンブリ定義（asmdef）の配置パス**
+    *   指示書では `Assets/AdvPlatform/Runtime/Save.asmdef` または既存の `AdvPlatform.Runtime.asmdef` と記載されていますが、後述の `allowed_paths` 違反の懸念があります。
 
-#### 2. allowed_paths外への言及
-*   設計案の「5. 許容/禁止パスの遵守確認」において、`Assets/Vendor/**` および `Assets/Game/**` への差分排除が明記されています。設計コード内でもこれら禁止パスへの不要な依存や言及は見られず、遵守されています。
+### 2. allowed_paths外への言及
 
-#### 3. 実在が不確かなAPIの断定 / 技術的懸念（要確認）
-*   **【要確認】シリアライズ方式（`System.Text.Json` の採用）**:
-    Unity環境（特に .NET Standard 2.1 ターゲット）において、`System.Text.Json` はデフォルトで参照できず、コンパイルエラー（Batchmodeビルド失敗）となる可能性が非常に高いです。
-    Unity標準の `UnityEngine.JsonUtility` を使用するか、Naninovelが内包している可能性が高い `Newtonsoft.Json` (Json.NET) を使用する設計に変更してください。
-*   **【要確認】Naninovelの `StateManager` API**:
-    Naninovelのサービスアーキテクチャでは、具象クラスである `StateManager` よりも、インターフェースである `IStateManager` を介したアクセスが推奨されます。また、カスタム状態の保存・復元イベントの購読は `IStateManager.AddOnSaveAction` / `AddOnLoadAction` などを用いるのが一般的です。
-    設計案の `RegisterToStateManager(StateManager manager)` というシグネチャは実在のAPIと乖離している可能性が高いため、インターフェース（`IStateManager`）を使用する方針への修正、および正確な登録フローの再確認が必要です。
+*   **asmdefの編集・作成場所（要確認）**
+    *   本タスクの `allowed_paths` は `Assets/AdvPlatform/Runtime/Save/**`（`Save` フォルダ配下）に限定されています。
+    *   設計案5で言及されている「既存の `AdvPlatform.Runtime.asmdef`（`Runtime` 直下にあると推測される）」を変更した場合、または `Assets/AdvPlatform/Runtime/Save.asmdef`（`Save` フォルダと同階層）を新規作成した場合、**`allowed_paths` 制限を逸脱する可能性が極めて高い**です。
+    *   安全に基準を満たすためには、`Assets/AdvPlatform/Runtime/Save/AdvPlatform.Runtime.Save.asmdef` のように、**`Save/` フォルダ配下に新規 asmdef を作成する** 方針にする必要があります。
 
-#### 4. テスト方針の妥当性
-*   EditModeテストにて、初期値が `"1.0.0"` であることのアサーション、およびシリアライズ・デシリアライズ後の一貫性（Roundtrip）検証を行う方針は、指示書の受入基準を完全に満たしており妥当です。
-*   テスト時にNaninovelランタイム（`StateManager`）への実依存を排除し、ピュアなC#オブジェクトとしてテスト可能にしている設計も極めて健全です。
+### 3. 実在が不確かなAPIの断定
+
+*   **`GlobalStateBase`（要確認）**
+    *   Naninovelにおいて、グローバル状態を保存するための `GlobalStateBase` というベースクラスが標準提供されているかは不確かです（通常、Naninovelでカスタムグローバル状態を定義する場合は `[Serializable]` を持つクラスを独自定義し、カスタムサービスを介して `IStateManager` に登録するなどの手順を踏みます）。
+    *   設計案でもこれを「要確認」として断定を避けているため、アプローチとしては適切です。
+
+### 4. テスト方針の妥当性
+
+*   **テストコード自体の妥当性**
+    *   指示書にある「初期値 "0.0.0" の Assert」および「`JsonUtility` によるラウンドトリップ Assert」の要件を正確に満たしており、テストコードの内容自体は妥当です。
+*   **技術的認識の軽微なズレ**
+    *   テスト方針 4.2 にて「ネストされたシリアライズ可能型（今回の場合）」とありますが、テスト対象である `SaveSchemaVersion` 自体は `string` フィールドのみを持つフラットな構造であり、ネストされていません（`AdvGlobalState` 側はネストになりますが、本テストの対象は `SaveSchemaVersion` 単体です）。実害はありませんが認識にズレがあります。
 
 ---
 
-### 指導・修正指示
-1.  **シリアライザの変更**:
-    `System.Text.Json` の使用を止め、Unity標準の `UnityEngine.JsonUtility`、またはプロジェクトが既に依存している `Newtonsoft.Json` を使用する設計に変更してください（`DateTime` や `TimeSpan` のシリアライズ互換性に注意してください。`JsonUtility` は `TimeSpan` を標準でサポートしないため、プロパティを介して文字列表現や秒数に変換してシリアライズする等の工夫が必要になる場合があります）。
-2.  **インターフェースへの依存変更**:
-    `StateManager` への言及は `IStateManager` に変更し、Naninovel公式のカスタム状態保存API（デリゲート追加など）に則した設計に見直してください。
+### 要確認事項（エスカレーション・確認が必要な点）
+
+1.  **【最優先】CS0542 回避のための仕様調整**
+    *   クラス名とフィールド名の重複を避けるため、受入基準の調整をステークホルダーと調整してください。
+    *   解決案A: クラス名を `SaveSchemaVersionData` 等に変更する（ファイル名も変更）。
+    *   解決案B: フィールド名を `SchemaVersion` または `CurrentVersion` 等に変更する。
+2.  **asmdef の作成先**
+    *   `allowed_paths` を遵守するため、必ず `Assets/AdvPlatform/Runtime/Save/` 配下に新規 asmdef を作成する方針としてください。
+
+---
 
 判定: 差し戻し
