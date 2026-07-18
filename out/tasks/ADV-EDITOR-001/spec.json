@@ -1,0 +1,23 @@
+{
+  "task_id": "ADV-EDITOR-001",
+  "objective": "AdvPlatformのバージョン情報をUnity Editorのメニューから確認できるデバッグ用Editor拡張を追加する。AdvPlatform/Editor/以下に実装し、Vendor領域・Game領域には一切触れない。",
+  "allowed_paths": [
+    "Assets/AdvPlatform/Editor/**",
+    "Assets/AdvPlatform/Tests/EditMode/**"
+  ],
+  "forbidden_paths": [
+    "Assets/Vendor/**",
+    "Assets/Game/**",
+    "Assets/AdvPlatform/Runtime/**"
+  ],
+  "acceptance_criteria": [
+    "Unity Editorのメニューバーに「AdvPlatform」メニューが追加されており、その中に「Show Version Info」または同等の項目が存在する",
+    "メニュー項目を実行すると、AdvPlatformVersion・NaninovelVersion・Unityバージョンの3項目以上をログ出力またはEditorUtility.DisplayDialogで表示する",
+    "AdvPlatformVersionの値はスクリプト内定数またはScriptableObjectで一元管理されており、文字列リテラルの直書きが分散していない",
+    "Unity -batchmode でコンパイルが成功する（Compile Check通過）",
+    "EditModeテストが1件以上存在し、バージョン文字列がnullでも空でもないことを検証している",
+    "EditModeテストが全件通過する",
+    "Assets/Vendor/ 以下のファイルに差分が生じていない（Forbidden Diff Check通過）"
+  ],
+  "max_attempts": 3
+}
