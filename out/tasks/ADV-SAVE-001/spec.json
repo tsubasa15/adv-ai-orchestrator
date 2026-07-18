@@ -1,6 +1,6 @@
 {
   "task_id": "ADV-SAVE-001",
-  "objective": "セーブデータにスキーマバージョン情報を保持するための値オブジェクト `SaveSchemaVersion` と、それを格納するカスタム状態クラス `AdvGlobalState` を AdvPlatform/Runtime/Save に実装する。将来のマイグレーション入口となる最小限の構造のみを作り、Naninovel本体には変更を加えない。",
+  "objective": "セーブデータにスキーマバージョン情報を保持するための最小構造を実装する。将来のマイグレーション入口となる SaveSchemaInfo クラスと、それを Naninovel のカスタム状態として登録するサービスを AdvPlatform 内に追加する。Naninovel 本体は変更しない。",
   "allowed_paths": [
     "Assets/AdvPlatform/Runtime/Save/**",
     "Assets/AdvPlatform/Tests/EditMode/Save/**"
@@ -10,20 +10,14 @@
     "Assets/Game/**"
   ],
   "acceptance_criteria": [
-    "Assets/AdvPlatform/Runtime/Save/SaveSchemaVersion.cs が存在する",
-    "SaveSchemaVersion は SaveSchemaVersion、GameContentVersion、AdvPlatformVersion、NaninovelVersion の4フィールドを string 型で持つ",
-    "SaveSchemaVersion は引数なしコンストラクタで全フィールドにデフォルト値 '0.0.0' が設定される",
-    "SaveSchemaVersion は System.Serializable 属性を持ち、Naninovel の IStateManager が扱える形式（JSON直列化互換）である",
-    "Assets/AdvPlatform/Runtime/Save/AdvGlobalState.cs が存在する",
-    "AdvGlobalState は Naninovel の GlobalStateBase を継承する、またはカスタムサービス経由で IStateManager に登録可能な構造である",
-    "AdvGlobalState は SaveSchemaVersion 型のフィールド Schema を持つ",
-    "Assets/AdvPlatform/Runtime/Save.asmdef または既存の AdvPlatform.Runtime.asmdef が存在し、Naninovel の Runtime アセンブリへの参照が定義されている",
-    "Assets/AdvPlatform/Tests/EditMode/Save/SaveSchemaVersionTests.cs が存在する",
-    "SaveSchemaVersionTests にて、引数なしコンストラクタで生成した SaveSchemaVersion の全フィールドが '0.0.0' であることを Assert するテストが含まれる",
-    "SaveSchemaVersionTests にて、JsonUtility.ToJson → JsonUtility.FromJson のラウンドトリップ後も全フィールドの値が保持されることを Assert するテストが含まれる",
-    "Unity がバッチモードでコンパイルエラーなくビルドできる",
-    "EditMode テストが全件パスする",
-    "Assets/Vendor/ 以下のファイルに差分がない"
+    "Assets/AdvPlatform/Runtime/Save/SaveSchemaInfo.cs が存在し、SaveSchemaVersion (string)、GameContentVersion (string)、AdvPlatformVersion (string)、NaninovelVersion (string)、Timestamp (string / ISO 8601)、PlayTime (float) の各フィールドを持つ [Serializable] な struct または class として定義されている",
+    "Assets/AdvPlatform/Runtime/Save/SaveSchemaStateManager.cs が存在し、Naninovel の IStatefulService<GameStateMap> または IStatefulService<GlobalStateMap> を実装して SaveSchemaInfo を Naninovel のセーブ機構へ登録している",
+    "SaveSchemaVersion の初期値が \"1.0.0\" としてコード上に定数または static readonly で定義されている",
+    "Assets/AdvPlatform/Runtime/ 以下に適切な asmdef が存在し、Naninovel.Runtime への参照が設定されている (既存の asmdef がある場合は新規作成不要)",
+    "Assets/AdvPlatform/Tests/EditMode/Save/SaveSchemaInfoTest.cs が存在し、以下のテストケースをすべて含む: (1) デフォルト生成した SaveSchemaInfo の SaveSchemaVersion が \"1.0.0\" であること (2) SaveSchemaInfo を JSON シリアライズ→デシリアライズしたとき全フィールドの値が一致すること",
+    "Unity -batchmode でのコンパイルが成功する (exit code 0)",
+    "EditMode テストがすべて pass する (失敗・エラー 0 件)",
+    "Assets/Vendor/ 以下のファイルに差分が存在しない (git diff --name-only で Vendor パスが 1 件も出ない)"
   ],
   "max_attempts": 3
 }
