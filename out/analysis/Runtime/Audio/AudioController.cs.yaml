@@ -1,0 +1,10 @@
+file: Runtime/Audio/AudioController.cs
+symbols:
+  - name: AudioController
+    kind: class
+    purpose: オーディオトラックの管理、再生・停止・フェード制御、AudioSourceプーリング、AudioListenerの取得・アタッチ
+    stateful: true
+    dependencies: [AudioTrack, IAudioTrack, AudioListener, AudioSource, AudioClip, AudioMixerGroup, Transform, Tweener<FloatTween>, FloatTween, Awaitable, AsyncToken, Async]
+    extension_points: []
+notes: AudioSourceの生成コスト削減のためオブジェクトプールを採用。再生開始時に未使用のトラックをプールへ返却する処理が呼ばれる。Additive再生、IntroClip、フェードイン/アウト、非同期トークンによるキャンセル対応を実装。virtual/abstract/インターフェース実装がなく、外部からの継承・オーバーライドによる拡張は不可。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Audio/AudioManagerExtensions.cs
+symbols:
+  - name: AudioManagerExtensions
+    kind: class
+    purpose: IAudioManagerの拡張メソッドを提供し、BGM/SFX再生パスのプーリング取得とボイスシーケンスの逐次再生を簡素化する
+    stateful: false
+    dependencies: [IAudioManager, SetPool<string>, AsyncToken, Awaitable, Async]
+    extension_points: []
+notes: 静的拡張クラスであり、インスタンス状態を保持しない。SetPoolによるコレクションの再利用と、Async.Whileによる非同期待機パターンを採用している。IAudioManagerインターフェースのCollectPlayedBgm/CollectPlayedSfx/PlayVoice/IsVoicePlayingメソッドの呼び出しをラップしている。
+confidence: high

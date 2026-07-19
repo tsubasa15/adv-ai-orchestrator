@@ -1,0 +1,13 @@
+file: Runtime/Resource/Converters/IResourceConverter.cs
+symbols:
+  - name: IResourceConverter
+    kind: interface
+    purpose: 生バイト列をUnityリソースオブジェクトに変換するためのインターフェース
+    stateful: false
+    dependencies:
+      - UnityEngine.Object
+    extension_points:
+      - Supportsメソッドによる対応ファイル拡張子の判定ロジック
+      - Convertメソッドによる生バイト列からリソースへの変換ロジック
+notes: XMLコメントではResource型への変換と記載されているが、実際のメソッドシグネチャはUnityEngine.Objectを返す。実装側で具体的なリソース型への変換またはラップを行う必要がある。
+confidence: high

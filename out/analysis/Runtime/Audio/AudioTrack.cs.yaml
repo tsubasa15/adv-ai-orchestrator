@@ -1,0 +1,26 @@
+file: Runtime/Audio/AudioTrack.cs
+symbols:
+  - name: AudioTrack
+    kind: class
+    purpose: 音声クリップとAudioSourceを管理し、再生・停止・フェードなどのオーディオ再生制御を行う
+    stateful: true
+    dependencies:
+      - IAudioTrack
+      - AudioClip
+      - AudioSource
+      - AudioMixerGroup
+      - AudioSettings
+      - Tweener<FloatTween>
+      - Timer
+      - FloatTween
+      - ObjectUtils
+      - AsyncToken
+      - Awaitable
+      - Async
+      - Action
+    extension_points:
+      - IAudioTrackインターフェースの実装
+      - OnPlay/OnStopイベントによる外部購読
+      - Loop/Mute/Volumeプロパティのセッター
+notes: CompleteAllRunners()でメソッド開始時に既存のトゥイーン/タイマーを強制終了させ競合を防ぐ。IntroClip対応ではPlayOneShotとPlayScheduledを組み合わせる。stopTimerは非ループ時にClip終了後に自動停止する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Audio/AudioEvents.cs
+symbols:
+  - name: AudioEvents
+    kind: class
+    purpose: IAudioManagerの操作APIと再生イベントをUnityEvent経由で外部公開し、エンジン初期化時にイベント購読を自動設定するMonoBehaviourコンポーネント
+    stateful: true
+    dependencies: [IAudioManager, Engine, UnityEvents, BoolUnityEvent, StringUnityEvent]
+    extension_points: [HandleEngineInitialized, HandleEngineDestroyed, ServiceAvailable, BgmStarted, BgmStopped, SfxStarted, SfxStopped, VoiceStarted, VoiceStopped, 公開メソッド群]
+notes: 全公開メソッドはEngine.TryGetService<IAudioManager>でサービス取得後に実行するため、エンジン初期化前やサービス未登録時は安全に無視される。SeSfxVolumeはSetSfxVolumeのタイポ。
+confidence: high

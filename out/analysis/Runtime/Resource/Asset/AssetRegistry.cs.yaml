@@ -1,0 +1,10 @@
+file: Runtime/Resource/Asset/AssetRegistry.cs
+symbols:
+  - name: AssetRegistry
+    kind: class
+    purpose: Assetキーの効率的なルックアップを提供する
+    stateful: true
+    dependencies: [Asset]
+    extension_points: []
+notes: UnregisterメソッドはGuid/Prefix/Group辞書から該当Assetをフルパスで一致させて削除するため、O(N)の検索コストがかかる。
+confidence: high

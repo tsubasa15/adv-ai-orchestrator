@@ -35,7 +35,7 @@ class TaskState(TypedDict):
     total_cost_usd: float
     status: str
 
-llm = ChatAnthropic(model=os.environ["CLAUDE_LEAD_MODEL"], max_tokens=1024)
+llm = ChatAnthropic(model=os.environ["CLAUDE_LEAD_MODEL"], max_tokens=4096)
 lead_llm = llm.with_structured_output(TaskSpec, include_raw=True)
 
 def claude_lead(state: TaskState) -> dict:

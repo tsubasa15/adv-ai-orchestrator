@@ -1,0 +1,10 @@
+file: Runtime/Audio/VoiceOverlapPolicy.cs
+symbols:
+  - name: VoiceOverlapPolicy
+    kind: enum
+    purpose: 同時再生される音声の処理ポリシーを定義する
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 音声の同時再生制御に関する列挙体であり、外部からの拡張や依存関係は存在しない。設定値として使用されることを想定。
+confidence: high

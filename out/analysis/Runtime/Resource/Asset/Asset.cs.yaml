@@ -1,0 +1,10 @@
+file: Runtime/Resource/Asset/Asset.cs
+symbols:
+  - name: Asset
+    kind: class
+    purpose: UnityアセットをNaninovelリソースとして登録するためのメタデータ保持クラス
+    stateful: true
+    dependencies: [Resource]
+    extension_points: []
+notes: Unityのシリアライズ仕様によりコンストラクタ実行前にプロパティアクセスが発生する可能性があるため、キャッシュの初期化をコンストラクタではなくプロパティゲッター内で行っている。
+confidence: high

@@ -1,0 +1,15 @@
+file: Runtime/Resource/Converters/JpgOrPngToTextureConverter.cs
+symbols:
+  - name: JpgOrPngToTextureConverter
+    kind: class
+    purpose: PNG/JPG画像ファイルをUnityのTexture2Dに変換するリソースコンバータ
+    stateful: false
+    dependencies:
+      - IResourceConverter
+      - Texture2D
+      - Path
+      - Object
+    extension_points:
+      - IResourceConverterインターフェースの実装により、リソース変換パイプラインでの差し替え・登録が可能
+notes: Texture2Dを2x2で初期化後、LoadImage(bytes, true)で実際の画像データとサイズを適用している。trueフラグにより画像のアスペクト比とサイズが自動計算される。
+confidence: high

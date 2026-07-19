@@ -62,7 +62,7 @@ def extract_text(content) -> str:
 
 # ===== モデル(3社連合) =====
 lead_llm = ChatAnthropic(
-    model=os.environ["CLAUDE_LEAD_MODEL"], max_tokens=1024
+    model=os.environ["CLAUDE_LEAD_MODEL"], max_tokens=4096
 ).with_structured_output(TaskSpec, include_raw=True)
 
 qwen_llm = ChatOpenAI(

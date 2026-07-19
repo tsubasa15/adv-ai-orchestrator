@@ -1,0 +1,10 @@
+file: Runtime/Audio/IAudioPlayer.cs
+symbols:
+  - name: IAudioPlayer
+    kind: interface
+    purpose: AudioClipの再生・停止・音量制御を行うAudioシステムの契約定義
+    stateful: false
+    dependencies: [AudioClip, AudioSource, AudioMixerGroup, ICollection, Awaitable, AsyncToken, IAudioTrack]
+    extension_points: [インターフェースとして実装の差し替えが可能]
+notes: 同期と非同期(Awaitable)の両方のオーバーロードを提供。フェードイン/アウト、ループ、ミキサーグループの指定、additive再生、introClipのサポートを含む。CollectTracksWithClipメソッドにより再生中のIAudioTrackを追跡可能。
+confidence: high

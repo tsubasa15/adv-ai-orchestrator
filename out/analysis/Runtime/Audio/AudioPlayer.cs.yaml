@@ -1,0 +1,10 @@
+file: Runtime/Audio/AudioPlayer.cs
+symbols:
+  - name: AudioPlayer
+    kind: class
+    purpose: オーディオの再生・停止・フェード制御をAudioControllerに委譲するFacade
+    stateful: true
+    dependencies: ["IAudioPlayer", "AudioController", "Engine", "Awaitable", "AsyncToken", "ObjectUtils", "IAudioTrack"]
+    extension_points: []
+notes: 全メソッドが内部のAudioControllerへの委譲に留まっている。Engine.CreateObjectでコントローラを生成するため、Engineの初期化状態に依存する。
+confidence: high

@@ -1,0 +1,22 @@
+file: Runtime/Audio/IAudioManager.cs
+symbols:
+  - name: IAudioManager
+    kind: interface
+    purpose: BGM、SFX、ボイスの再生・停止・音量管理およびトラック状態の監視
+    stateful: false
+    dependencies:
+      - IEngineService<AudioConfiguration>
+      - AudioConfiguration
+      - IResourceLoader
+      - IAudioTrack
+      - Awaitable
+      - AsyncToken
+      - AudioMixerGroup
+    extension_points:
+      - IEngineService<AudioConfiguration> 実装によるサービス差し替え
+      - AudioConfiguration によるオーディオ設定のカスタマイズ
+      - IResourceLoader プロパティによるリソース読み込みロジックの差し替え
+      - イベント(OnPlayBgm等)による再生状態の監視・フック
+      - GetGroupによるAudioMixerGroupの動的取得とルーティング制御
+notes: インターフェースとして定義されており、実際の状態管理は実装クラスに委ねられる。AwaitableとAsyncTokenを用いた非同期処理に対応。SFXには高速再生用のPlaySfxFastが用意されている。キャラクターごとのボイス音量制御(GetAuthorVolume/SetAuthorVolume)や、AudioMixerGroupによるミキサーグループ連携をサポート。
+confidence: high

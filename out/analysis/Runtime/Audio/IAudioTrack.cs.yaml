@@ -1,0 +1,10 @@
+file: Runtime/Audio/IAudioTrack.cs
+symbols:
+  - name: IAudioTrack
+    kind: interface
+    purpose: オーディオトラックの再生・制御・状態管理を定義するインターフェース
+    stateful: true
+    dependencies: [System.Action, Naninovel.Awaitable, Naninovel.AsyncToken]
+    extension_points: [インターフェース全体（実装の差し替え可能）, Loop/Mute/Volumeプロパティのセッター, Play/Stop/Fadeメソッドの実装, OnPlay/OnStopイベントの購読]
+notes: FadeメソッドはAwaitableを返すため非同期フェード処理に対応。Playingプロパティは読み取り専用で内部状態を反映。UnityEngineはインポートされているが本インターフェース内では直接使用されていない。
+confidence: high

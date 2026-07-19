@@ -1,0 +1,10 @@
+file: Runtime/Audio/AutoVoiceResolver.cs
+symbols:
+  - name: AutoVoiceResolver
+    kind: class
+    purpose: 自動音声機能に関連する音声クリップのローカルリソースパスを解決する
+    stateful: false
+    dependencies: [LocalizableText, LocalizableTextParameter, Command, ParameterValuePartKind]
+    extension_points: []
+notes: 静的ユーティリティクラスであり、ローカライズテキストまたはパラメータからScriptPathとTextIDを組み合わせたパスを生成する。動的パラメータの処理やPlainTextのフィルタリングを行う。外部からの拡張・差し替えは不可能。
+confidence: high

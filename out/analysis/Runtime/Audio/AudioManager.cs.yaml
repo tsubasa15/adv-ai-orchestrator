@@ -1,0 +1,10 @@
+file: Runtime/Audio/AudioManager.cs
+symbols:
+  - name: AudioManager
+    kind: class
+    purpose: ゲーム内のBGM、SE、ボイスの再生・停止・音量制御およびステート管理を行うオーディオマネージャー
+    stateful: true
+    dependencies: [AudioConfiguration, IResourceProviderManager, ILocalizationManager, ICharacterManager, IAudioManager, IStatefulService<T>, IResourceLoader, IAudioPlayer, AudioMixer, AudioMixerGroup, AudioSource, AudioClip, Engine, AsyncToken, Awaitable, CharacterMetadata, MathUtils, ListPool<T>]
+    extension_points: [virtualイベント(OnPlayBgm等), virtualプロパティ(Configuration, AudioMixer, 音量ゲッター/セッター等), virtualメソッド(InitializeService, ResetService, DestroyService, Save/LoadServiceState, Play/Stop/Modify系, IsPlaying系, GetTrack, ModifyAudio, 音量設定ヘルパー, GetOrInstantiateAuthorSource), 設定によるAudioPlayer/Loader/OverPolicyの差し替え, IAudioManager/IStatefulService<T>インターフェース実装]
+notes: AudioMixerが存在しない場合はplayer.Volumeをフォールバックする。ボイス再生時はauthorIdに基づきキャラクターのAudioSourceを動的に生成・再利用する。セーブデータにはループ再生中のBGM/SFXのみが保存され、スキップモードでの重複再生を防ぐ。
+confidence: high

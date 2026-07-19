@@ -1,0 +1,16 @@
+file: Runtime/Resource/Converters/NaniToScriptAssetConverter.cs
+symbols:
+  - name: NaniToScriptAssetConverter
+    kind: class
+    purpose: .nani形式のテキストスクリプトをUnityのScriptAssetに変換するリソースコンバーター
+    stateful: false
+    dependencies:
+      - IResourceConverter
+      - Object
+      - Encoding
+      - ScriptsConfiguration
+      - Compiler
+    extension_points:
+      - IResourceConverterインターフェースの実装により、外部からコンバーターの実装を差し替え可能
+notes: Convertメソッド内でScriptsConfiguration.DefaultPathPrefixを用いてパスを正規化し、Compiler.CompileScriptに処理を委譲している。GetAfterFirstはファイル外で定義された拡張メソッドを呼び出している。
+confidence: high

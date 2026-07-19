@@ -1,0 +1,10 @@
+file: Runtime/Resource/Asset/Assets.cs
+symbols:
+  - name: Assets
+    kind: class
+    purpose: アセットの永続的なレジストリ（登録・削除・検索・コレクション取得の静的ファサード）
+    stateful: true
+    dependencies: [Asset, AssetRegistry, ListPool<Asset>, TextAsset, JsonUtility]
+    extension_points: []
+notes: 静的コンストラクタでのUnity API使用を避けるため、Load()メソッドで遅延初期化を行う。ListPoolを使用してリストの再利用とメモリ割り当てを最適化している。JsonUtilityはトップレベルリストに対応しないため、SerializedラッパークラスでJSONをパースする。Unregister系メソッドでは列挙中のコレクション変更を防ぐためToArray()を使用している。
+confidence: high

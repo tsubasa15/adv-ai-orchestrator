@@ -1,0 +1,10 @@
+file: Runtime/Audio/AudioClipState.cs
+symbols:
+  - name: AudioClipState
+    kind: struct
+    purpose: オーディオクリップの再生状態（パス、音量、ループ設定）をシリアライズ可能な値型として保持
+    stateful: true
+    dependencies: [System, UnityEngine, IEquatable<AudioClipState>]
+    extension_points: []
+notes: EqualsおよびGetHashCodeはPathのみを比較基準としており、VolumeとLoopedは同一性判定に含まれていない。
+confidence: high
