@@ -1,0 +1,26 @@
+file: Editor/Editors/ActorRecord/ActorRecordAssetProcessor.cs
+symbols:
+  - name: ActorRecordAssetProcessor
+    kind: class
+    purpose: UnityエディタのAssetModificationProcessor実装。ActorRecordアセットの削除・移動時に内部設定と関連アセットを同期する
+    stateful: false
+    dependencies:
+      - AssetModificationProcessor
+      - AssetDatabase
+      - ActorRecord
+      - ActorMetadata
+      - ActorManagerConfiguration
+      - Configuration
+      - CharactersConfiguration
+      - BackgroundsConfiguration
+      - TextPrintersConfiguration
+      - ChoiceHandlersConfiguration
+      - CharacterMetadata
+      - BackgroundMetadata
+      - TextPrinterMetadata
+      - ChoiceHandlerMetadata
+      - Assets
+      - EditorUtility
+    extension_points: []
+notes: OnWillDeleteAssetとOnWillMoveAssetはAssetDeleteResult.DidNotDelete/DidNotMoveを返すため、Unity側での実際のファイル操作は抑制され、設定同期のみを行う。全メソッドがprivate staticで実装されており、外部からのオーバーライドやインターフェースによる拡張は不可能。
+confidence: high

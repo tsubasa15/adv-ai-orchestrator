@@ -1,0 +1,10 @@
+file: Runtime/Resource/Loader/ProvisionSource.cs
+symbols:
+  - name: ProvisionSource
+    kind: struct
+    purpose: リソースプロバイダーとパスプレフィックスを関連付け、パスの構築・変換を行う値型
+    stateful: false
+    dependencies: [IResourceProvider, Resource, Error]
+    extension_points: []
+notes: readonly struct であり不変。パスの絶対化・相対化ロジックをカプセル化。BuildLocalPath はプレフィックス不一致時に Error 例外をスロー。
+confidence: high

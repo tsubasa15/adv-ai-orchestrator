@@ -1,0 +1,18 @@
+file: Editor/Resource/Asset/AssetProcessor.cs
+symbols:
+  - name: AssetProcessor
+    kind: class
+    purpose: Unityエディタのインポート・削除・移動後のコールバックを処理し、Naninovelスクリプト(.nani)と設定アセットの登録・解除・パス解決を管理する
+    stateful: true
+    dependencies: [AssetPostprocessor, ScriptsConfiguration, BuildProcessor, Configuration, ScriptFileWatcher, ScriptPathResolver, Resource, Assets, AssetDatabase]
+    extension_points: [OnConfigurationModified event, ScriptsConfiguration.AutoResolvePath, ScriptsConfiguration.AutoAddScripts, ScriptsConfiguration.DefaultPathPrefix]
+    notes: EditorApplication.delayCallを使用して再インポート時のエラーを回避。ScriptAssetProcessorはUnity UI/API経由の削除を、本クラスは外部ツール/C# File.Delete経由の削除をそれぞれ担当。EditorResourcesフィールドは宣言のみで未使用。
+    confidence: high
+  - name: ScriptAssetProcessor
+    kind: class
+    purpose: Unityエディタ上でのスクリプトアセット削除前にコールバックを実行し、AssetsレジストリからGUIDベースで登録解除を行う
+    stateful: true
+    dependencies: [AssetModificationProcessor, AssetDatabase, Assets]
+    extension_points: []
+    notes: 削除処理後必ずDidNotDeleteを返すため、実際のファイル削除はUnity側で実行される。
+    confidence: high

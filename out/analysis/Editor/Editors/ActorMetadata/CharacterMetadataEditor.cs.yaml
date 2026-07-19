@@ -1,0 +1,10 @@
+file: Editor/Editors/ActorMetadata/CharacterMetadataEditor.cs
+symbols:
+  - name: CharacterMetadataEditor
+    kind: class
+    purpose: キャラクターメタデータのUnityエディタ用カスタム描画と条件付きプロパティ表示制御
+    stateful: false
+    dependencies: ["OrthoMetadataEditor<ICharacterActor, CharacterMetadata>", "CharacterMetadata", "ICharacterActor", "PlaceholderCharacter", "PlaceholderCharacterMetadata", "SerializedProperty", "ActorPosesEditor"]
+    extension_points: ["GetCustomDrawer (protected override)", "EnsureDefaultPlaceholderAppearanceAdded (protected virtual)"]
+notes: DrawWhenによる条件付き描画パターンを採用。PlaceholderCharacter実装時にデフォルト外見メタデータを自動生成する処理をフック可能。
+confidence: high

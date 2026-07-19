@@ -1,0 +1,10 @@
+file: Editor/Editors/ActorRecord/ChoiceHandlerRecord.cs
+symbols:
+  - name: ChoiceHandlerRecord
+    kind: class
+    purpose: 選択肢ハンドラー用のアクター設定データ（ScriptableObject）
+    stateful: false
+    dependencies: [ActorRecord<ChoiceHandlerMetadata>, ChoiceHandlerMetadata]
+    extension_points: []
+notes: CreateAssetMenu属性によりUnityエディタ上でAssetとして生成可能。本体は空のクラスであり、実際の処理ロジックは親クラスActorRecord<ChoiceHandlerMetadata>に委譲されている。
+confidence: high

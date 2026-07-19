@@ -1,0 +1,10 @@
+file: E2E/Options.cs
+symbols:
+  - name: Options
+    kind: class
+    purpose: E2Eインスタンスの設定を管理する
+    stateful: true
+    dependencies: [E2E]
+    extension_points: []
+notes: Coverプロパティはデフォルト値がtrueに設定されており、テストカバレッジ実行の有無を制御する。
+confidence: high

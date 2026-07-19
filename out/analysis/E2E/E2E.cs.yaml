@@ -1,0 +1,29 @@
+file: E2E/E2E.cs
+symbols:
+  - name: E2E
+    kind: class
+    purpose: NaninovelエンジンのE2Eテスト実行を構築・制御するビルダー兼ファサード
+    stateful: true
+    dependencies:
+      - ServiceInitializationData
+      - Configurator
+      - Awaitable
+      - Options
+      - Configuration
+      - EngineConfiguration
+      - Shortcuts
+      - Coverage
+      - Sequence
+      - Engine
+      - RuntimeInitializer
+      - Async
+      - ISequence
+      - IEngineService
+    extension_points:
+      - WithConfig<TConfig>によるエンジン設定のカスタムコンフィグレーション登録
+      - WithService<TSource, TTarget>によるIEngineServiceの実装差し替え
+      - Withによる初期化後のカスタム非同期/同期タスク注入
+      - PlayメソッドへのISequence引数による再生シーケンスのカスタマイズ
+      - Optionsクラスによるテスト実行オプションの設定
+notes: ビルダーパターンを採用しており、With系メソッドの呼び出し順序で内部状態を蓄積する。Play実行時にInitializeOnApplicationLoadフラグのチェックを行い、二重初期化を防ぐ。Coverageの有無でテストカバレッジ計測を切り替える。
+confidence: high

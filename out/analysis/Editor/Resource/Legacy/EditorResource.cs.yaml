@@ -1,0 +1,10 @@
+file: Editor/Resource/Legacy/EditorResource.cs
+symbols:
+  - name: EditorResource
+    kind: class
+    purpose: Unityアセットへの参照をシリアライズ可能に保持するデータ構造（レガシーリソース管理用）
+    stateful: true
+    dependencies: [IEquatable<EditorResource>, System.HashCode, UnityEngine.Serialization.FormerlySerializedAsAttribute, UnityEngine.SerializeFieldAttribute]
+    extension_points: []
+notes: TODOコメントによりUnity 1.22で削除予定であり、Assetsに置き換えられるレガシー型である。FullPathプロパティはUnityが内部でprefixやnameを動的に設定する可能性があるため、キャッシュされていない。
+confidence: high

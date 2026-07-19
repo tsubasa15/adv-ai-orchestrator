@@ -1,0 +1,18 @@
+file: Editor/Editors/ActorPosesEditor.cs
+symbols:
+  - name: ActorPosesEditor
+    kind: class
+    purpose: エディタ上でアクターのポーズ設定（名前、状態プロパティ、上書きフラグ）を描画するためのユーティリティクラス
+    stateful: false
+    dependencies:
+      - UnityEditor.SerializedProperty
+      - UnityEditor.EditorGUI
+      - UnityEditor.EditorGUILayout
+      - UnityEngine.GUI
+      - UnityEngine.Rect
+      - UnityEngine.Color
+      - UnityEngine.GUIContent
+      - System.Collections.Generic.HashSet
+    extension_points: []
+notes: overridesフィールドはstaticだが、描画毎にクリア・再構築されるため永続状態は持たない。UI描画専用でロジックは含まない。
+confidence: high

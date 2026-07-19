@@ -1,0 +1,10 @@
+file: E2E/Sequence.cs
+symbols:
+  - name: Sequence
+    kind: class
+    purpose: 非同期タスクの逐次実行とキュー管理
+    stateful: true
+    dependencies: [ISequence, Func<Awaitable>, Awaitable, Async]
+    extension_points: [ISequence インターフェースの実装, Enqueue メソッドによる外部タスク登録, 継承による動作拡張]
+notes: MoveNext で current が空の場合 initial から再読み込みしてリセットする。Enqueue は初期リストと実行キューの両方にタスクを追加するため、Reset 後もタスクが保持される。Async.Completed は Naninovel 独自の非同期型を参照している。
+confidence: high

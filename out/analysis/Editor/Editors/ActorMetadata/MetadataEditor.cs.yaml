@@ -1,0 +1,16 @@
+file: Editor/Editors/ActorMetadata/MetadataEditor.cs
+symbols:
+  - name: MetadataEditor
+    kind: abstract class
+    purpose: アクターメタデータのインスペクタ描画を定義する基本クラス
+    stateful: false
+    dependencies: [SerializedProperty, ActorMetadata]
+    extension_points: [Draw(SerializedProperty, ActorMetadata) 抽象メソッド]
+  - name: MetadataEditor<TActor, TMeta>
+    kind: abstract class
+    purpose: 特定のアクター型に対応したメタデータ描画、実装選択ポップアップ、カスタムデータ処理を管理するジェネリッククラス
+    stateful: true
+    dependencies: [IActor, ActorMetadata, SerializedProperty, ActorImplementations, GenericActorBehaviour, EditorGUILayout, EditorGUI]
+    extension_points: [Draw(SerializedProperty, TMeta) 仮想メソッド, GetCustomDrawer(string) 仮想メソッド, DrawWhen(bool) 仮想メソッド, DrawNothing() 仮想メソッド]
+notes: 静的コンストラクタで ActorImplementations から対象アクターの実装一覧を取得しキャッシュしている。描画ループ内で SerializedProperty のイテレーション中に customData プロパティを識別し、動的にカスタムデータ型を生成して描画する。実装選択ポップアップは EditorGUI.BeginChangeCheck で変更を検知し、SerializedProperty の stringValue にアセンブリ完全名を直接代入してインスペクタと同期している。
+confidence: high

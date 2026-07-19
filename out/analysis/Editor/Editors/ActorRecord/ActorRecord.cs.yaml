@@ -1,0 +1,16 @@
+file: Editor/Editors/ActorRecord/ActorRecord.cs
+symbols:
+  - name: ActorRecord
+    kind: class
+    purpose: エディタ上でアクターメタデータを編集・管理するためのScriptableObjectベースの抽象レコード
+    stateful: true
+    dependencies: [ScriptableObject, ActorMetadata]
+    extension_points: [abstract ActorMetadata GetMetadata(), abstract classによる派生クラス実装]
+  - name: ActorRecord<TMeta>
+    kind: class
+    purpose: 型安全にメタデータを保持・アクセスするためのジェネリック抽象レコード
+    stateful: true
+    dependencies: [ActorRecord, ActorMetadata]
+    extension_points: [override ActorMetadata GetMetadata(), ジェネリック型パラメータによるメタデータ型の制約指定]
+notes: ActorIdプロパティはシリアライズ済みフィールドが空または空白の場合、Unityオブジェクト名(name)をフォールバックする。両クラスともabstractであり、具体的なメタデータ構造は派生クラスに委ねられる。
+confidence: high

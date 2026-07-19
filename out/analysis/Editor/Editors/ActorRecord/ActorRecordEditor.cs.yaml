@@ -1,0 +1,70 @@
+file: Editor/Editors/ActorRecord/ActorRecordEditor.cs
+symbols:
+  - name: ActorRecordEditor<TEditor, TMeta, TConfig>
+    kind: class
+    purpose: アクターレコードアセットのUnityエディタ拡張。メタデータ編集、リソースパス設定、ダーティ状態管理、設定ファイルへの保存を担う。
+    stateful: true
+    dependencies:
+      - Editor
+      - SerializedObject
+      - MetadataEditor
+      - ActorMetadata
+      - ActorManagerConfiguration<T>
+      - ActorRecord<T>
+      - AssetsEditor
+      - Configuration
+      - ActorImplementations
+      - PlayerPrefs
+    extension_points:
+      - ジェネリック制約による TEditor (MetadataEditor), TMeta (ActorMetadata), TConfig (ActorManagerConfiguration) の差し替え
+      - 基底クラス Editor の機能継承
+    notes: OnInspectorGUI内でCtrl/Cmd+Sキー押下時に設定への即時書き込みを行う特殊なホットキー処理を実装。GUID衝突チェックで複製時の整合性を保つ。
+    confidence: high
+  - name: CharacterRecordEditor
+    kind: class
+    purpose: キャラクターレコード用のカスタムエディタ。
+    stateful: false
+    dependencies:
+      - ActorRecordEditor
+      - CharacterMetadataEditor
+      - CharacterMetadata
+      - CharactersConfiguration
+    extension_points: []
+    notes: CanEditMultipleObjects属性により複数選択編集に対応。
+    confidence: high
+  - name: BackgroundRecordEditor
+    kind: class
+    purpose: 背景レコード用のカスタムエディタ。
+    stateful: false
+    dependencies:
+      - ActorRecordEditor
+      - BackgroundMetadataEditor
+      - BackgroundMetadata
+      - BackgroundsConfiguration
+    extension_points: []
+    notes: CanEditMultipleObjects属性により複数選択編集に対応。
+    confidence: high
+  - name: TextPrinterRecordEditor
+    kind: class
+    purpose: テキストプリンターレコード用のカスタムエディタ。
+    stateful: false
+    dependencies:
+      - ActorRecordEditor
+      - TextPrinterMetadataEditor
+      - TextPrinterMetadata
+      - TextPrintersConfiguration
+    extension_points: []
+    notes: CanEditMultipleObjects属性により複数選択編集に対応。
+    confidence: high
+  - name: ChoiceHandlerRecordEditor
+    kind: class
+    purpose: チョイスハンドラーレコード用のカスタムエディタ。
+    stateful: false
+    dependencies:
+      - ActorRecordEditor
+      - ChoiceHandlerMetadataEditor
+      - ChoiceHandlerMetadata
+      - ChoiceHandlersConfiguration
+    extension_points: []
+    notes: CanEditMultipleObjects属性により複数選択編集に対応。
+    confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Resource/EditorResourceProvider.cs
+symbols:
+  - name: EditorResourceProvider
+    kind: class
+    purpose: エディタ環境でAssetsに登録されたリソースを読み込み、Naninovelのリソースプロバイダとして動作する
+    stateful: true
+    dependencies: [ResourceProvider, Assets, ResourceProviderConfiguration, AssetDatabase, Error, Awaitable, Async]
+    extension_points: [ResourceProvider.LoadObject (override), ResourceProvider.DisposeResource (override), ResourceProviderConfiguration.EditorProvider (設定注入)]
+notes: sealedクラスのため継承不可。RuntimeInitializeOnLoadMethod属性によりUnityサブシステム登録時に自動でインスタンス化され、ResourceProviderConfigurationに注入される。LoadObjectはAssetDatabase.GUIDToAssetPathとLoadAssetAtPathを使用してリソースを同期読み込みする。DisposeResourceは空実装。
+confidence: high

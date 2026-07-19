@@ -1,0 +1,20 @@
+file: Runtime/Resource/ResourceExtensions.cs
+symbols:
+  - name: ResourceExtensions
+    kind: class
+    purpose: IResourceProviderおよびIResourceLoader向けのリソース管理ユーティリティ拡張メソッドを提供する
+    stateful: false
+    dependencies:
+      - IResourceProvider
+      - IResourceLoader
+      - IResourceLoader<T>
+      - Resource
+      - Resource<T>
+      - ListPool
+      - SetPool
+      - Object
+      - Error
+      - Awaitable
+    extension_points: []
+notes: 所有メソッドは拡張メソッドであり、GC抑制のためにListPool/SetPoolを使用しIDisposableを返す。Unityオブジェクトの有効性チェックにはパターンマッチングを採用。エラー発生時はNaninovel固有のError型をスロー。
+confidence: high

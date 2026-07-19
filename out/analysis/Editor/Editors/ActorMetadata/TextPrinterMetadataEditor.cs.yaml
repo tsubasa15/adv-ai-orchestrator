@@ -1,0 +1,16 @@
+file: Editor/Editors/ActorMetadata/TextPrinterMetadataEditor.cs
+symbols:
+  - name: TextPrinterMetadataEditor
+    kind: class
+    purpose: TextPrinter関連メタデータのUnityエディタインスペクタ表示を制御する
+    stateful: false
+    dependencies:
+      - OrthoMetadataEditor<ITextPrinterActor, TextPrinterMetadata>
+      - ITextPrinterActor
+      - TextPrinterMetadata
+      - SerializedProperty
+      - Action<SerializedProperty>
+    extension_points:
+      - GetCustomDrawer(string propertyName)メソッドのオーバーライドによるプロパティ描画ロジックのカスタマイズ
+notes: 特定のメタデータフィールド（EnableDepthPass, DepthAlphaCutoff等）のインスペクタ表示をDrawNothing()で完全に無効化し、それ以外は親クラスのデフォルト処理に委譲している。
+confidence: high

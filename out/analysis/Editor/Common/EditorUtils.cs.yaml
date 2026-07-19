@@ -1,0 +1,25 @@
+file: Editor/Common/EditorUtils.cs
+symbols:
+  - name: EditorUtils
+    kind: class
+    purpose: Unityエディタ向けの汎用ユーティリティクラス（SerializedProperty操作、アセット管理、GUIヘルパー、ビルド設定、レイヤー管理など）
+    stateful: true
+    dependencies:
+      - UnityEditor.EditorSettings
+      - UnityEditor.SerializedProperty
+      - UnityEditor.AssetDatabase
+      - UnityEditor.EditorGUI
+      - UnityEditor.EditorGUILayout
+      - UnityEditor.EditorUtility
+      - UnityEditor.BuildPipeline
+      - UnityEditor.PlayerSettings
+      - UnityEditor.TextureImporter
+      - UnityEngine.Object
+      - UnityEngine.Texture2D
+      - Naninovel.ObjectUtils
+      - Naninovel.PathUtils
+      - Naninovel.Engine
+      - Naninovel.Error
+    extension_points: []
+notes: 静的クラスだがstatic mutableなDictionary(scrollByKey)を保持するため状態を持つ。OnUpdateはEditorApplication.updateにイベントを登録・解除するライフサイクル管理を行う。GetOrCreateLayerIndexは直接TagManager.assetをシリアライズして編集する。GetGenericValue/SetGenericValueはSerializedPropertyのパスを文字列分割して反射でフィールドアクセスするため、パフォーマンスに注意が必要。BuildAssetLinkはObjectUtilsに委譲。virtual/abstract/インターフェースによる拡張ポイントは存在しない。
+confidence: high

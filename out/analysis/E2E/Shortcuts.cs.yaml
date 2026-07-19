@@ -1,0 +1,10 @@
+file: E2E/Shortcuts.cs
+symbols:
+  - name: Shortcuts
+    kind: class
+    purpose: E2Eテスト用の静的ユーティリティクラス。UI状態、スクリプト再生、選択肢、変数などの検証とシーケンス実行のショートカットを提供
+    stateful: false
+    dependencies: [ITitleUI, IScriptTrack, ICharacterManager, IBackgroundManager, IBackgroundActor, IChoiceHandlerManager, ITextPrinterManager, IEngineService, IManagedUI, IUIManager, IInputManager, IInputHandle, Condition, ISequence, Sequence, IScriptPlayer, ICustomVariableManager]
+    extension_points: []
+    notes: 静的クラスであり、テストスイートの記述を簡潔にするためのファサードとして機能する。Service<T>とUI<T>はエンジンサービスとUIマネージャーへのアクセスを一元化している。Failメソッドはテスト失敗時にAssertionログを出力しApplication.Quit()を呼び出す。
+    confidence: high

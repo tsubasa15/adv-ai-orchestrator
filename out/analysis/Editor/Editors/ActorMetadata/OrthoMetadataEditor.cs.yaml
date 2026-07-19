@@ -1,0 +1,10 @@
+file: Editor/Editors/ActorMetadata/OrthoMetadataEditor.cs
+symbols:
+  - name: OrthoMetadataEditor<TActor, TMeta>
+    kind: class
+    purpose: OrthoActorMetadataのInspectorプロパティ描画を条件付きでカスタマイズする
+    stateful: false
+    dependencies: ["MetadataEditor<TActor, TMeta>", "IActor", "OrthoActorMetadata", "SerializedProperty"]
+    extension_points: ["GetCustomDrawer (protected override)", "TActor : IActor (ジェネリック制約)", "TMeta : OrthoActorMetadata (ジェネリック制約)"]
+notes: DrawWhen、HasResources、IsGeneric、Metadataは基底クラス由来のメンバーと推測されるが、このファイル内では直接使用されている。switch式によりプロパティ名ごとに条件付きの描画デリゲートを返す。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Resource/Manager/ResourceProviderConfiguration.cs
+symbols:
+  - name: ResourceProviderConfiguration
+    kind: class
+    purpose: リソースプロバイダーの動作設定と読み込みポリシーを管理する設定クラス
+    stateful: true
+    dependencies: ["Configuration", "IResourceProvider", "ResourcePolicy", "ThreadPriority"]
+    extension_points: ["MasterProvider プロパティのオーバーライド", "EditorProvider 静的フィールドへの外部代入", "[EditInProjectSettings] 属性によるエディタ設定"]
+notes: 組み込みプロバイダーの型名はアセンブリ修飾文字列として定数で保持されている。MasterProvider はエディタ実行時に EditorProvider を返すように設計されており、ビルド処理設定は Addressable Asset System と連携する。
+confidence: high

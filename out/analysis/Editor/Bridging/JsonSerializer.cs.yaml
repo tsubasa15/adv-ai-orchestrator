@@ -1,0 +1,10 @@
+file: Editor/Bridging/JsonSerializer.cs
+symbols:
+  - name: JsonSerializer
+    kind: class
+    purpose: JSONシリアライズ・デシリアライズの実装（Newtonsoft.JsonまたはUnity JsonUtilityのフォールバック）
+    stateful: false
+    dependencies: [ISerializer, Newtonsoft.Json.JsonConvert, Newtonsoft.Json.JsonSerializerSettings, UnityEngine.JsonUtility]
+    extension_points: [ISerializerインターフェースによる実装の差し替え, JSON_AVAILABLEプリプロセッサ定義による内部実装の切り替え]
+notes: static readonlyフィールドでシリアライズ設定を保持するため、インスタンス状態は持たない。条件コンパイルによりNewtonsoft.Jsonが利用可能かどうかに依存する。
+confidence: high

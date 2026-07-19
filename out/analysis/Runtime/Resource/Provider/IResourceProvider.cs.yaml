@@ -1,0 +1,10 @@
+file: Runtime/Resource/Provider/IResourceProvider.cs
+symbols:
+  - name: IResourceProvider
+    kind: interface
+    purpose: リソースの読み込み・アンロード・存在確認・読み込み状態の管理
+    stateful: true
+    dependencies: [Resource, Awaitable, IReadOnlyCollection, ICollection]
+    extension_points: [インターフェースの実装によるカスタムリソースプロバイダーの定義]
+notes: 非同期処理にAwaitable型を使用。パスベースの操作が中心であり、実装側で読み込み済みリソースのキャッシュ管理を責任もって行う必要がある。
+confidence: high

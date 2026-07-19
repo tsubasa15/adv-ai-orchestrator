@@ -1,0 +1,10 @@
+file: Editor/Common/PackageInstaller.cs
+symbols:
+  - name: PackageInstaller
+    kind: class
+    purpose: UPMパッケージのインストールと完了コールバックの管理
+    stateful: false
+    dependencies: [Client, SessionState, EditorUtils, EditorApplication, Error, Type, BindingFlags]
+    extension_points: []
+notes: UPMの非同期処理とドメインリロードによる不安定な挙動を、EditorUtils.OnUpdateによるポーリングとClient.List(true)を同期バリアとして使用して安定化させる。コールバックは文字列化してSessionStateに保存し、完了後にリフレクションで静的メソッドとして呼び出す。
+confidence: high

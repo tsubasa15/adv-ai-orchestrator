@@ -1,0 +1,10 @@
+file: E2E/Condition.cs
+symbols:
+  - name: Condition
+    kind: class
+    purpose: ブール値の結果と関連するアサートメッセージを保持する関数ラッパー
+    stateful: false
+    dependencies: [System.Func<T>, System.ValueTuple]
+    extension_points: []
+notes: コンストラクタでタプルを返す関数を受け取り、ResultとMessageの2つのFuncに分離して保持する。implicit operatorによりFunc<bool>への暗黙的変換が可能。
+confidence: high

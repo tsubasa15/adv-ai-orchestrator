@@ -1,0 +1,30 @@
+file: Runtime/Resource/Provider/VirtualResourceProvider.cs
+symbols:
+  - name: VirtualResourceProvider
+    kind: class
+    purpose: インメモリにリソースを保持する一時記憶用プロバイダ
+    stateful: true
+    dependencies:
+      - IResourceProvider
+      - Resource
+      - UnityEngine.Object
+      - Dictionary<string, Resource>
+      - Awaitable
+      - Async
+      - ICollection
+      - IReadOnlyCollection
+    extension_points:
+      - ResourceByPath プロパティ (protected virtual)
+      - SetResource (public virtual)
+      - RemoveResource (public virtual)
+      - RemoveAllResources (public virtual)
+      - Load (public virtual)
+      - LoadAll (public virtual)
+      - CollectPaths (public virtual)
+      - Exists (public virtual)
+      - Unload (public virtual)
+      - UnloadAll (public virtual)
+      - GetLoaded (public virtual)
+      - CollectLoaded (public virtual)
+notes: LoadおよびGetLoadedは存在しないパスを指定するとKeyNotFoundExceptionをスローする。Unload系メソッドは空実装。LoadAllはRentPaths拡張メソッドを使用してプレフィックスでフィルタリングする。
+confidence: high

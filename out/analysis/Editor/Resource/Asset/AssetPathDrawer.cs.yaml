@@ -1,0 +1,16 @@
+file: Editor/Resource/Asset/AssetPathDrawer.cs
+symbols:
+  - name: AssetPathDrawer
+    kind: class
+    purpose: Unityインスペクタ上でAssetsレジストリに登録されたアセットパスを選択するドロップダウンUIを描画するエディタユーティリティ
+    stateful: false
+    dependencies:
+      - Naninovel.Assets
+      - UnityEditor.SerializedProperty
+      - UnityEditor.GenericMenu
+      - UnityEditor.EditorGUI
+      - UnityEditor.EditorGUILayout
+      - UnityEditor.EditorUtility
+    extension_points: []
+notes: Assets.RentWithPrefixによるリソース管理パターンを使用。アセットリストが空の場合は標準のPropertyFieldにフォールバック。SerializedPropertyの値変更後、ApplyModifiedPropertiesとSetDirtyを明示的に呼び出してインスペクタ状態を同期。
+confidence: high

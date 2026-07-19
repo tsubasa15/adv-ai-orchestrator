@@ -1,0 +1,24 @@
+file: Runtime/Resource/Provider/LocalResourceProvider.cs
+symbols:
+  - name: LocalResourceProvider
+    kind: class
+    purpose: ローカルファイルシステム上のリソースをスキャン・コンバート・読み込みするプロバイダ
+    stateful: true
+    dependencies:
+      - ResourceProvider
+      - IResourceConverter
+      - Engine
+      - IScriptPlayer
+      - FileSystemWatcher
+      - PathUtils
+      - ObjectUtils
+      - Awaitable
+      - Error
+      - Resource
+      - ScriptsConfiguration
+    extension_points:
+      - IResourceConverterの実装をAddConverterで登録して対応ファイル形式を拡張可能
+      - ResourceProviderのLoadObjectとDisposeResourceをオーバーライド可能
+      - コンストラクタのreload引数でスクリプトファイル変更時のホットリロード監視を有効化可能
+notes: FileSystemWatcherはSynchronizationContext.Currentを保持し、ファイル変更イベント発生時にメインスレッドへリロード処理をポストする。パスプレースホルダー(%DATA%等)の解決はResolveRootで静的に行われる。
+confidence: high

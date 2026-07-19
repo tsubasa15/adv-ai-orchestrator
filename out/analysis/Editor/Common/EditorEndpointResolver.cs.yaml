@@ -1,0 +1,10 @@
+file: Editor/Common/EditorEndpointResolver.cs
+symbols:
+  - name: EditorEndpointResolver
+    kind: class
+    purpose: エディター内でEndpointを解決するための静的ヘルパークラス
+    stateful: true
+    dependencies: [Endpoint, EndpointResolver, ScriptAssets, Compiler]
+    extension_points: []
+notes: キャッシュされたEndpointResolverをCompiler.Symbolsで初期化し、ScriptAssets.GetAllPaths()を引数に渡して解決処理を実行する。静的クラスであり拡張ポイントを持たない。
+confidence: high

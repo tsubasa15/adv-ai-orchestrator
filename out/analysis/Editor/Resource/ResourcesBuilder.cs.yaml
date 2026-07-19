@@ -1,0 +1,10 @@
+file: Editor/Resource/ResourcesBuilder.cs
+symbols:
+  - name: ResourcesBuilder
+    kind: class
+    purpose: Naninovelリソースのビルド準備、処理、およびクリーンアップを管理するビルドパイプラインクラス
+    stateful: true
+    dependencies: [ResourceProviderConfiguration, Assets, Addressables, ListPool, SetPool, AssetDatabase, EditorUtility, EditorBuildSettings, Engine, PathUtils, EditorUtils, PackagePath]
+    extension_points: []
+notes: WebGLターゲット向けにVideoClipをNullVideoに置換し、実体をStreamingAssetsへコピーする特殊処理を行う。Addressablesの利用可否に応じて登録または一時フォルダへのコピーを分岐し、プロジェクトリソースとのGUID衝突チェックとビルドキャンセル対応を実装。
+confidence: high

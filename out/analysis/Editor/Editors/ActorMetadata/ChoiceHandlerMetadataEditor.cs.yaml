@@ -1,0 +1,10 @@
+file: Editor/Editors/ActorMetadata/ChoiceHandlerMetadataEditor.cs
+symbols:
+  - name: ChoiceHandlerMetadataEditor
+    kind: class
+    purpose: ChoiceHandlerMetadataのUnityエディタ
+    stateful: false
+    dependencies: [MetadataEditor<IChoiceHandlerActor, ChoiceHandlerMetadata>, IChoiceHandlerActor, ChoiceHandlerMetadata]
+    extension_points: []
+notes: クラス本体は空であり、親クラスの実装をそのまま利用する。独自拡張ポイントは定義されていない。
+confidence: high

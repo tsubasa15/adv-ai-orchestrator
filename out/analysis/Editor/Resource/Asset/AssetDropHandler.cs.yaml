@@ -1,0 +1,21 @@
+file: Editor/Resource/Asset/AssetDropHandler.cs
+symbols:
+  - name: AssetDropHandler
+    kind: class
+    purpose: Unityエディタ上のアセットまたはフォルダのドラッグ＆ドロップ操作を処理し、型制約を満たすアセットを収集して外部コールバックに渡す
+    stateful: true
+    dependencies:
+      - DroppedAsset
+      - DragAndDrop
+      - ProjectWindowUtil
+      - AssetDatabase
+      - EditorGUI
+      - GUILayoutUtility
+      - Event
+      - Type
+    extension_points:
+      - TypeConstraintプロパティによる受け入れアセット型のフィルタリング
+      - DropMessageプロパティによるドロップエリアのヘルプボックスメッセージ変更
+      - コンストラクタ引数onDropによるドロップ処理完了後のカスタムコールバック設定
+notes: フォルダドロップ時にAssetDatabase.FindAssetsで内部アセットを列挙し、相対パスを付与してDroppedAssetリストに追加する。DistinctByメソッドを使用しているため、.NET 6以降のランタイムまたは同等の拡張メソッド環境が必要。virtualメソッドやinterface実装は存在せず、プロパティ設定とコールバック注入のみが拡張手段となる。
+confidence: high

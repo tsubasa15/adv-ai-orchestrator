@@ -1,0 +1,10 @@
+file: Editor/Resource/Addressables/Addressables.cs
+symbols:
+  - name: Addressables
+    kind: class
+    purpose: Unity Addressable Asset SystemのEditor用APIを抽象化・委譲するファサード
+    stateful: false
+    dependencies: [IAddressables, UnityAddressables, NullAddressables, Resource]
+    extension_points: ["IAddressables インターフェースによる実装の差し替え", "#if ADDRESSABLES_AVAILABLE コンパイルフラグによる実装の切り替え"]
+notes: 静的キャッシュ(implCache)と遅延初期化(Initialize)により実装を管理。Addressableシステムがプロジェクトに導入されていない場合、NullAddressablesでNOP動作する。
+confidence: high

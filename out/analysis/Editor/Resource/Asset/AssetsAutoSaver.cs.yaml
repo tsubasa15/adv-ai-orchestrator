@@ -1,0 +1,10 @@
+file: Editor/Resource/Asset/AssetsAutoSaver.cs
+symbols:
+  - name: AssetsAutoSaver
+    kind: class
+    purpose: エディタ上でAssetsの変更を監視し、一定時間またはイベント発生時にJSONファイルとして自動保存する
+    stateful: true
+    dependencies: [Assets, EditorApplication, AssemblyReloadEvents, AssetDatabase, PathUtils, IOUtils, JsonUtility]
+    extension_points: []
+notes: 静的フィールドで変更フラグとバッファを管理。HandleEditorUpdateはコンパイル中や更新中は処理をスキップし、1秒以上の間隔でSaveAssetsを呼び出す。SaveAssetsはアトミック書き込みと強制インポートを使用。Initializeはイベント登録のみ行い、解除処理は明示的に実装されていない。
+confidence: high

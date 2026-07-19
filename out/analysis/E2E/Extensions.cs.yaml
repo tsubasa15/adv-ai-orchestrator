@@ -1,0 +1,10 @@
+file: E2E/Extensions.cs
+symbols:
+  - name: Extensions
+    kind: class
+    purpose: E2Eテスト実行時のエンジン設定変更・シーケンス制御・アサート・UI操作を拡張する静的ユーティリティクラス
+    stateful: false
+    dependencies: [E2E, ISequence, StateConfiguration, TransientGameStateSerializer, TransientGlobalStateSerializer, TransientSettingsStateSerializer, GlobalStateMap, SettingsStateMap, IScriptPlayer, ScriptPlayerConfiguration, TextPrintersConfiguration, ITitleUI, IStateManager, IPointerClickHandler, Choices, Condition, Async, Service, Input, Inputs, GameObject, EventSystem]
+    extension_points: [StateConfiguration, ScriptPlayerConfiguration, TextPrintersConfiguration]
+notes: 静的クラスでありインスタンス状態を持たない。WithConfigメソッド経由でNaninovelの設定クラスを差し替え、Service<T>経由で内部サービスにアクセスする。テスト用シーケンスの条件待ち(Once/On)、タイムアウト処理、UnityのEventSystemを介したUIクリック模擬、Choice選択処理を抽象化している。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Resource/Manager/IResourceProviderManager.cs
+symbols:
+  - name: IResourceProviderManager
+    kind: interface
+    purpose: リソースプロバイダーの初期状態確認、取得、収集を管理する
+    stateful: false
+    dependencies: [IEngineService<ResourceProviderConfiguration>, IHoldersTracker, IResourceProvider]
+    extension_points: [IEngineService<ResourceProviderConfiguration>による設定駆動動作, IHoldersTrackerによるホルダー追跡契約, CollectProvidersオーバーロードによるデフォルト実装提供]
+notes: インターフェース内にデフォルト実装を含むオーバーロードメソッドが存在するため、実装クラスは基本シグネチャのみを実装すればよい。
+confidence: high

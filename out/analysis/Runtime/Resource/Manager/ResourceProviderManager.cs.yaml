@@ -1,0 +1,31 @@
+file: Runtime/Resource/Manager/ResourceProviderManager.cs
+symbols:
+  - name: ResourceProviderManager
+    kind: class
+    purpose: リソースプロバイダーのライフサイクル管理、遅延初期化、およびUnityオブジェクトの保持/解放カウント追跡
+    stateful: true
+    dependencies:
+      - IResourceProviderManager
+      - ResourceProviderConfiguration
+      - IResourceProvider
+      - ProjectResourceProvider
+      - AddressableResourceProvider
+      - LocalResourceProvider
+      - NaniToScriptAssetConverter
+      - JpgOrPngToTextureConverter
+      - WavToAudioClipConverter
+      - Awaitable
+      - Error
+      - UnityEngine.AddressableAssets.Addressables
+      - Async
+    extension_points:
+      - Configuration プロパティ (virtual)
+      - ProviderByType / HoldersByObj 辞書フィールド (protected virtual)
+      - InitializeService / ResetService / DestroyService (virtual)
+      - GetProvider / CollectProviders / IsProviderInitialized (virtual)
+      - Hold / Release / CountHolders (virtual)
+      - InitializeProjectProvider / InitializeAddressableProvider / InitializeLocalProvider (protected virtual)
+      - InitializeProvider(string type) (protected virtual) - 文字列型名に基づくプロバイダー生成ファクトリ。設定でカスタム型名を指定可能
+      - GetHolders(Object) (protected virtual)
+notes: Addressables利用時はコンパイル時条件分岐で初期化。カスタムプロバイダーはリフレクションでパラメータレスコンストラクタを要求。HoldersByObjはUnityオブジェクトの予期せぬGC防止用。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Resource/Legacy/EditorResources.cs
+symbols:
+  - name: EditorResources
+    kind: class
+    purpose: レガシーリソースの移行状態とデータ管理
+    stateful: false
+    dependencies: [ScriptableObject, ResourceCategory, EditorResource, Asset, EditorUtils, EditorUtility, AssetDatabase, PathUtils, PackagePath]
+    extension_points: []
+    notes: 移行完了フラグ(migrated)とカテゴリ別リソースリストを保持し、EditorUtilsやAssetDatabaseを用いて移行対象アセットの取得・状態保存を行う。静的メソッドのみで構成されるユーティリティクラス。
+    confidence: high

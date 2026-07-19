@@ -1,0 +1,10 @@
+file: Editor/Resource/Addressables/NullAddressables.cs
+symbols:
+  - name: NullAddressables
+    kind: class
+    purpose: IAddressablesインターフェースのヌルオブジェクトパターン実装。Addressablesパッケージがプロジェクトに存在しない場合のフォールバックとして機能する。
+    stateful: false
+    dependencies: [IAddressables]
+    extension_points: []
+notes: すべてのメソッドが空実装（noop）であり、状態を保持しない。Addressablesパッケージの欠如時にエラーを回避するためのスタブとして使用される。
+confidence: high

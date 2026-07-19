@@ -1,0 +1,10 @@
+file: Runtime/Resource/ResourcePolicy.cs
+symbols:
+  - name: ResourcePolicy
+    kind: enum
+    purpose: スクリプト再生中のリソース読み込み・解放動作のポリシーを定義する
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 本ファイルは純粋な列挙体であり、外部からの継承やインターフェース実装による拡張は不可能。Conservative（標準/バランス）、Optimistic（読み込み画面最小化・ロールバック対応）、Lazy（メモリ節約・オンデマンド）の3つの動作モードを提供する。
+confidence: high

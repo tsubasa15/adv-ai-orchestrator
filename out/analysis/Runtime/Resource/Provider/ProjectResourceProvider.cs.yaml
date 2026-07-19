@@ -1,0 +1,19 @@
+file: Runtime/Resource/Provider/ProjectResourceProvider.cs
+symbols:
+  - name: ProjectResourceProvider
+    kind: class
+    purpose: Unityプロジェクト内の'Resources/Naninovel'フォルダ配下に配置されたアセットを非同期で読み込み・解放するリソースプロバイダー
+    stateful: true
+    dependencies:
+      - ResourceProvider
+      - ProjectResources
+      - Resources
+      - Awaitable
+      - Resource
+      - GameObject
+      - Component
+    extension_points:
+      - LoadObject: protected overrideメソッド。カスタムパス変換や非同期読み込み処理の差し替えが可能
+      - DisposeResource: protected overrideメソッド。リソース解放ロジックの拡張・変更が可能
+notes: コンストラクタでProjectResources.Collect()から収集したパスを初期化している。LoadObjectはResources.LoadAsyncを用いて非同期読み込みを行う。DisposeResourceではUnityの仕様上、GameObjectやComponentはアンロードできないため解放処理をスキップし、それ以外のアセットのみResources.UnloadAssetで解放する。
+confidence: high

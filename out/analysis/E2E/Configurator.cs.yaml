@@ -1,0 +1,10 @@
+file: E2E/Configurator.cs
+symbols:
+  - name: Configurator
+    kind: class
+    purpose: テストスイート用の設定プロバイダ。再生中に特定の設定をオーバーライド可能
+    stateful: true
+    dependencies: [ProjectConfigurationProvider, Configuration]
+    extension_points: ["Registerメソッド（virtual）による設定オーバーライドの登録", "GetConfigurationメソッド（override）による設定取得処理のカスタマイズ"]
+notes: 内部でDictionary<Type, List<Action<Configuration>>>を用いて型ごとの設定変更アクションを管理。ベース設定取得後に登録されたアクションを順次適用する。
+confidence: high

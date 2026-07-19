@@ -1,0 +1,10 @@
+file: Editor/Resource/Addressables/IAddressables.cs
+symbols:
+  - name: IAddressables
+    kind: interface
+    purpose: Unity Addressable Asset SystemのAPIを抽象化し、リソースの登録・解除・収集・ラベル付け・ビルドを管理する
+    stateful: false
+    dependencies: [ICollection<string>, IEnumerable<string>, CanBeNullAttribute]
+    extension_points: [IAddressablesインターフェースの実装をDIコンテナで差し替え可能]
+notes: エディタ専用インターフェース。Addressable Asset Systemの存在有無に関わらずプロジェクトで利用可能にするための抽象化レイヤー。GUIDとフルパスを紐付けてリソース管理を行う。
+confidence: high

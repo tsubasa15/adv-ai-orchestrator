@@ -1,0 +1,23 @@
+file: Editor/Editors/ActorMetadata/BackgroundMetadataEditor.cs
+symbols:
+  - name: BackgroundMetadataEditor
+    kind: class
+    purpose: BackgroundMetadataのUnityエディタ拡張。プレースホルダー背景の初期化とプロパティごとの描画ロジックを管理
+    stateful: false
+    dependencies:
+      - OrthoMetadataEditor<IBackgroundActor, BackgroundMetadata>
+      - BackgroundMetadata
+      - IBackgroundActor
+      - PlaceholderBackground
+      - PlaceholderBackgroundMetadata
+      - PlaceholderBackgroundAppearance
+      - AspectMatchMode
+      - SceneBackground
+      - ActorPosesEditor
+      - EditorUtils
+      - SerializedProperty
+    extension_points:
+      - Draw (overrideによる描画処理の差し替え)
+      - GetCustomDrawer (protected overrideによるプロパティごとのカスタム描画アクションの定義)
+notes: using staticによりPlaceholderBackgroundAppearanceのメンバを直接参照。GetCustomDrawerはswitch式で条件分岐し、base.GetCustomDrawerをフォールバックとして使用。
+confidence: high

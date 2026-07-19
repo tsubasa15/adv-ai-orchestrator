@@ -1,0 +1,22 @@
+file: Editor/Resource/Addressables/UnityAddressables.cs
+symbols:
+  - name: UnityAddressables
+    kind: class
+    purpose: Unity Addressablesパッケージ利用時のリソース登録・管理・ビルド実行クラス
+    stateful: true
+    dependencies:
+      - IAddressables
+      - AddressableAssetSettings
+      - AddressableAssetEntry
+      - AddressableAssetGroup
+      - AddressableUtils
+      - AddressablesLabeler
+      - Assets
+      - SetPool
+      - ListPool
+      - EditorUtility
+      - BundledAssetGroupSchema
+    extension_points:
+      - IAddressablesインターフェースの実装（Naninovelのアドレスブル管理システムへの差し替えポイント）
+notes: AddressableAssetSettingsのModificationイベントを購読し、内部辞書(byFullPath)とAddressableエントリを同期する。Buildメソッドでは除外GUIDの処理とビルド実行を一時退避・復元パターンで安全に実行する。
+confidence: high

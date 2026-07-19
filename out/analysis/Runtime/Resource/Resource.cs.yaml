@@ -1,0 +1,18 @@
+file: Runtime/Resource/Resource.cs
+symbols:
+  - name: Resource
+    kind: class
+    purpose: Unity Objectと一意のリソースパスを紐付けるラッパークラス
+    stateful: true
+    dependencies: [UnityEngine.Object, ObjectUtils]
+    extension_points: []
+    notes: 静的なInvalidインスタンスを保持。ValidプロパティでObjectの生存状態をチェック。UnityEngine.Objectへの暗黙的変換をサポート。
+    confidence: high
+  - name: Resource<TResource>
+    kind: class
+    purpose: 特定のUnity Object型に特化した型安全なリソースラッパークラス
+    stateful: true
+    dependencies: [Resource, UnityEngine.Object, Naninovel.Error]
+    extension_points: []
+    notes: 基底Resourceを継承し、Objectプロパティを型指定でオーバーライド。型キャスト失敗時にNaninovel.Errorをスロー。Fromファクトリメソッドで基底リソースから変換可能。
+    confidence: high

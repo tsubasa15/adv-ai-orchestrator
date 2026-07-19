@@ -1,0 +1,10 @@
+file: Runtime/Resource/Provider/ProjectResources.cs
+symbols:
+  - name: ProjectResources
+    kind: class
+    purpose: Resources/Naninovel 配下のプロジェクトリソースパスを管理・収集する
+    stateful: true
+    dependencies: [UnityEngine.ScriptableObject, UnityEngine.Application, UnityEngine.Resources, UnityEditor.AssetDatabase]
+    extension_points: []
+notes: エディタ実行時は AssetDatabase をスキャンして動的にパスを収集し、ビルド時は Resources.Load でキャッシュされたアセットを再利用する。収集されたパスは拡張子が自動的に除去される。virtual メンバーやインターフェースの実装がなく、外部からの振る舞い変更・拡張は不可能。
+confidence: high

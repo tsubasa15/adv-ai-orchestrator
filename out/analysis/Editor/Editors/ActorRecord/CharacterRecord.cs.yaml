@@ -1,0 +1,12 @@
+file: Editor/Editors/ActorRecord/CharacterRecord.cs
+symbols:
+  - name: CharacterRecord
+    kind: class
+    purpose: キャラクター専用のアクターレコードデータアセット
+    stateful: false
+    dependencies:
+      - ActorRecord<CharacterMetadata>
+      - CharacterMetadata
+    extension_points: []
+notes: 実装本体は空であり、基底クラスによる汎用ActorRecordの機能継承とUnityエディタ上のScriptableObject作成機能(CreateAssetMenu)のみを提供する。
+confidence: high

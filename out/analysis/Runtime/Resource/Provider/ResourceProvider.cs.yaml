@@ -1,0 +1,14 @@
+file: Runtime/Resource/Provider/ResourceProvider.cs
+symbols:
+  - name: ResourceProvider
+    kind: class
+    purpose: リソースの非同期読み込み、キャッシュ管理、アンロードを統括する抽象ベースクラス
+    stateful: true
+    dependencies: [IResourceProvider, Resource, Awaitable, AsyncSource, Async, ListPool, Error, Object]
+    extension_points:
+      - LoadObject (protected abstract: 具体的なリソース読み込み処理の実装)
+      - DisposeResource (protected abstract: 具体的なリソース破棄処理の実装)
+      - Paths, LoadedByPath, LoadingByPath (virtual: キャッシュ用コレクションの初期化・差し替え)
+      - Load, LoadAll, CollectPaths, Exists, Unload, UnloadAll, GetLoaded, CollectLoaded (virtual: 読み込み・収集・破棄フローのオーバーライド)
+notes: 同時ロードの競合防止にLoadingByPathとAsyncSourceを採用。Unload時は同一Objectの共有チェックを行い、重複参照がある場合は破棄をスキップする。
+confidence: high

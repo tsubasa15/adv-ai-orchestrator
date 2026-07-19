@@ -1,0 +1,10 @@
+file: Editor/Resource/Asset/AssetsEditor.cs
+symbols:
+  - name: AssetsEditor
+    kind: class
+    purpose: リソースレジストリ（Assets）のUnity Editor用GUIエディタを提供する
+    stateful: false
+    dependencies: [Assets, Asset, AssetDropHandler, PathUtils, ObjectUtils, Engine, SelectableTooltip, EditorUtils, ReorderableList, SerializedObject, SerializedProperty, Undo, ScriptableObject, UnityEngine.Object]
+    extension_points: []
+    notes: 静的クラスであり、内部でContextとAdapterを管理してReorderableListのカスタム描画を行う。GUIDベースのオブジェクトキャッシュ（objByGuid）と重複名チェック（names）を静的フィールドで保持するため、複数グループ同時編集時はキャッシュの整合性に注意が必要。
+    confidence: high

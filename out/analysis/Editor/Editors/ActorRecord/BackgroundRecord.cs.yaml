@@ -1,0 +1,10 @@
+file: Editor/Editors/ActorRecord/BackgroundRecord.cs
+symbols:
+  - name: BackgroundRecord
+    kind: class
+    purpose: バックグラウンド関連のアクターデータを定義するScriptableObjectアセット
+    stateful: true
+    dependencies: [ActorRecord<BackgroundMetadata>, BackgroundMetadata]
+    extension_points: []
+notes: 実装は空のクラス定義のみで、基底クラスとUnityのCreateAssetMenu属性に依存している。独自の実装や拡張ポイントは存在しない。
+confidence: high

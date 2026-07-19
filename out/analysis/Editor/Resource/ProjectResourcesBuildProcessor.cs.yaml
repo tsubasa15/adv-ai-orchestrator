@@ -1,0 +1,17 @@
+file: Editor/Resource/ProjectResourcesBuildProcessor.cs
+symbols:
+  - name: ProjectResourcesBuildProcessor
+    kind: class
+    purpose: ビルド前後でNaninovelプロジェクトリソースを一時的に生成・削除するビルドパイプラインフック
+    stateful: false
+    dependencies:
+      - IPreprocessBuildWithReport
+      - IPostprocessBuildWithReport
+      - BuildReport
+      - ProjectResources
+      - EditorUtils
+      - AssetDatabase
+    extension_points:
+      - IPreprocessBuildWithReport / IPostprocessBuildWithReport インターフェースの実装によるビルドフックの差し替え
+notes: TempFolderPathはハードコードされており、ビルド後に一時的なリソースフォルダを自動削除する。assetPathはProjectResources.AssetPathに依存する。
+confidence: high

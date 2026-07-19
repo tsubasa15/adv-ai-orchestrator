@@ -1,0 +1,10 @@
+file: E2E/ISequence.cs
+symbols:
+  - name: ISequence
+    kind: interface
+    purpose: テスト再生中に順序通りに完了するタスクのキューを管理する
+    stateful: false
+    dependencies: [IEnumerator, Action, Func<Awaitable>, Awaitable]
+    extension_points: [Enqueue(Action task), Enqueue(Func<Awaitable> task)]
+notes: IEnumeratorを継承しているため、標準的な列挙子パターンと互換性がある。AwaitableはNaninovelフレームワーク固有の非同期ラッパー型である。
+confidence: high

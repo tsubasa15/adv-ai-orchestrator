@@ -1,0 +1,16 @@
+file: Runtime/Resource/Loader/ResourceLoader.cs
+symbols:
+  - name: ResourceLoader<TResource>
+    kind: class
+    purpose: 指定されたリソース型を優先度付きのProvisionSourceリスト経由で非同期読み込み・解放・保持者管理を行うジェネリックリソースローダー
+    stateful: true
+    dependencies: [IResourceLoader<TResource>, IResourceLoader, ProvisionSource, IResourceProvider, IHoldersTracker, Resource<TResource>, AsyncSource<TResource>, Async, ListPool, SetPool, Error, Engine, Application, Object]
+    extension_points: [virtualメソッド群(GetLocalPath, Hold, Release, Unload, Reload, Load, LoadAll, Exists, CollectLoaded, CollectPaths等), virtualプロパティLoadingByLocalPath, OnLoaded/OnUnloadedイベント, コンストラクタ引数によるIResourceProvider/IHoldersTrackerの注入]
+  - name: LoadedResource
+    kind: class
+    purpose: 読み込み済みリソースのパス情報、有効性、および参照保持者(Holders)の追跡を管理する内部ラッパークラス
+    stateful: true
+    dependencies: [Resource<TResource>, ProvisionSource, HashSet<object>]
+    extension_points: []
+notes: 明示的なインターフェース実装(IResourceLoader)とジェネリック実装(IResourceLoader<TResource>)の両方を備え、リソースの参照カウント管理と非同期読み込み時の競合回避(LoadingByLocalPath)を内部で処理している。エディタ環境ではEditorResourceProviderの再読み込みをスキップする特殊な分岐が存在する。
+confidence: high

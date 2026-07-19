@@ -1,0 +1,20 @@
+file: Runtime/Resource/Provider/AddressableResourceProvider.cs
+symbols:
+  - name: AddressableResourceProvider
+    kind: class
+    purpose: Unity Addressablesシステムを用いてリソースの読み込みと解放を管理するプロバイダー
+    stateful: true
+    dependencies:
+      - ResourceProvider
+      - Addressables
+      - AddressableUtils
+      - Error
+      - Awaitable
+      - Object
+      - Paths
+      - Resource
+    extension_points:
+      - LoadObject (protected override)
+      - DisposeResource (protected override)
+notes: ADDRESSABLES_AVAILABLEマクロによる条件コンパイル対象。コンストラクタでAddressables.ResourceLocatorsをスキャンし、fullPathとaddressのマッピングを初期化する。DisposeResourceはリソースの有効性チェック後にAddressables.Releaseを呼び出す。
+confidence: high

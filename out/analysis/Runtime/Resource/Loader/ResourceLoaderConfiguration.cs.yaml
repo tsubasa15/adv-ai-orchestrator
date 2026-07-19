@@ -1,0 +1,19 @@
+file: Runtime/Resource/Loader/ResourceLoaderConfiguration.cs
+symbols:
+  - name: ResourceLoaderConfiguration
+    kind: class
+    purpose: シリアライズ可能なリソースローダーの構成データを保持し、ResourceLoaderやLocalizableResourceLoaderのインスタンスを生成するためのファクトリクラス
+    stateful: false
+    dependencies:
+      - IResourceProviderManager
+      - ILocalizationManager
+      - ResourceProviderConfiguration
+      - ResourceLoader<TResource>
+      - LocalizableResourceLoader<TResource>
+      - UnityEngine.Object
+    extension_points:
+      - ProviderTypesフィールドによるリソースプロバイダーの順序と種類の設定
+      - PathPrefixフィールドによるリソースパスプレフィックスのカスタマイズ
+      - ジェネリックファクトリメソッド(CreateFor, CreateLocalizableFor)によるローダー生成ロジックの拡張
+notes: ProviderTypesのデフォルト値はResourceProviderConfiguration.AddressableTypeNameとProjectTypeNameを参照している。ToStringメソッドはデバッグ出力用の文字列生成に使用される。クラス自体はvirtualやinterfaceを実装していないが、シリアライズ可能な構成データとしてUnityエディタ上で設定可能。
+confidence: high

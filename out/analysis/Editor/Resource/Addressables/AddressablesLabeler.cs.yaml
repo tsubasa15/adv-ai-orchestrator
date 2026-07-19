@@ -1,0 +1,25 @@
+file: Editor/Resource/Addressables/AddressablesLabeler.cs
+symbols:
+  - name: AddressablesLabeler
+    kind: class
+    purpose: シナリオスクリプトを解析し、コマンドパラメータから参照されるリソースパスを特定してAddressablesエントリにスクリプトベースのラベルを付与する
+    stateful: false
+    dependencies:
+      - AddressableAssetSettings
+      - AddressableAssetEntry
+      - Script
+      - Command
+      - ICommandParameter
+      - MetadataGenerator
+      - Compiler
+      - Resource
+      - AddressableUtils
+      - ValueContext
+      - ValueContextType
+      - NamedValueParser
+      - ListValueParser
+      - AssetDatabase
+      - EditorUtility
+    extension_points: []
+notes: ADDRESSABLES_AVAILABLEディレクティブで条件コンパイルされる。DynamicValueを持つパラメータは静的解決が不可能なため警告を発し処理をスキップする。ラベルはScripts/プレフィックス付きで付与され、バンドル分割の効率化を目的とする。
+confidence: high

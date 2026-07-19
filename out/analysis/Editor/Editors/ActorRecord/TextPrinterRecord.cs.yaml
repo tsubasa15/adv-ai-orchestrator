@@ -1,0 +1,10 @@
+file: Editor/Editors/ActorRecord/TextPrinterRecord.cs
+symbols:
+  - name: TextPrinterRecord
+    kind: class
+    purpose: テキストプリンター用のアクター設定レコード
+    stateful: true
+    dependencies: [ActorRecord<TextPrinterMetadata>, TextPrinterMetadata]
+    extension_points: []
+notes: CreateAssetMenu属性によりUnityエディタ上でAssetとして作成可能。クラス本体は空であり、実際の設定値や振る舞いは親クラスActorRecordおよびTextPrinterMetadataに委譲されている。
+confidence: high

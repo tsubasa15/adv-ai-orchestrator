@@ -1,0 +1,22 @@
+file: E2E/Coverage.cs
+symbols:
+  - name: Coverage
+    kind: class
+    purpose: テスト実行後のシナリオスクリプトカバレッジ情報を報告する
+    stateful: false
+    dependencies:
+      - ITestRunCallback
+      - IScriptPlayer
+      - IStatefulService<GlobalStateMap>
+      - GlobalStateMap
+      - IScriptManager
+      - Script
+      - PlayedScriptRegister
+      - IntRange
+      - ScriptPlaylist
+      - ObjectUtils
+    extension_points:
+      - ITestRunCallbackインターフェースの実装によるテストランナーフック
+      - Enabled静的プロパティによるレポート有効/無効の切り替え
+notes: 条件コンパイル(#if TEST_AVAILABLE)によりテストビルド時のみ有効化される。テスト終了時にIScriptPlayerのグローバル状態から再生済みスクリプトインデックスを取得し、ScriptLoaderと照合してカバレッジレポートを生成する。
+confidence: high

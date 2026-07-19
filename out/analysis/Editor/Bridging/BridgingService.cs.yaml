@@ -1,0 +1,23 @@
+file: Editor/Bridging/BridgingService.cs
+symbols:
+  - name: BridgingService
+    kind: class
+    purpose: 外部ツールとの連携（Bridging）を管理し、エンジン状態と外部サーバー間の双方向通信を調整する
+    stateful: true
+    dependencies:
+      - Engine
+      - IScriptPlayer
+      - Server
+      - EngineConfiguration
+      - MetadataGenerator
+      - Assets
+      - AssetProcessor
+      - IStateManager
+      - IScriptTrack
+      - Bridging.PlaybackSpot
+    extension_points:
+      - EngineConfiguration.EnableBridging による機能の有効化/無効化
+      - EngineConfiguration.AutoGenerateMetadata によるメタデータ自動生成の有効化/無効化
+      - AddServer/RemoveServer による外部 Server インスタンスの動的登録・解除
+    notes: 静的クラスとして実装されており、エンジン初期化・破棄時やエディタ再生モード切替時にイベントを購読してサーバー状態を同期する。メタデータ更新は0.5秒のデバウンス処理が適用されている。
+    confidence: high

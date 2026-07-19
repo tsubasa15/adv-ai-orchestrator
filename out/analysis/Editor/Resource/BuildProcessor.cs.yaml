@@ -1,0 +1,21 @@
+file: Editor/Resource/BuildProcessor.cs
+symbols:
+  - name: BuildProcessor
+    kind: class
+    purpose: ビルド前後のリソース準備・クリーンアップとビルドパイプラインのフック管理
+    stateful: true
+    dependencies:
+      - ResourcesBuilder
+      - ResourceProviderConfiguration
+      - TypesResolver
+      - ProjectStatsResolver
+      - BuildPlayerWindow
+      - Addressables
+      - Engine
+      - MenuPath
+    extension_points:
+      - ResourceProviderConfiguration.EnableBuildProcessing によるビルド処理の有効/無効設定
+      - ResourceProviderConfiguration.UseAddressables によるアドレス可能システムの使用切り替え
+      - BuildPlayerWindow.RegisterBuildPlayerHandler によるUnity標準ビルドフローのカスタムフック
+notes: 静的クラスでビルドライフサイクルを一元管理。Addressables未対応時はリソースを一時Resourcesフォルダにコピーするフォールバックを実装。MenuItem経由での手動ビルドにも対応。
+confidence: high
