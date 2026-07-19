@@ -1,0 +1,26 @@
+{
+  "task_id": "ADV-AUDIO-000",
+  "objective": "CRI ADX LEの導入要否を判断するため、Naninovel標準オーディオおよびUnity標準オーディオの機能分析結果を根拠として、「容量圧縮（HCA/ADX2）」「ボイスダッキング」「イントロ付きループBGM」の3観点について机上評価を行い、標準機能で不足する項目の一覧を成果物として出力する。実装は行わない。",
+  "allowed_paths": [
+    "Assets/AdvPlatform/Editor/Validation/AudioFeatureGapReport.md"
+  ],
+  "forbidden_paths": [
+    "Assets/Vendor/**",
+    "Assets/AdvPlatform/Runtime/**",
+    "Assets/AdvPlatform/Tests/**",
+    "Assets/Game/**"
+  ],
+  "acceptance_criteria": [
+    "成果物ファイル Assets/AdvPlatform/Editor/Validation/AudioFeatureGapReport.md が存在すること",
+    "レポートに評価観点「容量圧縮（HCA / ADX2フォーマット対応）」のセクションが存在し、Naninovel標準・Unity標準それぞれについて可否が明記されていること",
+    "レポートに評価観点「ボイスダッキング（ボイス再生中のBGM自動音量低減）」のセクションが存在し、Naninovel標準・Unity標準それぞれについて可否が明記されていること",
+    "レポートに評価観点「イントロ付きループBGM（イントロ区間を一度だけ再生しループ区間へ移行）」のセクションが存在し、Naninovel標準・Unity標準それぞれについて可否が明記されていること",
+    "各観点について、判断の根拠となったRuntime/Audio分析結果の該当シンボルまたはドキュメント箇所が引用されていること",
+    "標準機能で不足すると判断した項目が「不足項目サマリ」セクションに箇条書きでまとめられていること",
+    "不足項目サマリに記載された各項目に対して、CRI ADX LEで代替可能かどうかの見解が一行以上記載されていること",
+    "レポート内にコードの実装・疑似コード・UnityコンポーネントのInspector設定変更手順が含まれていないこと（机上分析のみ）",
+    "レポートの末尾に「CRI ADX LE導入を推奨する／推奨しない」のいずれかの結論と、その理由が2文以上で記載されていること",
+    "Assets/Vendor/ 以下のファイルに変更差分が存在しないこと"
+  ],
+  "max_attempts": 3
+}

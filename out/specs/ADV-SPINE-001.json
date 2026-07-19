@@ -1,0 +1,35 @@
+{
+  "task_id": "ADV-SPINE-001",
+  "objective": "SpineキャラクターをNaninovel公式Spine拡張（NaninovelSpine）を用いて表示する技術検証を行い、目パチループアニメの再生と、Naninovelのappearance切り替えがSpine側のアニメーション／スキンとどのように対応するかを確認する。本タスクはゲーム固有実装ではなく、AdvPlatform上でSpineキャラクターを安全に扱うための技術的仮説の検証が目的である。",
+  "allowed_paths": [
+    "Assets/AdvPlatform/Runtime/Presentation/**",
+    "Assets/AdvPlatform/Tests/EditMode/Presentation/**",
+    "Assets/AdvPlatform/Tests/PlayMode/Presentation/**",
+    "Assets/Game/Content/Characters/SpineVerification/**",
+    "Assets/Game/Scenario/SpineVerification/**",
+    "Assets/AdvPlatform/Editor/Validation/SpineVerification/**",
+    "Artifacts/SpineVerification/**",
+    "Docs/Verification/ADV-SPINE-001/**"
+  ],
+  "forbidden_paths": [
+    "Assets/Vendor/**",
+    "Assets/Vendor/Naninovel/**",
+    "Assets/Vendor/CRIWARE/**",
+    "Assets/Game/Runtime/**",
+    "Assets/AdvPlatform/Runtime/Audio/**",
+    "Assets/AdvPlatform/Runtime/Save/**",
+    "Assets/AdvPlatform/Runtime/Bootstrap/**"
+  ],
+  "acceptance_criteria": [
+    "【前提条件】Spineエディタのバージョンと、プロジェクトに導入されているspine-unityランタイムのバージョンが一致していることを `Docs/Verification/ADV-SPINE-001/env_check.md` に記録した上で、Unityコンパイルが警告・エラーなしで成功すること",
+    "【前提条件】URP用Spineシェーダー（Spine/Sprite/Skeleton-LitまたはSpine URP相当）がマテリアルに適用されており、Gameビュー上でSpineキャラクターが意図した外観で描画されること（スクリーンショットを `Artifacts/SpineVerification/rendering_check.png` に保存すること）",
+    "【前提条件】NaninovelSpine拡張パッケージがAssets/Vendor/以下に配置されており、そのファイルに一切変更が加えられていないこと（Vendor変更検査スクリプトで自動検出できること）",
+    "【アニメ確認】Naninovelのシナリオスクリプト（.naniファイル）から @char コマンドのみを使用してSpineキャラクターを表示でき、かつ目パチ相当のループアニメーション（アニメーション名は `blink` を想定）がエンジン開始後に自動的に再生され続けること",
+    "【アニメ確認】目パチループアニメが、シナリオのセリフ送りや選択肢表示などのNaninovel標準進行操作をしても停止・リセットされないことをPlayModeテストで確認し、テスト結果が `Artifacts/SpineVerification/playmode_result.xml` に出力されること",
+    "【appearance対応確認】Naninovelの appearance 指定（例: @char SpineChara.Angry）がSpine側の「アニメーション切り替え」として機能するパターンと「スキン切り替え」として機能するパターンをそれぞれ1種類以上検証し、どちらの方式が採用されているか、または両立可能かを `Docs/Verification/ADV-SPINE-001/appearance_mapping.md` に図解付きで記録すること",
+    "【appearance対応確認】appearanceの切り替えが、NaninovelSpine拡張の公開APIまたはカスタムパラメータを経由して行われており、Assets/Vendor/以下のファイルを直接改変していないこと",
+    "【境界確認】検証用のキャラクター定義・シナリオファイル・テストコードがすべて allowed_paths 内に存在し、forbidden_paths 内のファイルに一切変更が加えられていないこと（CIの禁止パス差分チェックで自動検出できること）",
+    "【成果物】技術検証レポート `Docs/Verification/ADV-SPINE-001/report.md` が作成されており、以下の項目をすべて含むこと: (1)バージョン一致確認結果, (2)URPシェーダー適用確認結果, (3)ループアニメ再生の実装方法と動作確認結果, (4)appearanceとSpineアニメ／スキンの対応関係の結論, (5)AdvPlatformへの組み込み時に必要な拡張ポイントの候補リスト, (6)未解決の技術的リスクと次のタスクへの推奨事項"
+  ],
+  "max_attempts": 3
+}

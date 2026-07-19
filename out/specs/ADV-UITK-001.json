@@ -1,0 +1,31 @@
+{
+  "task_id": "ADV-UITK-001",
+  "objective": "UI ToolkitとNaninovelの同居可否を技術検証する。Naninovel実行中の画面にUI Toolkit製の設定パネルを重ね、「表示の前後関係制御」「クリックのNaninovel側への漏れ防止」「カスタムコマンドからの開閉」の3点を確認し、恩恵がなければuGUIへ撤退する判断材料を得る。",
+  "allowed_paths": [
+    "Assets/AdvPlatform/Runtime/Presentation/**",
+    "Assets/AdvPlatform/Editor/Preview/**",
+    "Assets/AdvPlatform/Tests/EditMode/Presentation/**",
+    "Assets/AdvPlatform/Tests/PlayMode/Presentation/**",
+    "Assets/Game/Runtime/**",
+    "Assets/Game/Scenario/**"
+  ],
+  "forbidden_paths": [
+    "Assets/Vendor/**",
+    "Assets/AdvPlatform/Runtime/Audio/**",
+    "Assets/AdvPlatform/Runtime/Save/**",
+    "Assets/AdvPlatform/Runtime/Content/**",
+    "Assets/AdvPlatform/Runtime/Bootstrap/**",
+    "Assets/AdvPlatform/Runtime/Scenario/**"
+  ],
+  "acceptance_criteria": [
+    "Unityコンパイルが成功する（batchmode -quit で exit code 0）",
+    "UI ToolkitのPanelSettings.sortingOrderをNaninovelのCanvas.sortingOrderより大きい値に設定したとき、設定パネルがNaninovelのテキスト・キャラクター表示より手前に描画されることをPlayModeテストまたは目視キャプチャで確認し、結果をレポートに記録する",
+    "UI ToolkitのPanelSettings.sortingOrderをNaninovelのCanvas.sortingOrderより小さい値に設定したとき、設定パネルがNaninovel表示より奥に描画されることを同様に確認し、結果をレポートに記録する",
+    "設定パネルの表示中にパネル領域内をクリックしたとき、NaninovelのIInputManagerが検出するSubmit／Continueアクションが発火しないことをPlayModeテストで検証し、Pass／Failをレポートに記録する",
+    "設定パネルの非表示中（通常のNaninovel動作中）にクリックしたとき、Naninovelのテキスト送り（Continueアクション）が正常に発火することをPlayModeテストで検証し、Pass／Failをレポートに記録する",
+    "Naninovelカスタムコマンド @openSettingsPanel を実行すると設定パネルが表示され、@closeSettingsPanel を実行すると非表示になることをPlayModeテストで検証し、Pass／Failをレポートに記録する",
+    "上記カスタムコマンドが Assets/AdvPlatform/Runtime/Presentation/ 以下に実装されており、Assets/Vendor/ 以下のファイルが一切変更されていないことをGit差分で確認する",
+    "検証結果をまとめたレポートファイル Artifacts/Reports/ADV-UITK-001-report.md を出力する。レポートには「UI Toolkit採用可」または「uGUI撤退推奨」の結論と、その根拠（各検証項目のPass／Fail・sortingOrder実測値・クリック漏れ有無）を含む"
+  ],
+  "max_attempts": 3
+}

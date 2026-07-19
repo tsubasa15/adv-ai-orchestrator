@@ -1,0 +1,10 @@
+file: Runtime/Resource/Loader/NullResourceLoader.cs
+symbols:
+  - name: NullResourceLoader
+    kind: class
+    purpose: リソース読み込み操作を何もしないダミー実装（Null Objectパターン）
+    stateful: false
+    dependencies: [IResourceLoader, Resource, Awaitable, Async, Object]
+    extension_points: []
+notes: すべてのメソッドがデフォルト値または空のコレクションを返すか何もしない。リソース管理のフォールバックまたはテスト用として使用される。
+confidence: high

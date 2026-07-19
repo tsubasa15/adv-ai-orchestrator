@@ -1,0 +1,12 @@
+file: Runtime/Resource/Loader/IHoldersTracker.cs
+symbols:
+  - name: IHoldersTracker
+    kind: interface
+    purpose: Unityオブジェクトの保持者追跡と破棄制御用
+    stateful: false
+    dependencies:
+      - UnityEngine.Object
+    extension_points:
+      - インターフェースによる実装の差し替え（DIコンテナ経由）
+notes: 保持者数が0になった際のUnityオブジェクト破棄ロジックは実装依存。holder引数はobject型のため任意の型を保持者として登録可能。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Resource/Converters/WavToAudioClipConverter.cs
+symbols:
+  - name: WavToAudioClipConverter
+    kind: class
+    purpose: .wavファイルの生バイトデータをAudioClipに変換するリソースコンバーター
+    stateful: false
+    dependencies: [IResourceConverter, AudioClip, UnityEngine.Object, System.IO.Path, System.BitConverter]
+    extension_points: []
+notes: コード内でWAVヘッダーサイズを444バイトとして固定しているが、通常は44バイトであるため実装上の誤記または特殊なフォーマット対応の可能性あり。PCM16 44100Hzステレオのみ対応。仮想メソッドやオーバーライドポイントなし。
+confidence: high

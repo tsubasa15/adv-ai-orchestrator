@@ -1,0 +1,16 @@
+file: Runtime/Resource/Converters/TxtToTextAssetConverter.cs
+symbols:
+  - name: TxtToTextAssetConverter
+    kind: class
+    purpose: .txtファイルのバイト列をUTF-8でデコードしUnityのTextAssetに変換するリソースコンバータ
+    stateful: false
+    dependencies:
+      - IResourceConverter
+      - System.IO.Path
+      - System.Text.Encoding
+      - UnityEngine.Object
+      - UnityEngine.TextAsset
+    extension_points:
+      - IResourceConverterインターフェースの実装により、外部から差し替え・登録が可能
+notes: UTF-8エンコーディングを固定でハードコードしているため、Shift_JISやEUC-JPなどの他のエンコーディングには対応しない。
+confidence: high

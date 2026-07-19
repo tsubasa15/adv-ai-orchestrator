@@ -1,0 +1,16 @@
+file: Runtime/Resource/Loader/IResourceLoader.cs
+symbols:
+  - name: IResourceLoader
+    kind: interface
+    purpose: 特定型のResourceオブジェクトを複数のIResourceProviderにわたって管理し、パス解決、読み込み、保持/解放、更新を行う
+    stateful: false
+    dependencies: [Naninovel.Resource, Naninovel.IResourceProvider, Naninovel.Awaitable, UnityEngine.Object, System.Collections.Generic.ICollection, System.Collections.Generic.IReadOnlyCollection, System.Collections.Generic.ISet]
+    extension_points: [インターフェース実装によるカスタマイズ]
+  - name: IResourceLoader<TResource>
+    kind: interface
+    purpose: 特定のUnityEngine.Object派生型に特化したResource管理インターフェース。型安全な読み込み・解放とイベントを提供
+    stateful: false
+    dependencies: [Naninovel.Resource<TResource>, Naninovel.IResourceLoader, Naninovel.Awaitable, UnityEngine.Object, System.Action]
+    extension_points: [インターフェース実装によるカスタマイズ, OnLoaded/OnUnloadedイベントへの購読]
+notes: 両インターフェースは状態を持たないが、リソースのライフサイクル（読み込み・保持・解放・更新）を管理する契約を定義している。Awaitableを使用しているため非同期処理を前提としている。
+confidence: high

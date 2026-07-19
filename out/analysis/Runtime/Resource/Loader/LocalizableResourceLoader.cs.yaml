@@ -1,0 +1,23 @@
+file: Runtime/Resource/Loader/LocalizableResourceLoader.cs
+symbols:
+  - name: LocalizableResourceLoader<TResource>
+    kind: class
+    purpose: リソースのローカライズ版読み込みとロケール変更時の自動リロードを管理するリソースローダー
+    stateful: true
+    dependencies:
+      - ResourceLoader<TResource>
+      - ILocalizationManager
+      - IResourceProvider
+      - IHoldersTracker
+      - UnityEngine.Object
+      - Async
+      - Awaitable
+    extension_points:
+      - OnLocalizedイベントによる外部購読
+      - OverrideLocaleプロパティによる実行時ロケール上書き
+      - FallbackToSourceコンストラクタ引数によるフォールバック動作設定
+      - InitializeProvisionSources()メソッドのprotectedアクセスによる提供元リスト構築のサブクラス拡張
+      - HandleLocaleChanged()メソッドのprotectedアクセスによるロケール変更時のカスタムリロード処理のオーバーライド
+      - ResourceLoader<TResource>ベースクラスからの継承による仮想メソッドのオーバーライド
+notes: ロケール変更時にLoadedByFullPathから現在読み込み済みのリソースを走査し、IsLocalizedでローカライズ版が存在するか判定して非同期で再読み込みする。AwaitableとAsyncユーティリティを使用して並列タスクを管理している。
+confidence: high

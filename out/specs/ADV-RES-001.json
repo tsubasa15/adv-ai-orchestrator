@@ -1,0 +1,28 @@
+{
+  "task_id": "ADV-RES-001",
+  "objective": "NaninovelのResourceProviderをAddressables経由のAssetBundleへ切り替えられるかを技術検証する。背景1枚・ボイス1本をBundle経由でロード・表示・再生できることをゴールとし、AdvPlatform 0.1のコンテンツ供給基盤として採用可否を判断できる状態にする。",
+  "allowed_paths": [
+    "Assets/AdvPlatform/Runtime/Content/**",
+    "Assets/AdvPlatform/Editor/Build/**",
+    "Assets/AdvPlatform/Tests/EditMode/**",
+    "Assets/AdvPlatform/Tests/Bundle/**",
+    "Assets/Game/Content/**",
+    "Docs/Investigation/ADV-RES-001/**"
+  ],
+  "forbidden_paths": [
+    "Assets/Vendor/**",
+    "Assets/AdvPlatform/Runtime/Audio/**",
+    "Assets/AdvPlatform/Runtime/Save/**",
+    "Assets/Game/Runtime/**"
+  ],
+  "acceptance_criteria": [
+    "Docs/Investigation/ADV-RES-001/analysis.yaml が存在し、Runtime/Resource および Editor/Resource の分析結果（symbol・purpose・extension_strategy・source_version・confidence の各フィールド）が記載されている",
+    "analysis.yaml に以下の問いに対する結論フィールド（answer・confidence・evidence）がそれぞれ記載されている： (1)ResourceProviderをAddressablesへ切り替える公式手順、 (2)AuthoringMode（Editor直接参照）とBundle実機動作の切替方法",
+    "背景1枚をAddressables経由のAssetBundleからロードしてNaninovel上に表示するPlayModeテストが存在し、パスする",
+    "ボイス1本をAddressables経由のAssetBundleからロードしてNaninovel上で再生するPlayModeテストが存在し、パスする",
+    "Unityコンパイルが -batchmode で成功する",
+    "Assets/Vendor/ 以下のファイルに対するGit差分が存在しない",
+    "Docs/Investigation/ADV-RES-001/findings.md に「採用してよい方針」「要追加検証の方針」「保留する方針」の3区分で結論が記載されている"
+  ],
+  "max_attempts": 3
+}
