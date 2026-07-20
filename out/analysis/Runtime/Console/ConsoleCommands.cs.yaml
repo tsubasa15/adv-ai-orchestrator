@@ -1,0 +1,10 @@
+file: Runtime/Console/ConsoleCommands.cs
+symbols:
+  - name: ConsoleCommands
+    kind: class
+    purpose: "ビルトインデバッグコンソールコマンドの実装と初期化、コマンド入力の前処理を提供する"
+    stateful: false
+    dependencies: [Engine, IInputManager, ConsoleGUI, IUIManager, IClickThroughPanel, InputPreprocessor, IScriptNavigatorUI, DebugInfoGUI, CustomVariableGUI, IScriptPlayer, Compiler, ConsoleCommandAttribute]
+    extension_points: [Engine.Types.ConsoleCommandHosts (カスタムコマンドホスト型の登録先), ConsoleCommandAttribute (コマンドメソッドのマーキング用属性)]
+    notes: "Rewindメソッドはasync voidでForget()を使用しており、ロールバックスタックの容量制限や行の存在チェックを行う。ProcessCommandInputはCompiler.Symbols.CommandLineで始まる入力を検出し、IScriptPlayer.MainTrack.ExecuteTransientCommandに委譲する。InitializeConsoleはUIの表示/非表示コールバックと入力プリプロセッサの登録を行う。"
+    confidence: high

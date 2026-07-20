@@ -1,0 +1,16 @@
+file: Runtime/Actor/Common/MonoBehaviourActor.cs
+symbols:
+  - name: MonoBehaviourActor
+    kind: class
+    purpose: "Unity GameObjectを基盤としたNaninovelアクターの抽象基底クラス。状態管理、トゥイーン処理、ライフサイクルを統括する"
+    stateful: true
+    dependencies: ["IActor", "IDisposable", "UnityEngine.GameObject", "UnityEngine.Transform", "UnityEngine.Vector3", "UnityEngine.Quaternion", "UnityEngine.Color", "Naninovel.Tweener", "Naninovel.VectorTween", "Naninovel.ColorTween", "Naninovel.Awaitable", "Naninovel.Async", "Naninovel.AsyncToken", "Naninovel.ActorAnchor", "Naninovel.ObjectUtils", "Naninovel.Engine", "Naninovel.CancelOnDestroy", "Naninovel.Error"]
+    extension_points: ["virtualプロパティ(Id, Appearance, Visible, Position, Rotation, Scale, TintColor, GameObject, Transform, Anchors)", "virtualメソッド(Initialize, ChangeAppearance, ChangeVisibility, ChangePosition, ChangeRotation, ChangeScale, ChangeTintColor, Dispose, GetDestroyCancellationToken, GetBehaviourPosition, SetBehaviourPosition, GetBehaviourRotation, SetBehaviourRotation, GetBehaviourScale, SetBehaviourScale, CreateHostObject, GetOrCreateParent)", "abstractメソッド(GetBehaviourTintColor, SetBehaviourTintColor, BuildActorGroup)", "イベント(OnAppearanceChanged, OnVisibilityChanged, OnPositionChanged, OnRotationChanged, OnScaleChanged, OnTintColorChanged)"]
+  - name: MonoBehaviourActor<TMeta>
+    kind: class
+    purpose: "メタデータ型を制約としたジェネリック版アクター基底クラス。アクターグループ名の自動生成を実装する"
+    stateful: true
+    dependencies: ["Naninovel.ActorMetadata", "Naninovel.MonoBehaviourActor"]
+    extension_points: ["virtualプロパティ(ActorMeta)", "protectedコンストラクタ"]
+notes: "Tint Colorの取得・設定は抽象メソッドとして定義されており、サブクラスがレンダリングパイプラインに応じた実装を強制される。位置・回転・スケールのトゥイーン開始前に既存のトゥイーンを強制終了する仕組みが組み込まれている。親オブジェクトの生成はBuildActorGroupの結果に依存し、空文字列の場合はエラーをスローする。"
+confidence: high

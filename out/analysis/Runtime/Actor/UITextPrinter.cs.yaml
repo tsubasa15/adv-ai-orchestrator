@@ -1,0 +1,27 @@
+file: Runtime/Actor/UITextPrinter.cs
+symbols:
+  - name: UITextPrinter
+    kind: class
+    purpose: "ITextPrinterActorインターフェースを実装し、UITextPrinterPanelを介してテキストメッセージの表示・管理・アニメーションを制御するアクター"
+    stateful: true
+    dependencies:
+      - ITextPrinterActor
+      - MonoBehaviourActor<TextPrinterMetadata>
+      - UITextPrinterPanel
+      - IUIManager
+      - ILocalizationManager
+      - IResourceProviderManager
+      - PrintedMessage
+      - MessageTemplate
+      - AspectMonitor
+    extension_points:
+      - "OnMessagesChanged, OnTemplatesChanged イベント"
+      - "RevealProgress, AnchoringAllowed プロパティ"
+      - "Messages, Templates, AspectMonitor フィールド"
+      - "AddMessage, AppendText, SetMessages, CollectMessages, FindMessage メソッド"
+      - "SetTemplates, CollectTemplates, FindTemplate メソッド"
+      - "Reveal メソッド"
+      - "LoadUIPrefab, SetRevealProgress, SetAppearance, SetVisible メソッド"
+      - "HandleAspectChanged, HandleLocaleChanged, CancelRevealTextRoutine メソッド"
+notes: "IUIManagerを介してUIパネルの生成・破棄を管理。AspectMonitorで画面アスペクト比変更時のアンカー位置を補正。ILocalizationManagerのロケール変更イベントでメッセージを再設定。RevealアニメーションはCancellationTokenSourceで制御。PrinterPanelへの委譲が中心のため、UI構造の変更にはパネル側の実装依存度が高い。"
+confidence: high

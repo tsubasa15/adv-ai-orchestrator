@@ -1,0 +1,10 @@
+file: Runtime/Commands/Branching/Unless.cs
+symbols:
+  - name: Unless
+    kind: class
+    purpose: "条件式がfalseの場合のみブロック内の処理を実行する逆条件分岐の開始コマンド"
+    stateful: false
+    dependencies: [BeginIf, BranchTraits, DocAttribute, BranchingGroupAttribute, BranchAttribute, IgnoreAttribute]
+    extension_points: [EvaluateExpression (protected override), BeginIfのvirtualメンバ]
+notes: "EvaluateExpressionメソッドはbase.EvaluateExpression()の結果を論理否定するのみで、@ifコマンドの逆動作を簡潔に実装している。[Doc]属性によりスクリプトガイドのドキュメントが定義されている。"
+confidence: high

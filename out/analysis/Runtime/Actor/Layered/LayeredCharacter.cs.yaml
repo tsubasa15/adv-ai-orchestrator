@@ -1,0 +1,10 @@
+file: Runtime/Actor/Layered/LayeredCharacter.cs
+symbols:
+  - name: LayeredCharacter
+    kind: class
+    purpose: "レイヤード方式のキャラクターアクターを実装し、外観の読み込み、視線方向の変更、リップシンク制御を管理する"
+    stateful: true
+    dependencies: ["LayeredActorBehaviour", "CharacterMetadata", "ICharacterActor", "Commands.LipSync.IReceiver", "CharacterLipSyncer", "EmbeddedAppearanceLoader<GameObject>", "CharacterLookDirection", "Tween", "AsyncToken", "Awaitable"]
+    extension_points: ["GetLookDirection() (protected virtual)", "SetLookDirection(CharacterLookDirection) (protected virtual)", "ICharacterActor インターフェース", "Commands.LipSync.IReceiver インターフェース"]
+notes: "視線方向の変更はTransitionalRendererとBehaviourに委譲し、OnLookDirectionChangedイベントを発行する。リップシンクはCharacterLipSyncerで管理され、AllowLipSyncで有効無効を切り替える。"
+confidence: high

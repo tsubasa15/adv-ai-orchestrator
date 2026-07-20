@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptableUI/DragDrop.cs
+symbols:
+  - name: DragDrop
+    kind: class
+    purpose: "uGUIオブジェクトにドラッグ＆ドロップ動作を実装するMonoBehaviour"
+    stateful: true
+    dependencies: ["DragDropHandle", "RectTransform", "Canvas", "ObjectUtils", "Vector2"]
+    extension_points: ["Awake", "OnEnable", "OnDisable", "HandleDrag", "Inspector設定(handle, clipOverCanvas)"]
+notes: "DragDropHandleのOnDraggedイベントに依存して位置更新を行う。CanvasのRenderModeとscaleFactorを考慮した座標変換を実装。AssertRequiredObjectsで必須コンポーネントを検証。"
+confidence: high

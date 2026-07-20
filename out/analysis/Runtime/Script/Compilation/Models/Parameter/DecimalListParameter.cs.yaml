@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/DecimalListParameter.cs
+symbols:
+  - name: DecimalListParameter
+    kind: class
+    purpose: "シリアライズ可能なコマンドパラメータとして、NullableFloat値のコレクションを表現する"
+    stateful: true
+    dependencies: ["ParameterList<NullableFloat>", "NullableFloat", "List<float?>", "float?[]", "System.SerializableAttribute"]
+    extension_points: ["ParseItemValueText (protected override method for custom item parsing)"]
+    notes: "基底クラスParameterList<NullableFloat>を継承し、Valueプロパティを介してコレクション状態を保持する。List<float?>およびfloat?[]との暗黙的変換演算子を定義し、LINQを使用して要素を変換する。ParseItemValueTextをオーバーライドしてParseFloatTextを呼び出すことで、テキストからNullableFloatへの変換ロジックを定義する。"
+    confidence: high

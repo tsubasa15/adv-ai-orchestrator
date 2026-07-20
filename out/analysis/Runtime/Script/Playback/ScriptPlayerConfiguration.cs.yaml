@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/ScriptPlayerConfiguration.cs
+symbols:
+  - name: ScriptPlayerConfiguration
+    kind: class
+    purpose: "スクリプト再生プレイヤーの動作設定を格納する設定クラス"
+    stateful: false
+    dependencies: [Configuration, PlayerSkipMode]
+    extension_points: []
+notes: "後方互換性のために残されている WaitByDefault フィールドは次リリースで削除予定であることがツールチップで警告されている。"
+confidence: high

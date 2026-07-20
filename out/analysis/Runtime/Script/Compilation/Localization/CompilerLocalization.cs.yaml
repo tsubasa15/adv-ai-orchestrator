@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Localization/CompilerLocalization.cs
+symbols:
+  - name: CompilerLocalization
+    kind: class
+    purpose: "ロケール固有のNaniScriptコンパイラシンボル、プレフィックス、コマンド/関数/定数エイリアスを定義するScriptableObject"
+    stateful: true
+    dependencies: [ScriptableObject, Symbols, CommandLocalization, FunctionLocalization, ConstantLocalization, ParameterLocalization, Command, ExpressionFunctions, CommandParameter]
+    extension_points: ["ScriptableObjectアセットとしてインスペクタで設定可能", "継承による拡張（sealedではない）"]
+    notes: "デフォルト値はSymbols.Canonから取得。[ContextMenu]属性付きのプライベートメソッドはエディタ拡張用。リストフィールドはnew()で初期化されているためnull参照の心配はないが、実行時に変更する場合は注意が必要。"
+    confidence: high

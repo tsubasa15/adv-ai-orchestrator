@@ -1,0 +1,10 @@
+file: Runtime/Engine/EngineConfiguration.cs
+symbols:
+  - name: EngineConfiguration
+    kind: class
+    purpose: "エンジン全体の動作設定と初期化オプションを管理する設定クラス"
+    stateful: false
+    dependencies: ["Configuration", "ScriptableUIBehaviour"]
+    extension_points: []
+notes: "プロジェクト設定エディタで編集可能な設定アセット。外部からの継承や仮想メソッドによる拡張ポイントは定義されていない。"
+confidence: high

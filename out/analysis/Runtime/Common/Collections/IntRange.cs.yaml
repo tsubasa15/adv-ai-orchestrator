@@ -1,0 +1,10 @@
+file: Runtime/Common/Collections/IntRange.cs
+symbols:
+  - name: IntRange
+    kind: struct
+    purpose: "整数の範囲（開始インデックスと終了インデックスを含む）を表す値型"
+    stateful: true
+    dependencies: [System, UnityEngine]
+    extension_points: []
+notes: "構造体として定義されているが、フィールドは readonly 修飾子がないため実行時に状態変更可能。Unity シリアライズ対応のため [SerializeField] 属性を使用。GetHashCode 実装で ReSharper の警告を抑制するコメントが記載されている。"
+confidence: high

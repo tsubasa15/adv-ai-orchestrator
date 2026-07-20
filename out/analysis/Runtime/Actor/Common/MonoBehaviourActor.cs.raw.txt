@@ -1,7 +1,0 @@
-file: Runtime/Actor/Common/MonoBehaviourActor.cs
-symbols:
-  - name: MonoBehaviourActor
-    kind: abstract class
-    purpose: IActorインターフェースを実装し、UnityのGameObjectとTransformを介してアクターの外観・位置・回転・スケール・色を管理・アニメーションさせるホストオブジェクトの生成と破棄を担う。
-    stateful: true
-    dependencies: [IActor, IDisposable,

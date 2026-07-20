@@ -1,0 +1,10 @@
+file: Runtime/UI/TextPrinter/UITextPrinterPanel.cs
+symbols:
+  - name: UITextPrinterPanel
+    kind: class
+    purpose: "テキストプリンターのUI表示・メッセージ管理・文字表示アニメーションを制御する抽象ベースクラス"
+    stateful: true
+    dependencies: [CustomUI, IManagedUI, CanvasGroup, RectTransform, MessageTemplate, PrintedMessage, IScriptPlayer, ICharacterManager, Engine, Awaitable, AsyncToken]
+    extension_points: ["RevealProgress (abstract property)", "Appearance (abstract property)", "SetMessages (abstract method)", "AddMessage (abstract method)", "AppendText (abstract method)", "RevealMessages (abstract method)", "SetAwaitInputIndicatorVisible (abstract method)", "Content (virtual property)", "TintColor (virtual property)", "DefaultTemplates (virtual property)", "AnchoringAllowed (virtual property)", "SetTemplates (virtual method)", "SetTintColor (protected virtual method)", "FormatMessage (protected virtual method)", "HandleAwaitInput (protected virtual method)", "defaultTemplates (serialized field)", "onTintChanged (serialized event)"]
+notes: "IManagedUI.ChangeVisibilityを明示的に実装し、@showUI/@hideUIコマンドの使用を禁止して@show/hidePrinterコマンドを推奨する。FormatMessageメソッド内でデフォルトテンプレートと設定テンプレートを著者ラベルに基づいて順序適用する。AwakeでIScriptPlayerとICharacterManagerをEngineから取得し、 OnDestroyでイベント購読を解除する。"
+confidence: high

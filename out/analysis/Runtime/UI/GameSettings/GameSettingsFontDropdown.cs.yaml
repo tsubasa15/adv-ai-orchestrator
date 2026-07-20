@@ -1,0 +1,10 @@
+file: Runtime/UI/GameSettings/GameSettingsFontDropdown.cs
+symbols:
+  - name: GameSettingsFontDropdown
+    kind: class
+    purpose: "ゲーム設定用のフォント選択ドロップダウンUIを管理し、ロケールと設定に基づいてオプションを動的に生成・適用する"
+    stateful: true
+    dependencies: ["ScriptableDropdown", "IUIManager", "ILocalizationManager", "ICommunityLocalization", "Engine", "ListPool", "UIComponent"]
+    extension_points: ["InitializeOptions() (virtual)", "GetCurrentIndex() (virtual)", "HandleLocaleChanged() (virtual)", "DefaultFontName (static managed text field)"]
+notes: "ロケール変更時にドロップダウンのオプションを再構築する。コミュニティローカライゼーション有効時または表示可能なフォントオプションが1つ以下の場合は親オブジェクトを非表示にする。ListPoolを使用して文字列リストの割り当てを最適化している。"
+confidence: high

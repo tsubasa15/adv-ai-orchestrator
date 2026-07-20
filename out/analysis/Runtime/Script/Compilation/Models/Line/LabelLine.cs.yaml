@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Line/LabelLine.cs
+symbols:
+  - name: LabelLine
+    kind: class
+    purpose: "スクリプト内のナビゲーション用テキストマーカーを表す行データ"
+    stateful: true
+    dependencies: ["ScriptLine", "UnityEngine"]
+    extension_points: []
+notes: "シリアライズフィールドを持つ単純なデータ保持クラスであり、外部からの振る舞い拡張は定義されていない。"
+confidence: high

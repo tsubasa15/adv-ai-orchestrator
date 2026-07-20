@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanelSkipButton.cs
+symbols:
+  - name: ControlPanelSkipButton
+    kind: class
+    purpose: "スキップモード切替ボタンを制御し、スキップ状態に応じてラベルのカラー乗算値を更新する"
+    stateful: true
+    dependencies: [ScriptableLabeledButton, IScriptPlayer, Engine, UIComponent]
+    extension_points: [Awake, OnEnable, OnDisable, OnButtonClick]
+notes: "OnEnable/OnDisableでIScriptPlayer.OnSkipイベントの購読/解除を行いメモリリークを防ぐ。UIComponent.LabelColorMultiplierを介してボタンの視覚状態を同期する。"
+confidence: high

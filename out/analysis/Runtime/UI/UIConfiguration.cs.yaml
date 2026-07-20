@@ -1,0 +1,10 @@
+file: Runtime/UI/UIConfiguration.cs
+symbols:
+  - name: UIConfiguration
+    kind: class
+    purpose: "UI関連リソースの読み込み設定、レイヤー管理、フォントオプションを定義する設定クラス"
+    stateful: true
+    dependencies: [Configuration, ResourceLoaderConfiguration, FontOption]
+    extension_points: []
+notes: "EditInProjectSettings属性によりプロジェクト設定アセットとして扱われる。virtualメソッドやインターフェースによる外部拡張ポイントは定義されていない。"
+confidence: high

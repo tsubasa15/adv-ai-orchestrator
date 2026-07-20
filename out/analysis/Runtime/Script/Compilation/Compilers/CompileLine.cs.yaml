@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compilers/CompileLine.cs
+symbols:
+  - name: CompileLine<TSyntax>
+    kind: delegate
+    purpose: "スクリプト行をIScriptLine派生型へ変換するコンパイル処理のシグネチャ定義"
+    stateful: false
+    dependencies: ["IReadOnlyList<Token>", "Token", "IScriptLine"]
+    extension_points: ["CompileLine<TSyntax> デリゲートによる行コンパイル処理の差し替え"]
+notes: "ジェネリック制約によりTSyntaxはIScriptLineを実装する必要がある。実装は含まれず、コンパイルパイプラインの処理シグネチャとして定義されている。"
+confidence: high

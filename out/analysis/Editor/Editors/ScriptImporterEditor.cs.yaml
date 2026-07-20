@@ -1,0 +1,25 @@
+file: Editor/Editors/ScriptImporterEditor.cs
+symbols:
+  - name: ScriptImporterEditor
+    kind: class
+    purpose: "ScriptImporter用のカスタムUnityエディタインスペクタを提供し、ビジュアルスクリプトの編集・ファイル同期・レガシーエディタのフォールバックを管理する"
+    stateful: true
+    dependencies:
+      - UnityEditor.AssetImporters.ScriptedImporterEditor
+      - Naninovel.ScriptImporter
+      - Naninovel.Script
+      - Naninovel.ScriptView
+      - Naninovel.ScriptsConfiguration
+      - Naninovel.Configuration
+      - Naninovel.StoryEditor
+      - Naninovel.ScriptFileWatcher
+      - Naninovel.ObjectUtils
+      - UnityEditor.AssetDatabase
+      - UnityEditor.EditorUtility
+      - UnityEngine.UIElements.VisualElement
+    extension_points:
+      - "ScriptsConfiguration.EnableStoryEditor / EnableVisualEditor による動作分岐"
+      - "ScriptFileWatcher.OnModified イベントによる外部ファイル変更の購読"
+      - "ScriptedImporterEditor の virtual メソッド (OnEnable, OnDisable, CreateInspectorGUI, HasModified, Apply, OnInspectorGUI, OnHeaderGUI) のオーバーライド"
+notes: "Editor.DrawHeaderGUI をリフレクションで呼び出しカスタムヘッダーを描画。デフォルトのApply/Revertボタンを隠すハックを実装し、Unityエディタの内部エラーを回避。ファイル内容が実際に変更されたか確認してからApplyAndImportを実行し、アセット参照の消失を防ぐ。"
+confidence: high

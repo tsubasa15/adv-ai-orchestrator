@@ -1,0 +1,10 @@
+file: Runtime/Attributes/DrawAsEulerAttribute.cs
+symbols:
+  - name: DrawAsEulerAttribute
+    kind: class
+    purpose: "QuaternionフィールドをVector3オイラー角としてエディタ上で描画するためのPropertyAttribute"
+    stateful: false
+    dependencies: [PropertyAttribute, ConditionalAttribute]
+    extension_points: []
+notes: "Conditional属性によりUNITY_EDITOR定義が有効な場合のみコンパイルされるエディタ専用属性。実際の描画ロジックは実装せず、カスタムPropertyDrawerやシリアライズシステムとの連携を目的としたマーカー属性である。"
+confidence: high

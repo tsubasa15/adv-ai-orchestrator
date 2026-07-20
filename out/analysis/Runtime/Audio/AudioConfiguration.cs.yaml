@@ -1,0 +1,10 @@
+file: Runtime/Audio/AudioConfiguration.cs
+symbols:
+  - name: AudioConfiguration
+    kind: class
+    purpose: "オーディオ再生の設定値とAudioMixerマッピングを定義する設定クラス"
+    stateful: false
+    dependencies: ["Configuration", "ResourceLoaderConfiguration", "AudioPlayer", "VoiceOverlapPolicy", "AudioMixer"]
+    extension_points: ["AudioPlayerフィールドによる再生器実装のランタイム差し替え", "CustomAudioMixerフィールドによるAudioMixerアセットの差し替え", "VoiceOverlapPolicyフィールドによる音声重複制御ポリシーの設定"]
+notes: "AudioPlayerは直接参照ではなくアセンブリ名付き文字列で保持されており、ランタイム時のDIや型解決に使用されている。AudioMixerのグループパスとハンドル名はデフォルト値が設定されているが、外部から変更可能。"
+confidence: high

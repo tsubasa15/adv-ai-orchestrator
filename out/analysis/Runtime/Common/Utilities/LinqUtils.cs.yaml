@@ -1,0 +1,22 @@
+file: Runtime/Common/Utilities/LinqUtils.cs
+symbols:
+  - name: LinqUtils
+    kind: class
+    purpose: "コレクションおよび配列に対する汎用LINQ拡張メソッドを提供する"
+    stateful: false
+    dependencies: ["ListPool<T>", "ArrayEqualityComparer<T>", "GeneralPropertyComparer<T, TKey>", "UnityEngine.Random", "Engine"]
+    extension_points: []
+  - name: GeneralPropertyComparer<T, TKey>
+    kind: class
+    purpose: "指定されたプロパティセレクタ関数に基づいてオブジェクトを比較するIEqualityComparer実装"
+    stateful: true
+    dependencies: ["IEqualityComparer<T>", "IEqualityComparer<TKey>", "Func<T, TKey>"]
+    extension_points: []
+  - name: ArrayEqualityComparer<T>
+    kind: class
+    purpose: "配列要素の等値比較に基づき、配列自体の等値判定とハッシュコード生成を行う"
+    stateful: false
+    dependencies: ["IEqualityComparer<T[]>", "EqualityComparer<T>"]
+    extension_points: []
+notes: "LinqUtilsはstaticクラスであり、TopologicalOrder内でEngine.Warnを直接呼び出すためEngineサービスに依存する。RentWithはListPoolからリストを借りてIDisposableを返すため、使用後はDispose呼び出しが必須。配列比較系クラスはstaticメソッドのみで構成され、IEqualityComparerを明示的に実装している。"
+confidence: high

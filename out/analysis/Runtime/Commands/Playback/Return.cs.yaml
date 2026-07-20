@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/Return.cs
+symbols:
+  - name: Return
+    kind: class
+    purpose: "[@gosub]呼び出し元へ再生位置を戻すコマンド"
+    stateful: false
+    dependencies: ["Command", "StringListParameter", "IScriptPlayer", "IStateManager", "IScriptTrack", "ExecutionContext", "Engine"]
+    extension_points: ["Player プロパティ (virtual)", "Reset() メソッド (virtual)", "Navigate(IScriptTrack) メソッド (virtual)", "ResetState パラメータ (コマンド引数で設定可能)"]
+notes: "GosubReturnSpotsスタックから直前の呼び出し元情報を取得して再生を再開する。スクリプトを跨ぐgosub呼び出し元へ戻る場合はLoadAndPlayAtLineで新規読み込みを行う。ResetStateパラメータで*IStateManagerの全リセットまたは特定サービスのみを除外したリセットを制御可能。"
+confidence: high

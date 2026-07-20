@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ScenePositionAttribute.cs
+symbols:
+  - name: ScenePositionAttribute
+    kind: class
+    purpose: "Vector3フィールドにワールド座標とシーン座標の切り替え用選択ボックスをインスペクターに追加する"
+    stateful: false
+    dependencies: [PropertyAttribute, CameraConfiguration]
+    extension_points: []
+notes: "Conditional属性によりUnityエディター内でのみ有効。インスペクター表示用のカスタム属性であり、実行時ロジックは含まない。"
+confidence: high

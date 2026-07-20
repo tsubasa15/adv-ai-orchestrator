@@ -1,0 +1,10 @@
+file: Runtime/Actor/Transient/TransientUITextPrinter.cs
+symbols:
+  - name: TransientUITextPrinter
+    kind: class
+    purpose: "外部でライフサイクルを管理される一時的なテキストプリンターアクター。UITextPrinterPanelをバックエンドとして使用し、表示状態やメッセージの更新を委譲する。"
+    stateful: true
+    dependencies: [UITextPrinterPanel, TransientTextPrinter, UITextPrinter, ILocalizationManager, Awaitable, Tween, AsyncToken, PrintedMessage, MessageTemplate, ObjectUtils, Engine]
+    extension_points: ["PrinterPanel (virtual property)", "UI (virtual property)", "InitializeTransientActor (override method)", "Awake (override method)"]
+notes: "DefaultExecutionOrder(-1)によりAwakeの呼び出し順序を制御し、Naninovel APIの初期化前にパネルがアクセスするのを防いでいる。内部のUIPrinterクラスでILocalizationManagerのロケール変更イベントを購読し、パネルのContentトランスフォームへ位置・回転をマッピングしている。"
+confidence: high

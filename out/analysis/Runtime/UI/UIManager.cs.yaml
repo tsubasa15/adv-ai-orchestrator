@@ -1,0 +1,9 @@
+file: Runtime/UI/UIManager.cs
+symbols:
+  - name: UIManager
+    kind: class
+    purpose: "ゲーム内のUIPrefabの生成・破棄、表示状態管理、モーダル階層制御、フォント・ローカライズ対応を行うコアサービス"
+    stateful: true
+    dependencies: ["IUIManager", "IStatefulService<SettingsStateMap>", "UIConfiguration", "IManagedUI", "ManagedUI", "ICameraManager", "IInputManager", "IResourceProviderManager", "ILocalizationManager", "ICommunityLocalization", "LocalizableResourceLoader<T>", "TMP_FontAsset", "CanvasGroup", "Engine", "ObjectUtils", "Async", "LocaleChangedArgs", "SettingsStateMap"]
+    extension_points: ["virtual プロパティ (Configuration, FontName, FontSize, AnyModal, ManagedUIs, AssetByFontName, CachedUIByType, Modals, UILoader, FontLoader, Container, ModalContainer, ContainerGroup)", "virtual メソッド (InitializeService, DestroyService, AddUI, GetUI, RemoveUI, AddModal, RemoveModal, InstantiatePrefab, SetFontName, SetFontSize, ApplyFontAssociatedWithLocale, NotifyLocaleChanged, InitializeFonts など)", "IUIManager および IStatefulService<SettingsStateMap> インターフェース実装", "OnFontNameChanged / OnFontSizeChanged イベント", "Settings シリアライズクラス"]
+    notes: "UIの生成はEngine.AddPostInitializat ... zationTaskで遅延実行され、Awake/OnEnable"

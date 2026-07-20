@@ -1,0 +1,10 @@
+file: Runtime/Attributes/BranchAttribute.cs
+symbols:
+  - name: BranchAttribute
+    kind: class
+    purpose: "コマンド実行によるスクリプトフロー分岐を外部ツールに通知する属性"
+    stateful: false
+    dependencies: ["BranchTraits", "Attribute"]
+    extension_points: []
+notes: "エディタ拡張ツール向けにフロー分岐情報を提供し、ランタイムでは無視される。分岐の性質、スイッチ起点ID、エンドポイント式を保持する。"
+confidence: high

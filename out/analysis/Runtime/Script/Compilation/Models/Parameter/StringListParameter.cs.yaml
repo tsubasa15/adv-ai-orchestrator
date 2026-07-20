@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/StringListParameter.cs
+symbols:
+  - name: StringListParameter
+    kind: class
+    purpose: "NullableString値のコレクションを持つシリアライズ可能なコマンドパラメータ"
+    stateful: true
+    dependencies: ["ParameterList<NullableString>", "NullableString", "Command"]
+    extension_points: ["ParseItemValueTextメソッドのオーバーライド"]
+    notes: "内部ではNullableStringのコレクションとして値を保持し、外部からはList<string>やstring[]への暗黙的変換を提供する。ParseItemValueTextは値変換処理を省略し単純な文字列返却のみを行う。"
+    confidence: high

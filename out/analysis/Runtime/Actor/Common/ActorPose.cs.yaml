@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ActorPose.cs
+symbols:
+  - name: ActorPose<TState>
+    kind: abstract class
+    purpose: "アクターの名前付き状態を表すシリアライズ可能なデータ構造"
+    stateful: true
+    dependencies: ["ActorState"]
+    extension_points: ["abstract classとして継承による拡張を想定"]
+notes: "privateフィールドにSerializeField属性を付与しUnityインスペクタで編集可能にしている。overriddenPropertiesはインスペクタ表示を隠蔽している。"
+confidence: high

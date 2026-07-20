@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Character/CharactersConfiguration.cs
+symbols:
+  - name: CharactersConfiguration
+    kind: class
+    purpose: "キャラクターアクターのメタデータ、配置、アバター、共有ポーズを定義する設定クラス"
+    stateful: false
+    dependencies: ["OrthoActorManagerConfiguration<CharacterMetadata>", "CharacterMetadata", "CharacterMetadata.Map", "CharacterMetadata.Pose", "ResourceLoaderConfiguration", "EasingType", "ActorPose<TState>"]
+    extension_points: ["public override DefaultActorMetadata プロパティ", "public override ActorMetadataMap<CharacterMetadata> プロパティ", "protected override GetSharedPose<TState> メソッド", "[EditInProjectSettings] 属性によるエディタ設定項目"]
+notes: "コンストラクタ内でDefaultEasingとZOffsetを初期化。基底クラスのメタデータ関連プロパティをオーバーライドし、キャラクター固有のデフォルト値とマップを提供する。"
+confidence: high

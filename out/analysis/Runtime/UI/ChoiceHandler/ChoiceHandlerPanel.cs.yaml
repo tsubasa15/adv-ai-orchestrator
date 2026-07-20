@@ -1,0 +1,10 @@
+file: Runtime/UI/ChoiceHandler/ChoiceHandlerPanel.cs
+symbols:
+  - name: ChoiceHandlerPanel
+    kind: class
+    purpose: "選択肢を表示・管理するためのUIビュー。ボタンの生成・破棄、フォーカス制御、ローカライズ、状態のシリアライズ/デシリアライズを担当する。"
+    stateful: true
+    dependencies: [CustomUI, IManagedUI, ILocalizableUI, ChoiceHandlerButton, Choice, IChoiceHandlerManager, IResourceLoader, GameStateMap, CanvasGroup]
+    extension_points: ["virtual ChoiceButtons", "virtual ButtonsContainer", "virtual DefaultButtonPrefab", "virtual CustomButtonLoader", "virtual FocusChoiceButtons", "virtual AddChoiceButton", "virtual RemoveChoiceButton", "virtual RemoveAllChoiceButtonsDelayed", "virtual RemoveAllChoiceButtons", "virtual LoadCustomButtonPrefab", "virtual ShouldFocusAddedButton", "virtual FocusAddedButton", "IManagedUI/ILocalizableUI実装", "SerializeFieldによるエディタ設定"]
+notes: "IManagedUI.ChangeVisibilityをオーバーライドし@showUI/@hideUIコマンドの使用を拒否して@show/@hideの強制を行っている。状態保存時にremoveAllButtonsPendingを保存しないのはロード時のテキスト解決エラー防止のため。ロールバック時の重複生成を防ぐためIDチェックを実施。"
+confidence: high
