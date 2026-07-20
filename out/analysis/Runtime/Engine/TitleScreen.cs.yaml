@@ -1,0 +1,10 @@
+file: Runtime/Engine/TitleScreen.cs
+symbols:
+  - name: TitleScreen
+    kind: class
+    purpose: タイトル画面への遷移と関連コールバックの実行を管理する
+    stateful: false
+    dependencies: [Engine, IScriptManager, ScriptsConfiguration, IUIManager, ITitleUI, IScriptPlayer, Script, Awaitable, AsyncToken]
+    extension_points: [ScriptsConfiguration.TitleScriptによるタイトルスクリプトの指定, Engine.GetService経由のIScriptManager/IScriptPlayer/IUIManagerサービス差し替え]
+notes: EnterとPlayCallbackは非同期処理(Awaitable)を使用。PlayCallbackはトークンとトラックの状態をポーリングして完了/キャンセルを監視する。タイトルスクリプトが存在しない場合、EnterはUIの直接表示にフォールバックする。コールバック再生前にIScriptPlayer.ResetService()を呼び出す。
+confidence: high

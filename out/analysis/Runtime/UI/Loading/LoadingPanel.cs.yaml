@@ -1,0 +1,10 @@
+file: Runtime/UI/Loading/LoadingPanel.cs
+symbols:
+  - name: LoadingPanel
+    kind: class
+    purpose: スクリプトプリロードの進捗率を監視し、UI表示切替時に進捗をリセットして外部に通知する
+    stateful: true
+    dependencies: [IScriptLoader, Engine, CustomUI, ILoadingUI, FloatUnityEvent]
+    extension_points: [HandleProgressChanged (virtual), Awake/OnEnable/OnDisable (override), HandleVisibilityChanged (override), onProgressChanged (SerializeField)]
+notes: IScriptLoaderのイベント購読をOnEnable/OnDisableで適切に管理している。HandleVisibilityChangedで進捗を強制的に0にリセットする仕様。
+confidence: high

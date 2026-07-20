@@ -1,0 +1,21 @@
+file: Runtime/Actor/Common/ChoiceHandler/ChoiceEvents.cs
+symbols:
+  - name: ChoiceEvents
+    kind: class
+    purpose: IChoiceHandlerManagerのAPIをUnityEventにルーティングし、インスペクタから選択ハンドラの状態変化やアクションを監視・操作するためのコンポーネント
+    stateful: true
+    dependencies:
+      - IChoiceHandlerManager
+      - Engine
+      - UnityEvents
+      - BoolUnityEvent
+      - StringUnityEvent
+      - DirectiveChoiceCallback
+    extension_points:
+      - HandleEngineInitialized (protected override)
+      - HandleEngineDestroyed (protected override)
+      - HandleActorAdded (protected virtual)
+      - ChoiceHandlerId (publicフィールド、インスペクタ設定可能)
+      - ServiceAvailable, HandlerVisibilityChanged, ChoiceAdded, ChoiceHandled, ChoiceRemoved (public UnityEvent、インスペクタでバインド可能)
+notes: AddChoiceはasync voidで実装されている。RentActors/RentChoicesはリソースプーリングまたは参照カウント管理を示唆。Engine.GetServiceOrErrはサービス取得失敗時に例外をスローする。
+confidence: high

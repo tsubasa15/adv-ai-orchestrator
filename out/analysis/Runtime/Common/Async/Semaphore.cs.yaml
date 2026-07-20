@@ -1,0 +1,10 @@
+file: Runtime/Common/Async/Semaphore.cs
+symbols:
+  - name: Semaphore
+    kind: class
+    purpose: Unityスケジューラ上で動作する非同期セマフォ（WebGL等非スレッド環境対応）
+    stateful: true
+    dependencies: [AwaitableCompletionSource, Awaitable, AsyncToken, IDisposable, Queue]
+    extension_points: []
+notes: AwaitableCompletionSourceとAwaitable<T>を使用し、従来のTaskベースのSemaphoreSlimを置き換えている。Release時に待機キューからキャンセル済み要素をスキップして結果を設定し、待機者がいなければ内部カウントを増加させる。Disposeで保留中の待機をすべてキャンセルする。DeferはReleaseを呼び出すローカルIDisposable実装。
+confidence: high

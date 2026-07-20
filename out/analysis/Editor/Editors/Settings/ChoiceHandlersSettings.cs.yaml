@@ -1,0 +1,21 @@
+file: Editor/Editors/Settings/ChoiceHandlersSettings.cs
+symbols:
+  - name: ChoiceHandlersSettings
+    kind: class
+    purpose: 選択肢ハンドラーのリソース設定を管理・編集するUnityエディタ用設定クラス
+    stateful: false
+    dependencies:
+      - ActorManagerSettings
+      - ChoiceHandlersConfiguration
+      - IChoiceHandlerActor
+      - ChoiceHandlerMetadata
+      - MetadataEditor
+      - ChoiceHandlerMetadataEditor
+      - MenuItem
+      - MenuPath
+    extension_points:
+      - HelpUri (protected override)
+      - ResourcesSelectionTooltip (protected override)
+      - MetadataEditor (protected override)
+notes: 基底クラスActorManagerSettingsの機能を利用し、選択肢ハンドラー固有のメタデータエディタとツールチップ表示ロジックを定義している。MenuItem属性によりUnityエディタメニューから直接起動可能。
+confidence: high

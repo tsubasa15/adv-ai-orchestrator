@@ -1,0 +1,10 @@
+file: Runtime/UI/Title/TitleTipsButton.cs
+symbols:
+  - name: TitleTipsButton
+    kind: class
+    purpose: タイトル画面のヒント表示ボタン。クリックでヒントUIを表示し、ヒントが存在しない場合は無効化・非表示にする
+    stateful: false
+    dependencies: [ScriptableButton, Engine, IUIManager, ITipsUI]
+    extension_points: [OnButtonClick (protected override), DisableIfNoTips (protected virtual)]
+notes: OnDestroyでEngine.OnInitializationFinishedイベントの登録解除を行っている。DisableIfNoTipsはヒントUIの存在判定に基づきゲームオブジェクトのアクティブ状態を制御する。
+confidence: high

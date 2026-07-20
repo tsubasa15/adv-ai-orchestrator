@@ -1,0 +1,13 @@
+file: Runtime/Script/Compilation/Models/Parameter/BooleanListParameter.cs
+symbols:
+  - name: BooleanListParameter
+    kind: class
+    purpose: NullableBoolean値のコレクションをシリアライズ可能なコマンドパラメータとして管理する
+    stateful: true
+    dependencies:
+      - ParameterList<NullableBoolean>
+      - NullableBoolean
+    extension_points:
+      - ParseItemValueTextメソッドのオーバーライド
+notes: 暗黙的変換演算子によりList<bool?>やbool?[]との双方向変換をサポート。テキスト解析はParseBooleanTextに委譲。
+confidence: high

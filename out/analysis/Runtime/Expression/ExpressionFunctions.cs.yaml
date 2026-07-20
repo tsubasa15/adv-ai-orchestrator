@@ -1,0 +1,24 @@
+file: Runtime/Expression/ExpressionFunctions.cs
+symbols:
+  - name: ExpressionFunctions
+    kind: class
+    purpose: Naninovelエンジン用の組み込みおよびカスタム式関数を定義・解決する静的レジストリ
+    stateful: false
+    dependencies:
+      - Engine
+      - IScriptManager
+      - IScriptPlayer
+      - IUnlockableManager
+      - ICharacterManager
+      - ExpressionEvaluator
+      - ExpressionFunction
+      - ExpressionFunctionAttribute
+      - Compiler
+      - UnityEngine.Random
+      - Mathf
+    extension_points:
+      - プロジェクト内の任意のstaticクラスに[ExpressionFunction]属性を付与したメソッドを追加することで関数を拡張可能
+      - Engine.Types.ExpressionFunctionHostsへの型登録によるカスタム関数ホストの追加
+      - Compiler.Functionsによる関数名のエイリアスまたはローカライズ設定
+notes: CalculateProgressはスクリプトコマンド総数が0の場合に警告を出力し0を返す。引数なしのHasPlayedはExpressionEvaluator.Contextが未設定の場合エラーログを出力する。Max/MinはLINQのSelectを介しているが実質的にMathf.Max/Minに渡している。
+confidence: high

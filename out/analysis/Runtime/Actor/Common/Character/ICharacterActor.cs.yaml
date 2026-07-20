@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Character/ICharacterActor.cs
+symbols:
+  - name: ICharacterActor
+    kind: interface
+    purpose: シーン上のキャラクターアクターを表現するためのインターフェース
+    stateful: false
+    dependencies: [IActor, CharacterLookDirection, Awaitable, Tween, AsyncToken]
+    extension_points: [IActorインターフェースの実装, LookDirectionプロパティの値設定, ChangeLookDirectionメソッドの実装, OnLookDirectionChangedイベントの購読]
+notes: 視線方向の変更を非同期で実行し、指定したトゥイーンアニメーションを適用可能。変更時にイベントを発火する設計。
+confidence: high

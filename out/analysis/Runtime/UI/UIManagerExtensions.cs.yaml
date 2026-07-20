@@ -1,0 +1,10 @@
+file: Runtime/UI/UIManagerExtensions.cs
+symbols:
+  - name: UIManagerExtensions
+    kind: class
+    purpose: IUIManager向けのユーティリティ拡張メソッドを提供する
+    stateful: false
+    dependencies: [IUIManager, IManagedUI, CustomUI, ListPool, EventUtils, Error]
+    extension_points: []
+notes: 拡張メソッドのみの静的クラスであり、外部からの継承やオーバーライドによる拡張は不可能。リストプーリングとフォーカス制御の簡易APIを提供している。
+confidence: high

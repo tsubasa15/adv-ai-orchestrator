@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/TextPrinter/ITextPrinterManager.cs
+symbols:
+  - name: ITextPrinterManager
+    kind: interface
+    purpose: ITextPrinterActorアクターの管理とテキスト表示（リーク・自動再生）の制御、関連イベントの提供
+    stateful: true
+    dependencies: [IActorManager, ITextPrinterActor, TextPrinterState, TextPrinterMetadata, TextPrintersConfiguration, PrintMessageArgs, PrintedMessage, Awaitable, AsyncToken]
+    extension_points: [IActorManagerインターフェース継承による基本機能拡張, DefaultPrinterId/BaseRevealSpeed/BaseAutoDelayプロパティによる設定変更, OnPrintStarted/OnPrintFinishedイベントによる表示ライフサイクル監視]
+    notes: AwaitableとAsyncTokenを用いた非同期テキスト表示を公開。BaseRevealSpeedとBaseAutoDelayはゲーム設定に基づく基本値。実装はIActorManagerのジェネリック制約を満たす必要がある。
+    confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Commands/Visuals/SpawnBlur.cs
+symbols:
+  - name: SpawnBlur
+    kind: class
+    purpose: 指定したアクターにぼかしエフェクトを適用・削除するコマンド
+    stateful: false
+    dependencies: [SpawnEffect, StringParameter, DecimalParameter, BackgroundsConfiguration]
+    extension_points: [Pathプロパティ, DestroyWhenプロパティ, GetSpawnParametersメソッド, GetDestroyParametersメソッド]
+notes: Intensityパラメータが0に設定されるとDestroyWhen条件によりエフェクトが自動破棄される。ActorId未指定時はBackgroundsConfiguration.MainActorIdがデフォルト値として適用され、メイン背景を対象とする。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/GetActorRenderTexture.cs
+symbols:
+  - name: GetActorRenderTexture
+    kind: class
+    purpose: 指定されたアクター（キャラクターまたは背景）のRenderTextureを取得し、Unityイベントで呼び出し元に通知する
+    stateful: true
+    dependencies: [Engine, CharactersConfiguration, BackgroundsConfiguration, RenderTexture, UnityEvent]
+    extension_points: []
+notes: Addressable prefabへの直接割り当てに関するUnityの既知のバグ回避策として使用される。Engineの初期化完了を待機してテクスチャを取得し、取得失敗時はエラーログを出力してイベントを呼び出さない。
+confidence: high

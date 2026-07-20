@@ -1,0 +1,10 @@
+file: Runtime/Localization/Language.cs
+symbols:
+  - name: Language
+    kind: struct
+    purpose: 言語の識別タグと表示名を保持する値型
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: Unityのインスペクタ表示とシリアライズ対応のため[Serializable]および[SerializeField]属性が付与されている。プロパティは読み取り専用で内部状態は不変。
+confidence: high

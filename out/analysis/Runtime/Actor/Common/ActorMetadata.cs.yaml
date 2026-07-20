@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ActorMetadata.cs
+symbols:
+  - name: ActorMetadata
+    kind: class
+    purpose: IActorの構築と初期化に必要なシリアライズ可能なデータを表す抽象基底クラス
+    stateful: true
+    dependencies: ["ActorPose<TState>", "ActorState", "ResourceLoaderConfiguration", "CustomMetadata", "Vector3"]
+    extension_points: ["GetPose<TState> (abstract)", "GetCustomData<TData> (virtual)", "Implementationフィールド", "Loaderフィールド"]
+notes: 抽象クラスであり、具体的なActorの実装タイプはImplementationフィールドで指定する。customDataは[SerializeReference]によりポリモーフィックにシリアライズ可能。Editor専用メソッドRegenerateGuidはGUID再生成用。
+confidence: high

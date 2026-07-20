@@ -1,0 +1,10 @@
+file: Runtime/UI/TextReveal/Effects/RevealClipper.cs
+symbols:
+  - name: RevealClipper
+    kind: class
+    purpose: 文字の表示を段階的に切り替えるタイプライター風エフェクトを実装
+    stateful: false
+    dependencies: [TextRevealEffect, Info, Text]
+    extension_points: []
+notes: OnEnable/OnDisableでInfo.OnChangeイベントの購読/解除を行い、Text.maxVisibleCharactersを更新する。OnDisable内のif (Text)チェックはコンポーネント破棄時のNullReferenceExceptionを防ぐための安全策。
+confidence: high

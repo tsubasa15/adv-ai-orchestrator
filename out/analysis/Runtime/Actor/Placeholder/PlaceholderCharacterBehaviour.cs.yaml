@@ -1,0 +1,23 @@
+file: Runtime/Actor/Placeholder/PlaceholderCharacterBehaviour.cs
+symbols:
+  - name: PlaceholderCharacterBehaviour
+    kind: class
+    purpose: プレースホルダーキャラクターのテキスト表示・輪郭アニメーション・色設定を管理するビヘイビア
+    stateful: true
+    dependencies:
+      - LayeredCharacterBehaviour
+      - TextMeshPro
+      - CircularText
+      - MeshRenderer
+      - Material
+      - CharacterLookDirection
+      - Shader
+    extension_points:
+      - SetId (virtual)
+      - SetName (virtual)
+      - SetAppearance (virtual)
+      - SetLookDirection (virtual)
+      - SetColor (virtual)
+      - AnimateRotation (protected virtual)
+notes: シェーダープロパティを直接操作して輪郭の回転アニメーションを実装。AnimateRotationはコルーチンとして非同期実行されanimフィールドで状態管理を行う。SetColorでは入力色を8.5で除算して背景色を調整する特殊な計算を採用。
+confidence: high

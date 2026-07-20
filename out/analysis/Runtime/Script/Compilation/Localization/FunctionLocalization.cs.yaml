@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Localization/FunctionLocalization.cs
+symbols:
+  - name: FunctionLocalization
+    kind: struct
+    purpose: 式関数のロケール固有エイリアスを定義するデータ構造
+    stateful: false
+    dependencies: [System.SerializableAttribute, UnityEngine.TooltipAttribute]
+    extension_points: []
+notes: シリアライズ用の単純なデータコンテナであり、実行時ロジックや状態管理は含まない
+confidence: high

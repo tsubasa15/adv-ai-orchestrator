@@ -1,0 +1,10 @@
+file: Runtime/Commands/Audio/AudioCommand.cs
+symbols:
+  - name: AudioCommand
+    kind: class
+    purpose: 音声関連コマンドの基底クラス
+    stateful: false
+    dependencies: [Command, IAudioManager, Engine]
+    extension_points: [protected virtual IAudioManager AudioManager プロパティ]
+notes: Engine.GetServiceOrErr<T>() を使用してサービスを取得しているため、IAudioManager がサービスとして登録されていない場合は実行時にエラーが発生する。派生クラスは AudioManager プロパティをオーバーライドして取得ロジックの差し替えやテスト用モックの注入が可能。
+confidence: high

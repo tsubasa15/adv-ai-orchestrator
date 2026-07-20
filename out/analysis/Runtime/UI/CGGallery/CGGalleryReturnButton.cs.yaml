@@ -1,0 +1,14 @@
+file: Runtime/UI/CGGallery/CGGalleryReturnButton.cs
+symbols:
+  - name: CGGalleryReturnButton
+    kind: class
+    purpose: CGギャラリー画面を閉じて戻るためのボタン
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - ICGalleryUI
+    extension_points:
+      - Awake (protected override)
+      - OnButtonClick (protected override)
+notes: ICGalleryUIは親オブジェクトからGetComponentInParentで取得するため、CGGalleryReturnButtonがICGGalleryUIを実装するコンポーネントを持つ親オブジェクトの子であることが前提となる。OnButtonClickはギャラリー非表示処理のみを実行する。
+confidence: high

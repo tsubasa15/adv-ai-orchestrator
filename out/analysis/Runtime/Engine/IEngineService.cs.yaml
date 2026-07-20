@@ -1,0 +1,16 @@
+file: Runtime/Engine/IEngineService.cs
+symbols:
+  - name: IEngineService
+    kind: interface
+    purpose: エンジンの基本サービスライフサイクル（初期化、リセット、破棄）を定義するインターフェース
+    stateful: false
+    dependencies: [Awaitable]
+    extension_points: [InitializeService, ResetService, DestroyService]
+  - name: IEngineService<TConfig>
+    kind: interface
+    purpose: 設定ファイル（Configuration）を保持するエンジンサービスのジェネリックインターフェース
+    stateful: false
+    dependencies: [IEngineService, Configuration]
+    extension_points: [Configuration]
+notes: Awaitableは非同期処理の戻り値型として使用されている。IEngineService<TConfig>はIEngineServiceを継承し、TConfigにConfiguration型制約を課す。
+confidence: high

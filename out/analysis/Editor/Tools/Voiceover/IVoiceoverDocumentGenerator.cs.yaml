@@ -1,0 +1,10 @@
+file: Editor/Tools/Voiceover/IVoiceoverDocumentGenerator.cs
+symbols:
+  - name: IVoiceoverDocumentGenerator
+    kind: interface
+    purpose: ボイスオーバー文書の生成処理を定義するインターフェース
+    stateful: false
+    dependencies: [ScriptPlaylist]
+    extension_points: [外部実装への差し替え可能なインターフェース]
+notes: 実装ロジックは含まれておらず、ScriptPlaylistのリストから指定ロケール・出力ディレクトリへ文書を生成する契約のみを定義している。
+confidence: high

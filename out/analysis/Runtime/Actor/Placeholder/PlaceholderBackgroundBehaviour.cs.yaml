@@ -1,0 +1,10 @@
+file: Runtime/Actor/Placeholder/PlaceholderBackgroundBehaviour.cs
+symbols:
+  - name: PlaceholderBackgroundBehaviour
+    kind: class
+    purpose: プレースホルダー背景のメッシュとテキストを制御し、シェーダープロパティの更新とカメラ依存のスケール調整を行う
+    stateful: true
+    dependencies: [LayeredBackgroundBehaviour, PlaceholderBackgroundText, PlaceholderBackgroundAppearance, ICameraManager, Engine, MaterialPropertyBlock, MeshRenderer]
+    extension_points: [SetAppearance (virtualメソッド)]
+notes: Updateメソッド内でICameraManagerから取得したカメラ情報に基づき、親トランスフォームのスケールを動的に計算している。シェーダープロパティはMaterialPropertyBlock経由で設定され、スクロールまたはラジアルモード有効時はシームレスループのために先頭色が配列末尾に追加される。
+confidence: high

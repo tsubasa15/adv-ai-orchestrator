@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/ParameterContextAttribute.cs
+symbols:
+  - name: ParameterContextAttribute
+    kind: class
+    purpose: パラメータのコンテキスト情報（型、サブタイプ、ID、インデックス）を保持するための抽象属性クラス
+    stateful: false
+    dependencies: [ValueContextType, Attribute, ConditionalAttribute]
+    extension_points: [abstract classによる派生, protected constructor]
+notes: UNITY_EDITORディレクティブによりエディタ実行時のみ有効化される。リストや名前付きパラメータの要素位置やフィールド名を指定するためのメタデータ属性として機能する。
+confidence: high

@@ -1,0 +1,15 @@
+file: Runtime/UI/Title/TitleContinueButton.cs
+symbols:
+  - name: TitleContinueButton
+    kind: class
+    purpose: タイトル画面の継続ボタン。セーブデータ存在状態に応じて操作可否を制御し、クリック時にロードUIを表示する
+    stateful: true
+    dependencies: [ScriptableButton, IStateManager, IUIManager, ISaveLoadUI, Engine, UIComponent]
+    extension_points:
+      - Awake (protected override)
+      - Start (protected override)
+      - OnEnable (protected override)
+      - OnDisable (protected override)
+      - OnButtonClick (protected override)
+notes: セーブデータの保存・削除イベントを購読してボタンの操作可否を同期する。ControlInteractabilityメソッドはイベント引数を受け取るが内部で使用しない。UIComponentは親クラスのScriptableButtonが提供するプロパティと推測される。
+confidence: high

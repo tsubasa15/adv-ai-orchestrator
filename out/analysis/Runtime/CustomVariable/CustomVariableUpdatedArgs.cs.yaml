@@ -1,0 +1,10 @@
+file: Runtime/CustomVariable/CustomVariableUpdatedArgs.cs
+symbols:
+  - name: CustomVariableUpdatedArgs
+    kind: struct
+    purpose: 変数更新イベントの引数用データ構造体
+    stateful: false
+    dependencies: ["CustomVariableValue", "IEquatable<CustomVariableUpdatedArgs>"]
+    extension_points: []
+notes: readonly structとして不変性を確保。ValueとInitialValueはNullable型により変数の削除時(null)と作成時(null)を区別。ICustomVariableManager.OnVariableUpdatedイベントの引数として使用される。
+confidence: high

@@ -1,0 +1,19 @@
+file: Editor/Script/VisualEditor/Searcher/SearcherDatabase.cs
+symbols:
+  - name: SearcherDatabase
+    kind: class
+    purpose: クエリに基づいてSearcherItemを検索・スコアリングし、結果を返すデータベースクラス
+    stateful: true
+    dependencies:
+      - SearcherDatabaseBase
+      - SearcherItem
+      - System.Collections.Concurrent.ConcurrentQueue
+      - System.Threading.Tasks.Task
+      - System.IO.Directory
+      - UnityEngine.Mathf
+    extension_points:
+      - MatchFilterプロパティ: 外部から検索フィルタリング条件を差し替え可能
+      - Matchメソッド: protected virtual。クエリとアイテムのマッチングロジックをオーバーライド可能
+      - SearcherDatabaseBase継承: 基底クラスのSearchやシリアライズ関連メソッドを拡張可能
+notes: マルチスレッド対応の検索・フィルタリングを実装。クエリとパスのトークンをスペースで区切り、前方一致とスコア計算を行うカスタムアルゴリズムを使用。MatchFilterがnullかつクエリ空文字の場合は全アイテムを返す。Mathfを使用しているためUnityランタイム依存がある。
+confidence: high

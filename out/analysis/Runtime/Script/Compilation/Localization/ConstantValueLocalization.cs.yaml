@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Localization/ConstantValueLocalization.cs
+symbols:
+  - name: ConstantValueLocalization
+    kind: struct
+    purpose: 列挙型値に基づく定数値のロケール固有エイリアスを表現するデータ構造
+    stateful: false
+    dependencies: [System.Serializable, UnityEngine.TooltipAttribute]
+    extension_points: []
+notes: 純粋なデータコンテナ（DTO）であり、ロジックや振る舞いは持たない。Unityのシリアライズ属性のみを使用。
+confidence: high

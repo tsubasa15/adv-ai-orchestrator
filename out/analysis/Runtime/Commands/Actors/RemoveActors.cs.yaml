@@ -1,0 +1,20 @@
+file: Runtime/Commands/Actors/RemoveActors.cs
+symbols:
+  - name: RemoveActors
+    kind: class
+    purpose: 指定したIDのアクター（キャラクター、背景、テキストプリンター等）を削除・破棄するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - StringListParameter
+      - ExecutionContext
+      - Engine
+      - IActorManager
+      - ListPool
+      - Err
+    extension_points:
+      - ShouldRemoveAll (protected virtual)
+      - RemoveAll (protected virtual)
+      - RemoveSpecified (protected virtual)
+notes: ListPoolを使用してIActorManagerのリストをプールしメモリ効率を確保。ActorIdsに「*」が指定されると全アクター削除モードに切り替わる。指定IDが該当するIActorManagerに存在しない場合、Errでエラーログを出力する。
+confidence: high

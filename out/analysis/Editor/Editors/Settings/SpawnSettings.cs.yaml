@@ -1,0 +1,19 @@
+file: Editor/Editors/Settings/SpawnSettings.cs
+symbols:
+  - name: SpawnSettings
+    kind: class
+    purpose: スパン（特殊効果）用プレファブのリソース選択・設定ウィンドウを管理するエディタ設定クラス
+    stateful: false
+    dependencies:
+      - ResourcefulSettings<SpawnConfiguration>
+      - SpawnConfiguration
+      - GameObject
+      - Configuration
+      - MenuPath
+    extension_points:
+      - HelpUri (protected override)
+      - ResourcesTypeConstraint (protected override)
+      - ResourcesPrefix (protected override)
+      - ResourcesSelectionTooltip (protected override)
+    notes: Configuration.Loader.PathPrefixを参照するためConfigurationサービスが有効である必要がある。[MenuItem]属性によりエディタメニューから直接リソースウィンドウを起動可能。OpenResourcesWindowImplは親クラスの実装を呼び出す。
+confidence: high

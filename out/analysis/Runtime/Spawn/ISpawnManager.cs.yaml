@@ -1,0 +1,19 @@
+file: Runtime/Spawn/ISpawnManager.cs
+symbols:
+  - name: ISpawnManager
+    kind: interface
+    purpose: パス指定によるゲームオブジェクトの生成・追跡・破棄および関連リソースの管理を定義する
+    stateful: false
+    dependencies:
+      - IEngineService<SpawnConfiguration>
+      - SpawnConfiguration
+      - Awaitable
+      - SpawnedObject
+      - InstantiateOptions
+      - AsyncToken
+      - ICollection<SpawnedObject>
+    extension_points:
+      - インターフェースの実装クラスによる動作の差し替え
+      - IEngineService<SpawnConfiguration>経由のSpawnConfigurationによる初期設定
+notes: Awaitableによる非同期処理に対応。HoldResourcesとReleaseResourcesによりリソースの事前読み込みと解放を明示的に制御する設計。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Input/IInputManager.cs
+symbols:
+  - name: IInputManager
+    kind: interface
+    purpose: プレイヤーの入力処理の管理と状態制御
+    stateful: true
+    dependencies: [IEngineService<InputConfiguration>, InputMode, IInputHandle, InputConfiguration, Vector2]
+    extension_points: [IInputManager インターフェース自体の実装差し替え, IEngineService<InputConfiguration> 経由の設定駆動, AddMuter/RemoveMuter による外部ミュート制御, OnInputModeChanged/OnMutedChanged イベント購読]
+notes: Enabledはトランジエント状態（セーブ対象外）、Mutedは永続化対象。AddMuterによる参照ベースのミュートはMutedプロパティとは独立して動作する。IEngineServiceを継承しているためエンジンサービスとして管理される。
+confidence: high

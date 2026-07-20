@@ -1,0 +1,10 @@
+file: Editor/Tools/Spreadsheet/Processor/Processor.cs
+symbols:
+  - name: Processor
+    kind: class
+    purpose: スクリプトおよびテキストファイルのローカライズ用エクスポート・インポート処理を統括する
+    stateful: true
+    dependencies: [ProcessorOptions, ProcessorProgress, ScriptExporter, TextExporter, SheetImporter, Error, PathUtils, Spreadsheet.Constants]
+    extension_points: ["ScriptFolder, TextFolder, OutputFolder, OnProgress, ScriptExporter, TextExporter, SheetImporterなどのvirtualプロパティ", "Export, Import, ExportScripts, ExportText, ImportScripts, ImportText, NotifyProgressChangedなどのvirtualメソッド"]
+notes: 全プロパティとメソッドがvirtual修飾子で宣言されており、継承による動作のカスタマイズやテスト時のモック化を前提とした設計。進捗通知は単純なインデックス比率（index / paths.Count）で計算される。ファイル操作はSystem.IO.Directoryを直接使用し、例外は独自Error型でラップして再スローする。
+confidence: high

@@ -1,0 +1,9 @@
+file: Runtime/Common/Utilities/ColorUtils.cs
+symbols:
+  - name: ColorUtils
+    kind: class
+    purpose: 透過白（アルファ0の白色）定数の提供
+    stateful: false
+    dependencies: [UnityEngine.Color]
+    extension_points: []
+confidence: high

@@ -1,0 +1,16 @@
+file: Runtime/Attributes/ResourcePopupAttribute.cs
+symbols:
+  - name: ResourcePopupAttribute
+    kind: class
+    purpose: エディタ上でリソースパスのドロップダウン選択リストを描画するためのプロパティ属性
+    stateful: false
+    dependencies: ["PropertyAttribute", "ConditionalAttribute"]
+    extension_points: []
+  - name: ActorPopupAttribute
+    kind: class
+    purpose: エディタ上でアクターリソースのドロップダウン選択リストを描画するための属性
+    stateful: false
+    dependencies: ["ResourcePopupAttribute", "ConditionalAttribute"]
+    extension_points: []
+notes: 両クラスとも[Conditional("UNITY_EDITOR")]属性で修飾されており、エディタ環境でのみ有効になる。実際の描画ロジック（PropertyDrawer）はこのファイルには含まれていない。
+confidence: high

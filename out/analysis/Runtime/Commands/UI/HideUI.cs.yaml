@@ -1,0 +1,10 @@
+file: Runtime/Commands/UI/HideUI.cs
+symbols:
+  - name: HideUI
+    kind: class
+    purpose: 指定したUI要素を非表示にする。引数なしで実行すると全UIを非表示にし、ユーザーによる再表示の可否を制御する。
+    stateful: false
+    dependencies: ["Command", "IUIManager", "Engine", "ExecutionContext", "Awaitable", "StringListParameter", "BooleanParameter", "DecimalParameter", "Async"]
+    extension_points: ["Hideメソッド (protected virtual)"]
+notes: UINamesが未指定の場合はIUIManager.SetUIVisibleWithToggleで全UIの表示状態を切り替える。UINamesが指定された場合は各UIリソースを取得しChangeVisibilityを呼び出して個別に非表示化する。Waitパラメータはアニメーション完了を待機するかどうかを制御する。
+confidence: high

@@ -1,0 +1,19 @@
+file: Runtime/Transition/TransitionalMaterial.cs
+symbols:
+  - name: TransitionalMaterial
+    kind: class
+    purpose: Unityマテリアルをラップし、トランジション演出用のシェーダープロパティ（テクスチャ、UV、進捗率、パラメータ、不透明度など）を管理・操作する
+    stateful: true
+    dependencies:
+      - UnityEngine.Material
+      - Naninovel.TransitionUtils
+      - Naninovel.Engine
+    extension_points:
+      - MainTextureOffset (virtual)
+      - MainTextureScale (virtual)
+      - TransitionTextureOffset (virtual)
+      - TransitionTextureScale (virtual)
+      - コンストラクタのcustom Material引数によるマテリアル差し替え
+      - コンストラクタのhideFlags引数によるUnityオブジェクトフラグ設定
+notes: sharedCloudsTextureはstaticフィールドでクラス全体で共有される。OpacityプロパティはTintColorのアルファ成分を直接操作するラッパーとして実装されている。UpdateRandomSeedはEngine.Time.UnscaledTimeに基づいてシードを再生成する。TransitionNameはTransitionUtilsを介してシェーダーキーワードを有効化している。
+confidence: high

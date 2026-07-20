@@ -1,0 +1,25 @@
+file: Runtime/Transition/TransitionalSpriteRenderer.cs
+symbols:
+  - name: TransitionalSpriteRenderer
+    kind: class
+    purpose: 遷移結果をスプライト（クアドメッシュ）としてレンダリングするTransitionalRendererの実装
+    stateful: true
+    dependencies:
+      - TransitionalRenderer
+      - ICameraManager
+      - TransitionalMatcher
+      - TransitionalSpriteBuilder
+      - Engine
+      - ObjectUtils
+      - Material
+      - MeshRenderer
+      - RenderTexture
+    extension_points:
+      - Initializeメソッドのオーバーライド
+      - Updateメソッドのオーバーライド
+      - GetMeshSizeメソッドのオーバーライド
+      - GetTransitionUVModifiersメソッドのオーバーライド
+      - SpriteMaterialおよびDepthMaterialプロパティのセット
+      - PivotおよびPixelsPerUnitプロパティのセット
+notes: 一時RenderTextureを動的に生成・解放し、URP/BiRPに応じて深度用シェーダーを切り替える。メッシュは動的更新向けにマークされ、エディタ/ビルドから非表示に設定される。アスペクト比マッチングはICameraManagerとTransitionalMatcherに依存する。
+confidence: high

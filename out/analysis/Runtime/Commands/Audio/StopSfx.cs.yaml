@@ -1,0 +1,10 @@
+file: Runtime/Commands/Audio/StopSfx.cs
+symbols:
+  - name: StopSfx
+    kind: class
+    purpose: 指定されたSFX（効果音）トラックの再生を停止するコマンド
+    stateful: false
+    dependencies: [AudioCommand, AudioManager, AudioConfiguration, StringParameter, DecimalParameter, BooleanParameter, ExecutionContext, Awaitable]
+    extension_points: [protected virtual Stop(ExecutionContext ctx) メソッド]
+notes: AudioManager.StopSfx / StopAllSfx を呼び出す前に FadeOutDuration のデフォルト値を取得し、SfxPath が設定されているか否かで呼び分けを行う。Wait パラメータによりフェードアウト完了までコマンド実行をブロックする。
+confidence: high

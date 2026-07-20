@@ -1,0 +1,23 @@
+file: Editor/Script/VisualEditor/ScriptLineView.cs
+symbols:
+  - name: ScriptLineView
+    kind: class
+    purpose: スクリプト行のUI表示・ドラッグ操作・フォーカス管理を行う抽象ビジュアル要素
+    stateful: true
+    dependencies:
+      - UnityEngine.UIElements.VisualElement
+      - UnityEngine.UIElements.Label
+      - UnityEngine.UIElements.MouseManipulator
+      - Naninovel.ScriptView
+      - Naninovel.LineTextField
+      - UnityEditor.EditorGUIUtility
+    extension_points:
+      - GenerateLineText: 抽象メソッド。サブクラスで各行のテキスト生成ロジックを実装する必要がある
+      - ApplyFocusedStyle: virtual。フォーカス時のスタイル適用をカスタマイズ可能
+      - ApplyNotFocusedStyle: virtual。非フォーカス時のスタイル適用をカスタマイズ可能
+      - ApplyHoveredStyle: virtual。ホバー時のスタイル適用をカスタマイズ可能
+      - ApplyNotHoveredStyle: virtual。非ホバー時のスタイル適用をカスタマイズ可能
+      - ScriptView.StyleSheet / DarkStyleSheet / CustomStyleSheet: 親クラスから読み込まれるスタイルシート。外部設定で差し替え可能
+      - ScriptView.HandleLineReordered: ドラッグ完了時の行順序変更通知。親クラスの実装に依存
+notes: ドラッグ操作は内包するDragManipulatorクラスで実装されており、UIElementsのイベントシステムとスタイル操作で並べ替えと視覚的フィードバックを制御している。フォーカス状態はstaticプロパティで一元管理される。
+confidence: high

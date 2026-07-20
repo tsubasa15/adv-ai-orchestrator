@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/ScriptTrack.cs
+symbols:
+  - name: ScriptTrack
+    kind: class
+    purpose: スクリプト再生のステート管理、コマンド実行ルーチン、セーブ/ロード、スキップ/オートプレイ制御を担当する再生トラック実装
+    stateful: true
+    dependencies: [IScriptTrack, IScriptPlayer, IScriptManager, IStateManager, IInputManager, IAudioManager, Script, ScriptPlaylist, Command, PlaybackSpot, PlaybackOptions, AsyncSource, Awaitable, AsyncToken, EventHooks, PlayedScriptRegister, Engine]
+    extension_points: [virtual プロパティ・メソッド群 (Reset, Dispose, Play, Resume, Stop, Rewind, SetAutoPlay, SetSkip, SetAwaitInput, Complete, PlayRoutine, SelectNextCommand, HandleScriptFinished など), EventHooks クラスによるイベントフック (OnPlay, OnStop, OnExecute, OnExecuted, OnAwaitInput, PreExeTasks, PostExeTasks), PlaybackOptions による動作設定 (CompleteOnContinue, DisableSkip, DisableAutoPlay, DisableAwaitInput, LoopAt, Dispose), IScriptTrack インターフェース準拠]
+notes: ExecutedCommandsとAsyncExecutedCommandsはPlaybackSpotをキーとして使用し、コマンドインスタンスをキーにしない理由がコメントで明記されている。Loadメソッドはゲームロード完了/ロールバック完了イベントを購読して非同期で再生を再開する。FastForwardRoutineは強制スキップモードでコマンドを高速実行し、指定ラインに到達するまでループする。HandleScriptFinishedはループ設定または破棄設定に応じて後処理を非同期で実行する。
+confidence: high

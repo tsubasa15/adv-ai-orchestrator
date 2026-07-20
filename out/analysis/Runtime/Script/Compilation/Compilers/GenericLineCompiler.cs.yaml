@@ -1,0 +1,30 @@
+file: Runtime/Script/Compilation/Compilers/GenericLineCompiler.cs
+symbols:
+  - name: GenericLineCompiler
+    kind: class
+    purpose: 汎用セリフ行の構文をコマンドリストにコンパイルする
+    stateful: true
+    dependencies:
+      - ScriptLineCompiler
+      - CommandCompiler
+      - MixedValueCompiler
+      - NamedValueFormatter
+      - IErrorHandler
+      - ITextIdentifier
+      - Engine
+      - PrintText
+      - ParametrizeGeneric
+      - ModifyCharacter
+      - PlaybackSpot
+    extension_points:
+      - ResetState (protected virtual)
+      - AddAppearanceChange (protected virtual)
+      - AddContent (protected virtual)
+      - AddCommand (protected virtual, オーバーロード2種)
+      - LintCommand (protected virtual)
+      - Parameterize (protected virtual)
+      - AddGenericText (protected virtual)
+      - AddLastWaitInput (protected virtual)
+      - CommandCompiler/Syntax/InlinedCommands プロパティ (protected virtual)
+notes: 行末の[.]コマンドや行内の[>]コマンドに対してEngine.Warnで警告を出力するロジックを含む。ParametrizeGenericは直前のPrintTextコマンドのプロパティを上書きする。PrintTextの生成にはActivator.CreateInstanceを使用し、コンストラクタで型を解決している。
+confidence: high

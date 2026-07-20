@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Character/MessageSoundPlayback.cs
+symbols:
+  - name: MessageSoundPlayback
+    kind: enum
+    purpose: メッセージ音声の再生モードを定義する列挙体
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 単純な列挙体であり、外部依存や拡張ポイントを持たない。再生モード（ループ、ワンショット、クリップ付きワンショット）を指定するための定数として使用される。
+confidence: high

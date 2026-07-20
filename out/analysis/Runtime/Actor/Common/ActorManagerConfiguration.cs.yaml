@@ -1,0 +1,33 @@
+file: Runtime/Actor/Common/ActorManagerConfiguration.cs
+symbols:
+  - name: ActorManagerConfiguration
+    kind: abstract class
+    purpose: アクターマネージャーサービスのデフォルトアニメーションパラメータとメタデータ/ポーズ解決ロジックを定義する設定アセット
+    stateful: false
+    dependencies:
+      - Configuration
+      - ActorMetadataMap
+      - ActorMetadata
+      - ActorPose<TState>
+      - EasingType
+      - ListPool
+      - SetPool
+    extension_points:
+      - MetadataMap (abstract property)
+      - GetMetadataOrDefaultNonGeneric (abstract method)
+      - GetSharedPose<TState> (abstract method)
+      - DefaultDuration, DefaultEasing, AutoShowOnModify (public config fields)
+  - name: ActorManagerConfiguration<TMeta>
+    kind: abstract class
+    purpose: 型安全なメタデータ型(TMeta)を指定してアクター設定を拡張するジェネリックベース設定クラス
+    stateful: false
+    dependencies:
+      - ActorMetadata
+      - ActorMetadataMap<TMeta>
+      - ActorManagerConfiguration
+    extension_points:
+      - DefaultActorMetadata (abstract property)
+      - ActorMetadataMap (abstract property)
+      - GetMetadataOrDefault (override method)
+notes: 両クラスともConfigurationを継承する設定アセット。RemoveInvalidMetadataはエディタ上でのメタデータ整合性チェック機能を提供する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Line/ScriptLine.cs
+symbols:
+  - name: ScriptLine
+    kind: class
+    purpose: シナリオスクリプト内の単一行のメタデータを保持する抽象基底クラス
+    stateful: true
+    dependencies: [System, UnityEngine]
+    extension_points: [abstract class による派生クラス拡張, protected コンストラクタ]
+notes: シリアライズ対応のためフィールドに [SerializeField] が付与されている。LineNumber は LineIndex から計算される読み取り専用プロパティ。
+confidence: high

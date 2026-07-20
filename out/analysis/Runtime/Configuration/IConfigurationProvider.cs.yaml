@@ -1,0 +1,13 @@
+file: Runtime/Configuration/IConfigurationProvider.cs
+symbols:
+  - name: IConfigurationProvider
+    kind: interface
+    purpose: 指定された型の設定オブジェクトを解決・提供するための抽象インターフェース
+    stateful: false
+    dependencies:
+      - Configuration
+      - Type
+    extension_points:
+      - GetConfiguration(Type) メソッドの実装による設定取得ロジックの差し替え
+notes: 設定オブジェクトの生成・取得を抽象化したインターフェース。実装クラスはUnityのDIコンテナやカスタム設定ファイルの読み込みロジックと連携して設定を解決する役割を持つ。
+confidence: high

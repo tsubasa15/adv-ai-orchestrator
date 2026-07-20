@@ -1,0 +1,48 @@
+file: Runtime/Commands/Visuals/Spawn.cs
+symbols:
+  - name: Spawn
+    kind: class
+    purpose: シーンにプリファブまたは特殊効果をインスタンス化し、位置・回転・スケール・カスタムパラメータを設定・更新するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - Command.IPreloadable
+      - ISpawnManager
+      - ICameraManager
+      - StringParameter
+      - StringListParameter
+      - DecimalListParameter
+      - BooleanParameter
+      - SpawnedObject
+      - Awaitable
+      - AsyncToken
+      - ExecutionContext
+      - InstantiateOptions
+    extension_points:
+      - PreloadResources (virtual)
+      - ReleaseResources (virtual)
+      - Execute (override)
+      - ResolvePosition (protected virtual)
+      - ResolveRotation (protected virtual)
+      - ResolveScale (protected virtual)
+      - ResolveParameters (protected virtual)
+      - Spawns (virtual property for dependency injection)
+  - name: IParameterized
+    kind: interface
+    purpose: スパwnされたオブジェクトのルートコンポーネントがシナリオからパラメータを受け取るための契約
+    stateful: false
+    dependencies:
+      - IReadOnlyList<string>
+    extension_points:
+      - SetSpawnParameters
+  - name: IAwaitable
+    kind: interface
+    purpose: スパwnされたオブジェクトの非同期初期化完了をコマンドが待機するための契約
+    stateful: false
+    dependencies:
+      - Awaitable
+      - AsyncToken
+    extension_points:
+      - AwaitSpawn
+notes: 既存のオブジェクトに対して再実行された場合、Transformとパラメータを更新するのみで再インスタンス化は行わない。IAwaitable実装時はWaitフラグに関わらず常に待機し、ロールバック時の状態破損を防ぐ。
+confidence: high

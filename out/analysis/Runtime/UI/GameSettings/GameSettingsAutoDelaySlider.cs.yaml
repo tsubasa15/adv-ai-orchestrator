@@ -1,0 +1,10 @@
+file: Runtime/UI/GameSettings/GameSettingsAutoDelaySlider.cs
+symbols:
+  - name: GameSettingsAutoDelaySlider
+    kind: class
+    purpose: ゲーム設定UIにおける自動遅延値のスライダー管理とプレビュー印刷の制御
+    stateful: true
+    dependencies: [ScriptableSlider, GameSettingsPreviewPrinter, ITextPrinterManager, Engine, ObjectUtils]
+    extension_points: [PreviewPrinterAvailable (protected virtual), Awake (protected override), OnValueChanged (protected override)]
+notes: UIComponent.valueの初期化と変更時にITextPrinterManager.BaseAutoDelayを同期する。PreviewPrinterAvailableがtrueの場合のみpreviewPrinter.StartPrinting()を呼び出す。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/FX/Blur.cs
+symbols:
+  - name: Blur
+    kind: class
+    purpose: 指定したアクターまたは背景にぼかし効果を適用・解除するスパンナブルなエフェクトコンポーネント
+    stateful: true
+    dependencies: [UnityEngine.MonoBehaviour, Naninovel.Commands.Spawn.IParameterized, Naninovel.Commands.Spawn.IAwaitable, Naninovel.Commands.DestroySpawned.IParameterized, Naninovel.Commands.DestroySpawned.IAwaitable, Naninovel.IActorManager, Naninovel.Engine, Naninovel.Awaitable, Naninovel.AsyncToken, Naninovel.Tween, Naninovel.EasingType, Naninovel.FX.Blur.IBlurable]
+    extension_points: [IBlurable インターフェース（アクター側で実装してぼかし対応を宣言）, virtual SetSpawnParameters メソッド（パラメータ設定ロジックのオーバーライド）, シリアライズフィールドによるデフォルト値のカスタマイズ（defaultActorId, defaultIntensity, defaultDuration）, Spawn/DestroySpawned のインターフェース実装によるエフェクトライフサイクルへの統合]
+notes: エンジン内の IActorManager を介して対象アクターを検出し、IBlurable を実装していることを前提とする。OnDestroy ではロールバック時のクリーンアップとして即座にぼかしを解除する。AsyncToken を使用して非同期処理のキャンセルに対応している。
+confidence: high

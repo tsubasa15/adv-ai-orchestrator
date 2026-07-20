@@ -1,0 +1,22 @@
+file: Runtime/Commands/Actors/ModifyOrthoActor.cs
+symbols:
+  - name: ModifyOrthoActor
+    kind: class
+    purpose: 正投影カメラモードにおけるアクターのシーン座標位置と均一スケールを処理する抽象コマンドクラス
+    stateful: false
+    dependencies:
+      - ModifyActor
+      - IActor
+      - OrthoActorMetadata
+      - OrthoActorManagerConfiguration
+      - IActorManager
+      - DecimalListParameter
+      - ICameraManager
+      - Engine
+    extension_points:
+      - CameraManager プロパティ（virtual）
+      - ResolveScenePosition メソッド（virtual）
+      - ResolveUniformScale メソッド（virtual）
+      - ジェネリック制約による TActor, TState, TMeta, TConfig, TManager の差し替え
+notes: シーン座標系（0,0〜100,100）をカメラ設定経由でワールド座標に変換する。スケールに単一値を指定した場合、XYZ均一スケールへ展開する。
+confidence: high

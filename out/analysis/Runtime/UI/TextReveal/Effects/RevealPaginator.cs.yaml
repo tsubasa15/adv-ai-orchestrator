@@ -1,0 +1,15 @@
+file: Runtime/UI/TextReveal/Effects/RevealPaginator.cs
+symbols:
+  - name: RevealPaginator
+    kind: class
+    purpose: テキストのページ送り表示中に、文字の出現進行度に合わせて表示ページを同期・制御する
+    stateful: true
+    dependencies:
+      - TextRevealEffect
+      - Text
+      - TMP_PageInfo
+      - Info
+      - Mathf
+    extension_points: []
+notes: Text.ResolveConfirmationおよびRequestConfirmationを使用して、ページ区切り前にユーザーの確認操作を待機する。AnyVisibleCharsBeforePageBreakはページ区切り位置より前に可視文字が存在するか判定し、確認要求の条件分岐に使用している。TMPのtextInfoに直接アクセスするため、テキスト内容が更新された後の同期タイミングに依存する。
+confidence: high

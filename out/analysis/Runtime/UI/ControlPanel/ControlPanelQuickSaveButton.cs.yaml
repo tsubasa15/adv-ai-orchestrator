@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanelQuickSaveButton.cs
+symbols:
+  - name: ControlPanelQuickSaveButton
+    kind: class
+    purpose: クイックセーブ処理をトリガーするUIボタン
+    stateful: false
+    dependencies: [ScriptableButton, Engine, IStateManager, UIComponent]
+    extension_points: [OnButtonClick (protected override)]
+notes: async voidで非同期処理をラップしているため、呼び出し元は完了を待てない。エラー発生時にUIComponent.interactableがtrueのまま固定される可能性がある。
+confidence: high

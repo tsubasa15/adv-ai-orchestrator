@@ -1,0 +1,10 @@
+file: Runtime/Common/Tween/ITweenValue.cs
+symbols:
+  - name: ITweenValue
+    kind: interface
+    purpose: ツイーンアニメーションの値適用と設定取得の契約を定義する
+    stateful: false
+    dependencies: [Tween]
+    extension_points: [外部クラスによるインターフェース実装によるツイーン動作のカスタマイズ]
+notes: 進行度合い(0.0〜1.0)を引数に値を適用するTweenメソッドと、アニメーション設定を保持するPropsプロパティのみを定義する軽量な契約インターフェース
+confidence: high

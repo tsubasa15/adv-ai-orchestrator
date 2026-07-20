@@ -1,0 +1,10 @@
+file: Runtime/UI/Tips/ITipsUI.cs
+symbols:
+  - name: ITipsUI
+    kind: interface
+    purpose: アンロック可能なチップの閲覧用UI要素のセットを定義
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: [ITipsUIインターフェースの実装]
+notes: IManagedUIを継承しているため、表示・非表示や破棄などのライフサイクル管理は親インターフェースの契約に依存する。
+confidence: high

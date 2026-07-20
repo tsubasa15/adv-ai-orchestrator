@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/LabelLineView.cs
+symbols:
+  - name: LabelLineView
+    kind: class
+    purpose: ラベル行のUIフィールド管理と対応するスクリプトテキストの生成
+    stateful: true
+    dependencies: [ScriptLineView, LineTextField, Syntax.LabelLine, Compiler.Symbols, VisualElement]
+    extension_points: [GenerateLineTextメソッドのオーバーライドによるテキスト生成ロジックのカスタマイズ]
+notes: ValueFieldはreadonlyでコンストラクタで初期化されContentに追加される。GenerateLineTextはインデントとシンボルプレフィックスを付与して元の行テキストを復元する。
+confidence: high

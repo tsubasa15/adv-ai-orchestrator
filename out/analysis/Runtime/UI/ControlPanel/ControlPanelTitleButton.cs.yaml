@@ -1,0 +1,22 @@
+file: Runtime/UI/ControlPanel/ControlPanelTitleButton.cs
+symbols:
+  - name: ControlPanelTitleButton
+    kind: class
+    purpose: タイトル画面への復帰ボタンクリック時の確認ダイアログ表示、自動セーブ、コマンド実行を処理する
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - IScriptPlayer
+      - IStateManager
+      - IUIManager
+      - IPauseUI
+      - IConfirmationUI
+      - Commands
+      - Engine
+      - InteractionBlocker
+      - Awaitable
+    extension_points:
+      - ExitToTitleメソッド (virtual/async)
+      - ConfirmationMessageフィールド (protected static)
+notes: AwakeでEngineからサービスを取得し、OnButtonClickで非同期処理をForget()で開始。自動セーブ時はInteractionBlockerで入力をブロックする。
+confidence: high

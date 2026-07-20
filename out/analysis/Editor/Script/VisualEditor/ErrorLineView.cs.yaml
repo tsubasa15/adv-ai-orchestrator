@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/ErrorLineView.cs
+symbols:
+  - name: ErrorLineView
+    kind: class
+    purpose: スクリプトエディタ上のエラー行を表示・管理するUIビュー
+    stateful: true
+    dependencies: [ScriptLineView, VisualElement, LineTextField]
+    extension_points: [GenerateLineText (オーバーライド可能), コンストラクタ引数による初期値注入]
+notes: Contentとtooltipは親クラスVisualElement/ScriptLineViewから継承。valueFieldは独自UI要素LineTextFieldを使用。エラーメッセージがある場合のみツールチップを設定する。
+confidence: high

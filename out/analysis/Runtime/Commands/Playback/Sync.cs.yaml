@@ -1,0 +1,20 @@
+file: Runtime/Commands/Playback/Sync.cs
+symbols:
+  - name: Sync
+    kind: class
+    purpose: 非同期実行中のトラックを指定IDのトラック（デフォルトはメイントラック）に同期・統合し、現在のトラックを破棄する
+    stateful: false
+    dependencies:
+      - Command
+      - StringParameter
+      - ExecutionContext
+      - Engine
+      - IScriptPlayer
+      - IScriptTrack
+      - IScriptLoader
+      - PlaybackSpot
+      - Awaitable
+    extension_points:
+      - Execute メソッドのオーバーライド
+notes: DisposeTrackとJoinTrackはprotected修飾子だがvirtualではないため、直接の上書きは不可。継承クラスを作成して拡張する必要がある。Engine.GetServiceOrErrでサービスを取得し、Awaitableを用いた非同期処理でトラックの停止・解放・再生位置の移動を行う。
+confidence: high

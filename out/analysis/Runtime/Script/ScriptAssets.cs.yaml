@@ -1,0 +1,10 @@
+file: Runtime/Script/ScriptAssets.cs
+symbols:
+  - name: ScriptAssets
+    kind: class
+    purpose: スクリプトアセットのGUIDとパスの双方向マッピングをキャッシュして効率的に解決するレジストリ
+    stateful: true
+    dependencies: [Assets, ScriptsConfiguration, Error]
+    extension_points: []
+notes: EnsureCachedメソッドで遅延初期化とキャッシュ管理を行い、Assets.OnModifiedイベント購読によりキャッシュを自動クリアする。staticクラスのため継承やメソッドのオーバーライドは不可。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/ScriptReloader.cs
+symbols:
+  - name: ScriptReloader
+    kind: class
+    purpose: スクリプトのホットリロード機能を実装し、再生中のスクリプト変更を検知して状態の巻き戻しまたは再開を処理する
+    stateful: true
+    dependencies: [IScriptPlayer, IScriptManager, IStateManager, IScriptTrack, IResourceLoader<Script>, Script, Awaitable, SetPool<string>, MapPool<ScriptTrack, string>, Async, Engine]
+    extension_points: [ReloadEnabledプロパティ, virtualなReloadメソッド, protected virtualなHandlePlayメソッド, protected virtualなHandleExecuteメソッド, コンストラクタによるDI]
+notes: 再生中のスクリプト行ハッシュを保持し、変更箇所を検知してIStateManager.Rollbackで状態を巻き戻す。エディタ環境ではメモリ上ですでにリロードされていることを考慮した実装になっている。オブジェクトプーリング(SetPool/MapPool)を使用してヒープアロケーションを抑制している。
+confidence: high

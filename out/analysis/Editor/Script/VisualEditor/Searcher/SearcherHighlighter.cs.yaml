@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/Searcher/SearcherHighlighter.cs
+symbols:
+  - name: SearcherHighlighter
+    kind: class
+    purpose: 検索クエリに基づいてテキスト内の一致箇所を強調表示するUIラベルを構築する
+    stateful: false
+    dependencies: [System.Text.RegularExpressions.Regex, System.Text.RegularExpressions.Match, UnityEngine.UIElements.VisualElement, UnityEngine.UIElements.Label]
+    extension_points: []
+notes: 区切り文字として '{' と '}' を使用し、クエリ部分の重複によるネスト状態を skipCount で管理している。内部静的ユーティリティクラスであり、外部からの拡張や設定変更は提供されていない。
+confidence: high

@@ -1,0 +1,19 @@
+file: Editor/Editors/Drawers/GameOjbectTagDrawer.cs
+symbols:
+  - name: GameObjectTagDrawer
+    kind: class
+    purpose: Unityエディタ上でGameObjectのTagプロパティをポップアップリスト形式で表示・編集するためのPropertyDrawer
+    stateful: false
+    dependencies:
+      - GameObjectTagAttribute
+      - PropertyDrawer
+      - InternalEditorUtility
+      - EditorGUI
+      - SerializedProperty
+      - GUIContent
+      - Rect
+    extension_points:
+      - OnGUIメソッドのオーバーライド
+      - CustomPropertyDrawer属性によるGameObjectTagAttributeとのバインディング
+notes: InternalEditorUtility.tagsでエディタのタグ一覧を取得し、"Untagged"を"None (Disabled)"として表示用にマッピングしている。プロパティ値の保存時は"Untagged"を空文字列に、逆も変換する。
+confidence: high

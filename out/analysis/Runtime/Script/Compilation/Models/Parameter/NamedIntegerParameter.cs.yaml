@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedIntegerParameter.cs
+symbols:
+  - name: NamedIntegerParameter
+    kind: class
+    purpose: シリアライズ可能なコマンドパラメータ（NamedInteger値）を表す
+    stateful: false
+    dependencies: [NamedInteger, NullableInteger, NamedParameter<NamedInteger, NullableInteger>, RawValue]
+    extension_points: [ParseRawメソッドのオーバーライド, 基底NamedParameter<TValue, TNullable>の継承]
+notes: ParseRaw内でInterpolatePlainTextとParseIntegerTextを呼び出し、テキストから名前と整数値を分離してNamedIntegerインスタンスを生成する。null許容値の処理はnamedValueTextが空の場合にnullを代入する形で実装されている。
+confidence: high

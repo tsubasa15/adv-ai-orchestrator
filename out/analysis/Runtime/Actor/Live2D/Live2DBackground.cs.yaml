@@ -1,0 +1,18 @@
+file: Runtime/Actor/Live2D/Live2DBackground.cs
+symbols:
+  - name: Live2DBackground
+    kind: class
+    purpose: Live2Dコントローラーを用いた背景アクターの実装
+    stateful: true
+    dependencies:
+      - IBackgroundActor
+      - Live2DActor<BackgroundMetadata>
+      - BackgroundMatcher
+      - BackgroundMetadata
+      - EmbeddedAppearanceLoader<GameObject>
+      - Awaitable
+    extension_points:
+      - Live2DActor<BackgroundMetadata>の継承によるベースクラスメソッドのオーバーライド
+      - IBackgroundActorインターフェースの実装
+    notes: #if NANINOVEL_ENABLE_LIVE2D で条件コンパイルされている。初期化と破棄処理でBackgroundMatcherの生成と停止を管理している。
+    confidence: high

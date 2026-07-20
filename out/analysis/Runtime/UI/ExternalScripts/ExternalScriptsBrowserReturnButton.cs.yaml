@@ -1,0 +1,14 @@
+file: Runtime/UI/ExternalScripts/ExternalScriptsBrowserReturnButton.cs
+symbols:
+  - name: ExternalScriptsBrowserReturnButton
+    kind: class
+    purpose: 外部スクリプトブラウザの戻るボタンとして機能し、クリック時にブラウザパネルを非表示にする
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - ExternalScriptsBrowserPanel
+    extension_points:
+      - Awakeメソッドのオーバーライド
+      - OnButtonClickメソッドのオーバーライド
+notes: GetComponentInParentを使用して親からパネルを取得するため、シーン階層構造に依存する。OnButtonClickはラムダ式で簡潔に実装されている。
+confidence: high

@@ -1,0 +1,31 @@
+file: Runtime/Commands/Actors/ModifyCharacter.cs
+symbols:
+  - name: ModifyCharacter
+    kind: class
+    purpose: キャラクターアクターの表示・位置・向き・アバターテクスチャを修正・適用するコマンド
+    stateful: false
+    dependencies:
+      - ModifyOrthoActor
+      - ICharacterActor
+      - CharacterState
+      - CharacterMetadata
+      - CharactersConfiguration
+      - ICharacterManager
+      - NamedStringParameter
+      - StringParameter
+      - BooleanParameter
+      - CharacterLookDirection
+      - ExecutionContext
+      - Tween
+      - EasingType
+      - AsyncToken
+      - Awaitable
+      - Async
+      - ParseUtils
+    extension_points:
+      - virtual メソッド: AssignedLookDirection, PosedLookDirection, ShouldAutoArrange, ApplyLookDirectionModification, ParseLookDirection
+      - 設定項目: CharactersConfiguration.AutoArrangeOnAdd, AutoShowOnModify, GetMetadataOrDefault
+      - コンテキスト属性: ActorContext, ConstantContext, AppearanceContext (パラメータのパス/定数解決設定)
+      - ベースクラスオーバーライドポイント: AllowPreload, AssignedId, AlternativeAppearance, Modify, ApplyModifications
+notes: AvatarTexturePathが未指定の場合、自動的に存在するデフォルトまたはID/Appearance対応のアバターテクスチャを割り当てる。ApplyModificationsではLookDirectionの補間とキャラクター配置(Arrange)を並列実行し、完了を待機する。
+confidence: high

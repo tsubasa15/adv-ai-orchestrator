@@ -1,0 +1,10 @@
+file: Runtime/UI/Text/TextTagCompiler.cs
+symbols:
+  - name: TextTagCompiler
+    kind: class
+    purpose: シナリオ内のプレーンテキストから各種テキストタグを解析し、TextMeshPro対応のフォーマットにコンパイルする
+    stateful: true
+    dependencies: [TMPro.TMP_Text, System.Text.StringBuilder, Options]
+    extension_points: [Options.OnExpression, Options.OnSelect, Options.OnEvent, Options.OnWaitInput, Options.OnTip, Options.RubySizeScale, Options.RubyVerticalOffset, Options.LinkTemplate, Options.TipTemplate]
+notes: 再帰的にCompileRangeを呼び出してネストしたタグを処理する。ルビタグの位置決めにはTMP_Text.GetPreferredValuesで幅を計算し、ゼロ幅スペースとnobrタグで改行を抑制する。不明なタグはそのまま出力する。
+confidence: high

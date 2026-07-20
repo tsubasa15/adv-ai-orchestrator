@@ -1,0 +1,25 @@
+file: Runtime/CustomVariable/VariableEvents.cs
+symbols:
+  - name: VariableEvents
+    kind: class
+    purpose: 特定のNaninovelカスタムステート変数の変更を監視し、UnityEvent経由で値変更や削除イベントを公開するコンポーネント
+    stateful: true
+    dependencies:
+      - Engine
+      - ICustomVariableManager
+      - CustomVariableUpdatedArgs
+      - CustomVariableValue
+      - CustomVariableValueType
+      - UnityEvent
+      - BoolUnityEvent
+      - Mathf
+    extension_points:
+      - CustomVariableName プロパティ (virtual)
+      - HandleEngineInitialized メソッド (protected override)
+      - HandleEngineDestroyed メソッド (protected override)
+      - HandleVariableUpdated メソッド (protected virtual)
+      - NotifyValueChanged メソッド (protected virtual)
+      - IsInteger メソッド (protected virtual)
+      - Unityインスペクタ経由のシリアライズ済みイベントフィールド (onStringChanged, onNumericChanged, onIntegerChanged, onBooleanChanged, onBooleanTruthy, onBooleanFalsy, onRemoved, serviceAvailable)
+notes: EngineのライフサイクルフックでICustomVariableManagerへのイベント購読と解除を行う。値の型に応じて複数のUnityEventを分岐して呼び出す。IsIntegerは浮動小数点の丸め誤差を考慮した閾値比較を使用。
+confidence: high

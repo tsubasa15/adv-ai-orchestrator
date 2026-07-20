@@ -1,0 +1,16 @@
+file: Runtime/Actor/Common/ActorAnchor.cs
+symbols:
+  - name: IActorAnchor
+    kind: interface
+    purpose: アクターの仮想参照ポイントの位置変更を通知するインターフェース
+    stateful: false
+    dependencies: [System.Action, UnityEngine.Vector3]
+    extension_points: []
+  - name: ActorAnchor
+    kind: class
+    purpose: ゲームオブジェクトにアタッチしてアクターの位置を追跡し、ActorAnchorsマネージャーに登録・解除するMonoBehaviour
+    stateful: true
+    dependencies: [UnityEngine.MonoBehaviour, UnityEngine.Vector3, System.Action, Naninovel.ActorAnchors]
+    extension_points: [IActorAnchorインターフェースの実装, OnPositionChangedイベントの購読, InspectorでのActorId/AnchorId設定]
+notes: LateUpdateで位置変化を監視し、変更時にのみイベントを発火してパフォーマンスを最適化している。ActorAnchorsマネージャーとの連携により、アクターとアンカーのIDペアでグローバルに管理される。
+confidence: high

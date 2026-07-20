@@ -1,0 +1,10 @@
+file: Runtime/UI/ClickThrough/InteractionBlocker.cs
+symbols:
+  - name: InteractionBlocker
+    kind: class
+    purpose: ユーザーのNaninovel UI操作と入力サンプリングを、インスタンスが破棄されるまでブロックする
+    stateful: true
+    dependencies: [IUIManager, IClickThroughPanel, Engine]
+    extension_points: []
+notes: Engine.GetService<IUIManager>()経由でIClickThroughPanelを取得し、既に可視状態の場合は何もしない。Dispose時にパネルを非表示にする。IDisposableを実装しているが、外部からの拡張ポイントやvirtualメンバーは存在しない。
+confidence: high

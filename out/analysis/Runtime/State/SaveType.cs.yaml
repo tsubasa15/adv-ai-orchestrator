@@ -1,0 +1,10 @@
+file: Runtime/State/SaveType.cs
+symbols:
+  - name: SaveType
+    kind: enum
+    purpose: ゲームセーブ操作のコンテキストタイプ（通常・クイック・自動）を定義する列挙型
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 単純な列挙型であり状態を持たず、外部からの拡張ポイントも存在しない。セーブ操作の文脈を区別するための定数として使用される。
+confidence: high

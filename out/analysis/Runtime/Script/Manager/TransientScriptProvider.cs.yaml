@@ -1,0 +1,10 @@
+file: Runtime/Script/Manager/TransientScriptProvider.cs
+symbols:
+  - name: TransientScriptProvider
+    kind: class
+    purpose: 実行時に動的に追加されたトランジエントスクリプトの保存・ロード・コンパイル・破棄を管理するリソースプロバイダ
+    stateful: true
+    dependencies: [ResourceProvider, IScriptManager, Script, Compiler, Awaitable, State]
+    extension_points: [SetScriptTextメソッド, ScriptExistsメソッド, RemoveScriptメソッド, Serializeメソッド, Deserializeメソッド, LoadObjectメソッド, DisposeResourceメソッド, TextByPath/ScriptByPath/Managerプロパティ]
+notes: 内部辞書でスクリプトテキストとコンパイル済みScriptをパスキーで管理。LoadObjectで初回アクセス時にCompiler.CompileScriptで即時コンパイル。DisposeResourceではIScriptManager経由でトランジエントスクリプトの登録解除を行う。Stateクラスはセーブデータへのシリアライズ用。
+confidence: high

@@ -1,0 +1,12 @@
+file: Runtime/Actor/Common/ChoiceHandler/DirectiveChoiceCallback.cs
+symbols:
+  - name: DirectiveChoiceCallback
+    kind: struct
+    purpose: Choice実行時のディレクティブコールバック設定用データ構造
+    stateful: false
+    dependencies:
+      - IScriptTrack
+      - IScriptPlayer
+    extension_points: []
+notes: 設定用データ構造であり実行ロジックは含まない。TrackId未指定時はIScriptPlayer.MainTrackが使用される。
+confidence: high

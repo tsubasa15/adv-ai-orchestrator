@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/TextPrinter/ITextPrinterActor.cs
+symbols:
+  - name: ITextPrinterActor
+    kind: interface
+    purpose: テキストメッセージの表示・フォーマット・段階的表示を制御するアクターの契約定義
+    stateful: false
+    dependencies: [IActor, PrintedMessage, MessageTemplate, LocalizableText, Awaitable, AsyncToken]
+    extension_points: [ITextPrinterActorインターフェースの実装, RevealProgress/AnchoringAllowedプロパティのセット, Revealメソッドのカスタム実装]
+notes: インターフェースとして定義され、複数のメッセージ管理、フォーマットテンプレートの個別適用、文字単位の非同期表示、アンカーリング許可フラグなどを定義する。RevealメソッドはAwaitableを返すため、非同期処理に対応している。
+confidence: high

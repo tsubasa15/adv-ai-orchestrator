@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/ThreadUtils.cs
+symbols:
+  - name: ThreadUtils
+    kind: class
+    purpose: Unityメインスレッドへのアクション実行を仲介する静的ユーティリティ
+    stateful: true
+    dependencies: [SynchronizationContext, Action]
+    extension_points: []
+notes: UnitySynchronizationContextはprivate setのため外部から直接変更不可。InvokeOnUnityThreadは呼び出し元が既にUnityスレッドの場合、Postをスキップして即時実行する最適化を実装。エディタとランタイム環境でそれぞれSynchronizationContext.Currentを取得して初期化する。
+confidence: high

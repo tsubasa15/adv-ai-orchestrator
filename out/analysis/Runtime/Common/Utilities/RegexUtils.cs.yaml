@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/RegexUtils.cs
+symbols:
+  - name: RegexUtils
+    kind: class
+    purpose: 正規表現のMatchオブジェクトから一致終了インデックスを取得する拡張メソッドを提供する
+    stateful: false
+    dependencies: [System.Text.RegularExpressions.Match]
+    extension_points: []
+notes: staticクラスおよび拡張メソッドとして定義されており、外部からの継承・オーバーライド・設定変更は不可能。内部処理はIndexとLengthの算術演算のみで構成されている。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Localization/LocalizableTextPart.cs
+symbols:
+  - name: LocalizableTextPart
+    kind: struct
+    purpose: ローカライズ可能なテキストの断片（識別子またはプレーンテキスト）を表すシリアライズ可能な値型
+    stateful: false
+    dependencies: [Error, PlaybackSpot, Symbols.Canon]
+    extension_points: []
+notes: Unityのシリアライズ制限（インターフェースの値シリアライズ不可）を回避するため、PlainTextフラグでID参照型とプレーンテキスト型を共用している。Id/Spot/Textプロパティは条件に反するとErrorをスローするため、利用時はPlainTextでの分岐が必須。
+confidence: high

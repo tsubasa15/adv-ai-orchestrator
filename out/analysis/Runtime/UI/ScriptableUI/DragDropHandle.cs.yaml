@@ -1,0 +1,16 @@
+file: Runtime/UI/ScriptableUI/DragDropHandle.cs
+symbols:
+  - name: DragDropHandle
+    kind: class
+    purpose: DragDrop機能のドラッグ操作を検知し、ドラッグ位置をイベントとして通知するMonoBehaviourコンポーネント
+    stateful: false
+    dependencies:
+      - RectTransform
+      - IDragHandler
+      - Action<Vector2>
+      - PointerEventData
+      - MonoBehaviour
+    extension_points:
+      - OnDragメソッド（virtual修飾子により派生クラスでオーバーライド可能）
+notes: DragDropクラスから使用されることを意図しており、ドラッグ操作中のポインター位置をOnDraggedイベントで外部に通知する。内部状態を保持せず、純粋なイベント通知アダプタとして動作する。
+confidence: high

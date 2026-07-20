@@ -1,0 +1,10 @@
+file: Runtime/Attributes/GameObjectTagAttribute.cs
+symbols:
+  - name: GameObjectTagAttribute
+    kind: class
+    purpose: Unityエディタ上でゲームオブジェクトのタグ選択ドロップダウンを表示するためのプロパティ属性
+    stateful: false
+    dependencies: ["PropertyAttribute", "ConditionalAttribute"]
+    extension_points: []
+notes: 本ファイル内ではフィールドやメソッドを一切持たない空の属性クラスである。UnityのPropertyDrawerと組み合わせて使用されることを前提としているが、描画ロジックは別ファイルに実装される。[Conditional("UNITY_EDITOR")]属性により、エディタ外ビルド時にはコンパイル時にコードが完全に除去される。
+confidence: high

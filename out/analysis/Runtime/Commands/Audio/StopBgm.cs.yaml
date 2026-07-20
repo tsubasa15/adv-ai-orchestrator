@@ -1,0 +1,10 @@
+file: Runtime/Commands/Audio/StopBgm.cs
+symbols:
+  - name: StopBgm
+    kind: class
+    purpose: 指定されたBGMトラックの再生を停止する（または全BGM停止）
+    stateful: false
+    dependencies: [AudioCommand, AudioManager, StringParameter, DecimalParameter, BooleanParameter, ExecutionContext]
+    extension_points: ["Stopメソッドはprotected virtualでオーバーライド可能", "AudioCommandを継承したカスタムコマンドへの拡張", "BgmPath, FadeOutDuration, Waitのパラメータ値は外部から設定可能"]
+notes: WaitOrForgetヘルパーで待機制御を分岐。AudioManagerに実際の停止処理を委譲。FadeOutDurationが未設定時はAudioManager.Configuration.DefaultFadeDurationをフォールバック参照する。
+confidence: high

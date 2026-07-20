@@ -1,0 +1,10 @@
+file: Runtime/UI/Loading/LoadingScreen.cs
+symbols:
+  - name: LoadingScreen
+    kind: class
+    purpose: LoadingUIの表示・非表示を制御し、IDisposableとしてリソース解放を行う
+    stateful: true
+    dependencies: [ILoadingUI, IUIManager, Engine, AsyncToken, Awaitable, IDisposable]
+    extension_points: []
+notes: コンストラクタはプライベートで`Show`静的メソッド経由でのみインスタンス化される。`Engine.GetServiceOrErr`により`IUIManager`と`ILoadingUI`の登録が必須。`AsyncToken`によるキャンセル対応と`IDisposable`による明示的なリソース解放を行う。
+confidence: high

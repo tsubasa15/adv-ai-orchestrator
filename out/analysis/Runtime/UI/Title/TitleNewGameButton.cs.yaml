@@ -1,0 +1,22 @@
+file: Runtime/UI/Title/TitleNewGameButton.cs
+symbols:
+  - name: TitleNewGameButton
+    kind: class
+    purpose: タイトル画面の「新規ゲーム開始」ボタンを制御し、状態リセットと開始スクリプトの読み込みを実行する
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - TitleMenu
+      - IScriptManager
+      - IScriptPlayer
+      - IStateManager
+      - Engine
+      - ScriptPlayerConfiguration
+      - LoadingScreen
+      - TitleScreen
+      - UIComponent
+    extension_points:
+      - ResolveStartScriptPath: 開始スクリプトのパス解決ロジックをサブクラスで上書き可能
+      - excludeFromReset: インスペクタから新規ゲーム開始時に状態をリセットしないサービス名を指定可能
+notes: Engine.GetServiceOrErrにより依存サービスが未登録の場合実行時例外が発生する。ResolveStartScriptPathはビルド環境で設定未指定の場合、アルファベット順で最初のスクリプトを自動選択するフォールバックを持つ。OnButtonClickはasync voidであり、Unityイベントハンドラとして標準的なパターンを採用している。
+confidence: high

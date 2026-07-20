@@ -1,0 +1,8 @@
+file: Runtime/UI/ChoiceHandler/ChoiceHandlerPanel.cs
+symbols:
+  - name: ChoiceHandlerPanel
+    kind: class
+    purpose: 選択肢ボタンの生成・破棄・フォーカス制御およびセーブ/ロード対応を行うUIビュー
+    stateful: true
+    dependencies: [CustomUI, IManagedUI, ILocalizableUI, ChoiceHandlerButton, Choice, IChoiceHandlerManager, IResourceLoader<GameObject>, CanvasGroup, GameStateMap, LocaleChangedArgs]
+    extension_points: [virtualメソッド: AddChoiceButton, RemoveChoiceButton, RemoveAllChoiceButtonsDelayed, RemoveAllChoiceButtons, LoadCustomButtonPrefab, ShouldFocusAddedButton, FocusAddedButton, virtualプロパティ: ChoiceButtons, ButtonsContainer, DefaultButtonPrefab, CustomButtonLoader, FocusChoiceButtons, シリアライズフィールド: buttonsContainer, defaultButtonPrefab, focusChoiceButtons, インターフェース: IManagedUI,

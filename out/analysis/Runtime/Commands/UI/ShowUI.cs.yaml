@@ -1,0 +1,22 @@
+file: Runtime/Commands/UI/ShowUI.cs
+symbols:
+  - name: ShowUI
+    kind: class
+    purpose: 指定したリソース名を持つUI要素を表示状態にし、アニメーションの待機オプションを提供するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - IUIManager
+      - ExecutionContext
+      - Awaitable
+      - StringListParameter
+      - DecimalParameter
+      - BooleanParameter
+      - Engine
+      - Async
+    extension_points:
+      - Showメソッド (protected virtual)
+      - IUIManagerサービス (Engine.GetServiceOrErrで取得、差し替え可能)
+      - UINames, Duration, Waitパラメータ (実行時設定)
+notes: 引数なしで実行すると@hideUIで非表示にした全UIを再表示する。非同期タスクの管理にAsync.RentとAsync.Allを使用し、リソースリークを防ぐ設計。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/ScriptFormatter.cs
+symbols:
+  - name: ScriptFormatter
+    kind: class
+    purpose: 実行済みのScript ASTを元のシナリオテキスト形式に逆変換（シリアライズ）する
+    stateful: true
+    dependencies: [ISymbols, Syntax.ScriptFormatter, ListValueFormatter, NamedValueFormatter, Script, ScriptLine, Command, ICommandParameter, RawValue, FormatterContext, ScriptTextMap]
+    extension_points: []
+notes: インスタンスフィールドのStringBuilderとListを再利用するためスレッドセーフではない。出力形式の区切り文字やキーワードはISymbolsに依存する。
+confidence: high

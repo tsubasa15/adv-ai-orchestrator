@@ -1,0 +1,20 @@
+file: Runtime/Actor/Common/AppearanceLoader.cs
+symbols:
+  - name: StandaloneAppearanceLoader<TResource>
+    kind: class
+    purpose: 個別リソースとして独立して読み込むアクターの外観リソースを管理する
+    stateful: false
+    dependencies: [LocalizableResourceLoader<TResource>, ActorMetadata, IResourceProviderManager, ILocalizationManager, UnityEngine.Object]
+    extension_points: []
+    notes: 基底クラスのコンストラクタを呼び出すだけのラッパークラス。明示的な状態管理フィールドは持たない。
+    confidence: high
+  - name: EmbeddedAppearanceLoader<TResource>
+    kind: class
+    purpose: 単一リソース（アトラス等）に埋め込まれた外観リソースをactorId単位で管理する
+    stateful: true
+    dependencies: [LocalizableResourceLoader<TResource>, IResourceLoader<TResource>, ActorMetadata, IResourceProviderManager, ILocalizationManager, UnityEngine.Object, Awaitable]
+    extension_points: []
+    notes: IResourceLoader<TResource>を明示的に実装し、内部のactorIdをキーとして基底クラスの読み込み/解放メソッドを委譲する。
+    confidence: high
+notes: 両クラスともLocalizableResourceLoader<TResource>を継承し、リソースのローカライズ対応読み込みを共通化している。
+confidence: high

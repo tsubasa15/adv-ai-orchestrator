@@ -1,0 +1,17 @@
+file: Runtime/UI/ControlPanel/ControlPanelTipsButton.cs
+symbols:
+  - name: ControlPanelTipsButton
+    kind: class
+    purpose: Tips表示ボタン。クリックで一時停止UIを非表示にしTipsUIを表示する。初期化完了時にTipsUIの有無に応じてボタンを有効/無効化する。
+    stateful: true
+    dependencies:
+      - ScriptableLabeledButton
+      - IUIManager
+      - IPauseUI
+      - ITipsUI
+      - Engine
+    extension_points:
+      - DisableIfNoTips (protected virtualメソッド)
+      - OnButtonClick (protected overrideメソッド)
+notes: Awake/OnDestroyでEngine.OnInitializationFinishedイベントの購読/解除を正しく管理している。DisableIfNoTipsはprotected virtualによりサブクラスでの挙動変更を許可。Engine.GetServiceOrErrはnullを返さない前提でIUIManagerを取得。
+confidence: high

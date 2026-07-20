@@ -1,0 +1,38 @@
+file: Runtime/Commands/Actors/ModifyActor.cs
+symbols:
+  - name: ModifyActor<TActor, TState, TMeta, TConfig, TManager>
+    kind: abstract class
+    purpose: アクターの表示状態（外見、ポーズ、位置、回転、スケール、色、透明度）をアニメーション付きで変更するコマンドの抽象基底クラス
+    stateful: true
+    dependencies:
+      - Command
+      - Command.IPreloadable
+      - IActor
+      - ActorState<TActor>
+      - ActorMetadata
+      - ActorManagerConfiguration<TMeta>
+      - IActorManager<TActor, TState, TMeta, TConfig>
+      - Engine
+      - ExecutionContext
+      - Awaitable
+      - Tween
+      - Transition
+      - TransitionUtils
+      - ActorPose<TState>
+      - StringParameter
+      - DecimalListParameter
+      - BooleanParameter
+      - DecimalParameter
+      - ColorUtility
+      - ObjectUtils
+      - ParseUtils
+      - Async
+    extension_points:
+      - ジェネリック制約によるカスタムTActor, TState, TMeta, TConfig, TManagerの指定
+      - protected virtual な Assigned* プロパティ群（値の取得ロジックの差し替え）
+      - protected virtual な Apply*Modification メソッド群（各属性変更処理の差し替え）
+      - protected virtual な Modify, PreloadResources, ReleaseResources メソッド
+      - protected virtual な AlternativeAppearance, AllowPreload プロパティ
+      - Engine.GetServiceOrErr<TManager>() による ActorManager の依存性注入
+    notes: 非表示状態のアクターに対してはアニメーション時間を0にして即時適用する。外見変更は位置/回転/スケール/色の変更より最後に実行され、レンダリング順序の整合性を保つ。`*` ID指定で全可視アクターへの一括変更に対応。
+    confidence: high

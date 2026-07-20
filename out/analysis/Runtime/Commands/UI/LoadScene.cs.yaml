@@ -1,0 +1,10 @@
+file: Runtime/Commands/UI/LoadScene.cs
+symbols:
+  - name: LoadScene
+    kind: class
+    purpose: Unityシーンの読み込みを処理するコマンド
+    stateful: false
+    dependencies: [Command, StringParameter, BooleanParameter, ExecutionContext, Awaitable, SceneManager, LoadSceneMode]
+    extension_points: [Executeメソッドのオーバーライドによる動作変更]
+notes: SceneManager.LoadSceneAsyncを非同期で呼び出す。Additiveパラメータがfalseの場合、デフォルトで単一モード（既存シーンアンロード）で読み込む。ビルド設定にシーンが追加されていないと読み込みに失敗する。
+confidence: high

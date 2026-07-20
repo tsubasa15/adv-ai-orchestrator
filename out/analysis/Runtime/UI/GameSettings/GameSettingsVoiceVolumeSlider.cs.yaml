@@ -1,0 +1,15 @@
+file: Runtime/UI/GameSettings/GameSettingsVoiceVolumeSlider.cs
+symbols:
+  - name: GameSettingsVoiceVolumeSlider
+    kind: class
+    purpose: ゲーム設定画面でボイス音量を制御するUIスライダー（グローバルまたは特定キャラクター別）
+    stateful: true
+    dependencies:
+      - ScriptableSlider
+      - IAudioManager
+      - Engine
+    extension_points:
+      - Awake, Start, OnValueChanged のオーバーライド（基底クラス ScriptableSlider の仮想メソッド）
+      - authorId シリアライズフィールド（インスペクタから設定可能）
+notes: Engine.GetServiceOrErr<IAudioManager>() はサービスが未登録の場合例外をスローする。Mathf.Approximately を使用した浮動小数点比較により初期値設定の分岐を行っている。
+confidence: high

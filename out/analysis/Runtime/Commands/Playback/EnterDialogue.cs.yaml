@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/EnterDialogue.cs
+symbols:
+  - name: EnterDialogue
+    kind: class
+    purpose: 会話モードへ移行し、Naninovelの描画・入力処理を有効化するコマンド
+    stateful: false
+    dependencies: ["Command", "Awaitable", "ExecutionContext", "Dialogue"]
+    extension_points: []
+notes: ExecuteメソッドはDialogue.Enter()を直接呼び出すのみで独自の状態管理を持たない。[PlaybackGroup]属性によりコマンドグループ化の対象となる。
+confidence: high

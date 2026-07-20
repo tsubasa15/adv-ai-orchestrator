@@ -1,0 +1,14 @@
+file: Runtime/Transition/TransitionalTextureRenderer.cs
+symbols:
+  - name: TransitionalTextureRenderer
+    kind: class
+    purpose: TransitionalRendererの実装。レンダリング結果をRenderTextureに出力する
+    stateful: true
+    dependencies: [TransitionalRenderer, RenderTexture, Rect, Vector2]
+    extension_points:
+      - RenderTextureプロパティ（virtual）
+      - RenderRectangleプロパティ（virtual）
+      - Updateメソッド（virtual）
+      - GetMainUVModifiersメソッド（override）
+notes: Updateはprotected virtualだがUnityの標準ライフサイクルフックとして機能する。RenderRectangleはレンダリング対象のUV座標範囲をクロップする。
+confidence: high

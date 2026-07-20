@@ -1,0 +1,16 @@
+file: Runtime/Input/InputConfiguration.cs
+symbols:
+  - name: InputConfiguration
+    kind: class
+    purpose: Naninovelエンジンにおける入力関連の設定値（イベントシステム生成、Unity Input System連携、入力モード自動切替、入力無効化など）を保持・管理する設定クラス
+    stateful: true
+    dependencies: [Configuration, UnityEngine.EventSystems.EventSystem, UnityEngine.InputSystem.InputActionAsset]
+    extension_points:
+      - SpawnEventSystemフィールドで独自EventSystem初期化を許可
+      - EventSystemフィールドでEventSystemPrefabを差し替え可能
+      - InputActionsフィールドでInputActionAssetを差し替え可能（条件付きコンパイル）
+      - ActionMapsフィールドで登録するActionMap名を指定可能
+      - DetectInputModeフィールドで入力モード自動切替を有効/無効に設定可能
+      - DisableInputフィールドで初期化時の入力無効化を指定可能
+notes: Configurationを継承しており、[EditInProjectSettings]属性によりプロジェクト設定エディタから編集可能。Unity Input System関連フィールドはコンパイル時フラグによる条件付きコンパイル対象。
+confidence: high

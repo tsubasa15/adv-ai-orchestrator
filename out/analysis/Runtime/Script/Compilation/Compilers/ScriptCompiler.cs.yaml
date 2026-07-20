@@ -1,0 +1,37 @@
+file: Runtime/Script/Compilation/Compilers/ScriptCompiler.cs
+symbols:
+  - name: ScriptCompiler
+    kind: class
+    purpose: スクリプトファイルの構文解析とコンパイルを統括し、行単位またはコマンド単位で構文木を処理してScript/Commandオブジェクトを生成する
+    stateful: true
+    dependencies:
+      - IScriptCompiler
+      - ScriptParser
+      - CommentLineCompiler
+      - LabelLineCompiler
+      - CommandLineCompiler
+      - GenericLineCompiler
+      - CommandCompiler
+      - CompileErrorHandler
+      - TextMapper
+      - Script
+      - ScriptLine
+      - ScriptTextMap
+      - CompileOptions
+      - Command
+      - PlaybackSpot
+      - Syntax.CommentLine
+      - Syntax.LabelLine
+      - Syntax.CommandLine
+      - Syntax.GenericLine
+      - LineCompileArgs
+      - EmptyLine
+      - Compiler
+    extension_points:
+      - IScriptCompilerインターフェースによる実装の差し替え
+      - ScriptParserおよび各種LineCompiler/CommandCompilerのvirtualプロパティによる個別コンポーネントの差し替え
+      - CompileScript, CompileCommandのvirtualメソッドによるコンパイルフローの拡張
+      - CompileLine, CompileCommentLine, CompileLabelLine, CompileCommandLine, CompileGenericLineのvirtualメソッドによる行種別ごとの処理ロジックのオーバーライド
+      - CreateTextMap, Resetのvirtualメソッドによるテキストマッピングと状態リセット処理のカスタマイズ
+notes: 各コンポーネントはコンストラクタ内でnewされ、CompileErrorHandlerとTextMapperが内部で共有・状態管理される。virtualプロパティにより派生クラスで初期化を完全に置き換えることが可能。
+confidence: high

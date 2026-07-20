@@ -1,0 +1,10 @@
+file: Runtime/UI/Toast/ToastAppearance.cs
+symbols:
+  - name: ToastAppearance
+    kind: class
+    purpose: Toast UIの表示状態・テキスト・選択状態を管理するMonoBehaviour
+    stateful: true
+    dependencies: [UnityEngine.MonoBehaviour, UnityEngine.Events.UnityEvent, Naninovel.UI.LocalizableText, Naninovel.Engine, Naninovel.Engine.Services.ILocalizationManager, Naninovel.Engine.Services.LocaleChangedArgs]
+    extension_points: [SetText (virtual), SetSelected (virtual), OnEnable (protected virtual), OnDisable (protected virtual), HandleLocaleChanged (protected virtual), UnityEventフィールド (onTextChanged, onSelected, onDeselected)]
+notes: Engine.TryGetServiceを使用してILocalizationManagerを取得し、ロケール変更イベントに購読する。テキスト更新と選択状態変更はUnityEvent経由で外部に通知する。
+confidence: high

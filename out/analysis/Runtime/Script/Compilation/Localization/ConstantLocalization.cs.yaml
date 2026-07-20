@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Localization/ConstantLocalization.cs
+symbols:
+  - name: ConstantLocalization
+    kind: struct
+    purpose: 列挙型に基づく定数のロケール固有のエイリアス（ローカライズ用データ構造）
+    stateful: true
+    dependencies: [List<T>, ConstantValueLocalization]
+    extension_points: []
+notes: Unityのシリアライズ対応のため[Serializable]属性が付与されている。ConstantValueLocalizationは別ファイルで定義される依存型であり、このファイル内では参照のみ。
+confidence: high

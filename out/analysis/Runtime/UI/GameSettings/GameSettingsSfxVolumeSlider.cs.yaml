@@ -1,0 +1,10 @@
+file: Runtime/UI/GameSettingsSfxVolumeSlider.cs
+symbols:
+  - name: GameSettingsSfxVolumeSlider
+    kind: class
+    purpose: SFX音量のUIスライダー。AudioManagerのSFX音量値を初期化し、スライダー操作で音量を反映する
+    stateful: true
+    dependencies: [ScriptableSlider, IAudioManager, Engine]
+    extension_points: [Awake: 初期化処理の拡張, Start: 初期値設定の拡張, OnValueChanged: 値変更時の処理の拡張]
+notes: UIComponentはベースクラスから継承されたプロパティ。Engine.GetServiceOrErrはサービスロケータによる依存解決を使用している。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptableUI/ScriptableGridSlot.cs
+symbols:
+  - name: ScriptableGridSlot
+    kind: class
+    purpose: NaninovelのScriptableUIシステムにおけるグリッドスロット用UIコンポーネント。選択状態の管理、ホバー/フォーカス時の不透明度フェード、クリックイベントの発行を担う
+    stateful: true
+    dependencies: [Naninovel.ScriptableButton, Naninovel.Tweener<FloatTween>, Naninovel.FloatTween, UnityEngine.CanvasGroup, UnityEngine.UI.Button, UnityEngine.EventSystems.IPointerEnterHandler, UnityEngine.EventSystems.IPointerExitHandler, UnityEngine.EventSystems.ISelectHandler, UnityEngine.EventSystems.IDeselectHandler, UnityEngine.Events.UnityEvent<string>]
+    extension_points: ["virtualプロパティ: Id, Selected", "virtualメソッド: OnPointerEnter, OnPointerExit, OnSelect, OnDeselect, FadeInSlot, FadeOutSlot", "overrideメソッド: Start, OnButtonClick", "シリアライズフィールド: hoverOpacityFade, onSlotClicked"]
+notes: 不透明度の補間アニメーションは独自の実装(Tweener<FloatTween>)を使用。Start時にhoverOpacityFadeの値に基づき初期不透明度を計算して設定する。選択またはホバー状態ではFadeInSlot、解除時はFadeOutSlotが呼ばれ、TweenerがRunning中はComplete()で中断する。クリック時はonSlotClickedイベントにスロットのIdを引数として渡す。
+confidence: high

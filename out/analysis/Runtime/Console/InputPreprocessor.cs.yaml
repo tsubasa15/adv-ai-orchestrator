@@ -1,0 +1,10 @@
+file: Runtime/Console/InputPreprocessor.cs
+symbols:
+  - name: InputPreprocessor
+    kind: class
+    purpose: コンソール入力実行前の文字列変換・前処理をデリゲートで注入・実行するための管理クラス
+    stateful: true
+    dependencies: [Func<string, string>, HashSet<T>, RuntimeInitializeOnLoadMethodAttribute]
+    extension_points: [AddPreprocessorメソッドによる外部デリゲート注入]
+notes: ResetPreprocessorは[RuntimeInitializeOnLoadMethod]属性によりUnityのサブシステム登録時に呼び出されプリプロセッサがクリアされる。デリゲートがnullを返すと入力の後続処理が中断される。
+confidence: high

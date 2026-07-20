@@ -1,0 +1,10 @@
+file: Runtime/Movie/IMoviePlayer.cs
+symbols:
+  - name: IMoviePlayer
+    kind: interface
+    purpose: 動画の再生・停止・リソース管理を行うインターフェース
+    stateful: true
+    dependencies: [IEngineService<MoviesConfiguration>, Awaitable, AsyncToken, Texture, MoviesConfiguration]
+    extension_points: [IMoviePlayerインターフェースの実装差し替え, IEngineService<MoviesConfiguration>による設定拡張, OnMoviePlay/OnMovieStopイベント購読]
+notes: AwaitableとAsyncTokenを使用し非同期再生をサポート。リソースの明示的な保持(HoldResources)と解放(ReleaseResources)を外部から呼び出す必要がある。
+confidence: high

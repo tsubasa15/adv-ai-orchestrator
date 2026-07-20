@@ -1,0 +1,30 @@
+file: Editor/Editors/Settings/ResourcefulSettings.cs
+symbols:
+  - name: ResourcefulSettings<TConfig>
+    kind: class
+    purpose: 設定アセットと関連リソースを管理する統合エディタUIを提供する抽象クラス
+    stateful: true
+    dependencies:
+      - ConfigurationSettings<TConfig>
+      - Configuration
+      - AssetsEditor
+      - SettingsService
+      - EditorApplication
+      - VisualElement
+      - GUIContent
+      - GUILayout
+      - EditorGUILayout
+      - GUIStyles
+    extension_points:
+      - abstract string ResourcesPrefix (派生クラスで必須実装)
+      - virtual GUIContent ToResourcesButtonContent
+      - virtual GUIContent FromResourcesButtonContent
+      - virtual bool AllowRename
+      - virtual string ResourcesGroup
+      - virtual string SingleResourcePath
+      - virtual Type ResourcesTypeConstraint
+      - virtual string ResourcesSelectionTooltip
+      - override void OnActivate (base呼び出しによる拡張可能)
+      - override void DrawConfigurationEditor (base呼び出しによる拡張可能)
+notes: EditorApplication.delayCallを使用してAssetsEditor.Updateを遅延実行し、派生クラスのフィールド初期化完了を待機している。ShowResourcesEditorフラグで設定画面とリソース管理画面を切り替える。
+confidence: high

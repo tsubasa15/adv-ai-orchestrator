@@ -1,0 +1,21 @@
+file: Runtime/Camera/CameraEvents.cs
+symbols:
+  - name: CameraEvents
+    kind: class
+    purpose: ICameraManagerエンジンサービスのAPIと内部イベントをUnityEvent経由で外部に公開・ルーティングするコンポーネント
+    stateful: true
+    dependencies:
+      - ICameraManager
+      - Engine
+      - UnityEvents
+      - BoolUnityEvent
+      - Vector3UnityEvent
+      - QuaternionUnityEvent
+      - FloatUnityEvent
+      - CameraExtensions
+      - CameraRenderType
+    extension_points:
+      - HandleEngineInitialized (protected override: エンジン初期化時のイベント購読とServiceAvailable通知)
+      - HandleEngineDestroyed (protected override: エンジン破棄時のイベント解除とServiceAvailable通知)
+    notes: URP環境限定のSetupBaseCameraメソッドは条件コンパイル(#if URP_AVAILABLE)で提供される。Engine.TryGetServiceでICameraManagerを取得し、イベントの購読/解除とAPI呼び出しをSafeInvoke経由で実行する。
+    confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Line/GenericLine.cs
+symbols:
+  - name: GenericLine
+    kind: class
+    purpose: テキスト出力とインラインコマンドのリストを保持するScriptLineの実装
+    stateful: true
+    dependencies: [ScriptLine, Command, SerializeReferenceAttribute]
+    extension_points: []
+notes: SerializeReference属性によりCommandの具象型がシリアライズ時に保持される。コンストラクタでIEnumerableを受け取りListに変換して保持する。
+confidence: high

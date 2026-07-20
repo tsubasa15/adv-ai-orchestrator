@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Background/IBackgroundManager.cs
+symbols:
+  - name: IBackgroundManager
+    kind: interface
+    purpose: IBackgroundActor アクターの管理
+    stateful: false
+    dependencies: [IActorManager, IBackgroundActor, BackgroundState, BackgroundMetadata, BackgroundsConfiguration]
+    extension_points: [IActorManager<TActor, TState, TMetadata, TConfig> 継承による実装, BackgroundsConfiguration 設定]
+notes: マーカーインターフェースであり、具体的な管理ロジックは親インターフェース IActorManager に委譲されている。
+confidence: high

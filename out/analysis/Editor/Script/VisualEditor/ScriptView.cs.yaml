@@ -1,0 +1,39 @@
+file: Editor/Script/VisualEditor/ScriptView.cs
+symbols:
+  - name: ScriptView
+    kind: class
+    purpose: NaninovelスクリプトのビジュアルエディタUIコンポーネント。行の生成・管理・ページネーション・コンテキストメニュー・ホットキー処理・再生状態のハイライト表示を担当する。
+    stateful: true
+    dependencies:
+      - VisualElement
+      - StyleSheet
+      - ScrollView
+      - IMGUIContainer
+      - ContextualMenuManipulator
+      - ScriptsConfiguration
+      - ScriptLineView
+      - CommandLineView
+      - GenericTextLineView
+      - LabelLineView
+      - CommentLineView
+      - ErrorLineView
+      - Compiler
+      - ScriptParser
+      - SearcherWindow
+      - SearcherItem
+      - Engine
+      - IResourceProviderManager
+      - IScriptPlayer
+      - IStateManager
+      - RuntimeBehaviour
+      - IScriptTrack
+      - AssetDatabase
+      - EditorUtility
+      - EditorApplication
+    extension_points:
+      - ScriptsConfigurationによるページ長さ、カスタムスタイルシート、ホットキー、リワインド設定などの外部設定
+      - コンストラクタ引数によるsaveAssetActionとdrawHackGuiActionの差し替え
+      - StyleSheet/DarkStyleSheet/CUSTOMStyleSheetの動的切り替え
+      - SearcherItemリストによる挿入候補メニューの構成変更
+    notes: UIElementsを基盤とするが、一部機能（ホットキー検知、カスタムGUI描画）のためにIMGUIContainerを併用している。再生中のスクリプト再生位置の追跡とリワインド機能はEngineのサービス(IStateManager, IScriptPlayer)に依存しており、プレイモード時のみ有効になる。ScriptModifiedはstaticプロパティとして管理されている。
+    confidence: high

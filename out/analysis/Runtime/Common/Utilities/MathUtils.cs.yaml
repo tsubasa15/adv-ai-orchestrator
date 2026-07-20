@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/MathUtils.cs
+symbols:
+  - name: MathUtils
+    kind: class
+    purpose: 数学演算、ベクトル・矩形操作、角度正規化、オーディオ変換のための静的ユーティリティクラス
+    stateful: false
+    dependencies: [UnityEngine.Vector3, UnityEngine.Quaternion, UnityEngine.Rect, UnityEngine.Vector2, UnityEngine.Mathf]
+    extension_points: []
+notes: 全メソッドがstaticかつ拡張メソッドとして実装されており、外部からの継承やオーバーライドは不可能。Cropメソッドは名称と異なり矩形の境界を拡大する処理を行う。
+confidence: high

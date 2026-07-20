@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Background/BackgroundMatcher.cs
+symbols:
+  - name: BackgroundMatcher
+    kind: class
+    purpose: 背景スプライトのPPUをカメラサイズに合わせてスケーリングするマッチャー
+    stateful: true
+    dependencies: [CameraMatcher, TransitionalSpriteRenderer, BackgroundMetadata, ICameraManager, Engine, AspectMatchMode]
+    extension_points: [TryGetReferenceSize (protected override), ApplyScale (protected override), コンストラクタ引数による依存性注入, metadata.MatchMode/CustomMatchRatioによる動作設定]
+notes: FactoryメソッドCreateForでICameraManagerをEngineから取得し、メタデータの設定に基づいてインスタンス化またはnullを返す。PPUの調整はApplyScale内で直接実行される。
+confidence: high

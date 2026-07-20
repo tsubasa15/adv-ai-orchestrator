@@ -1,0 +1,17 @@
+file: Runtime/Actor/Common/Character/CharacterState.cs
+symbols:
+  - name: CharacterState
+    kind: class
+    purpose: キャラクターの状態（外見、可視性、位置、回転、スケール、 tint、視線方向）を保持・適用・取得するためのシリアライズ可能なデータクラス
+    stateful: true
+    dependencies:
+      - ICharacterActor
+      - ActorState<ICharacterActor>
+      - CharacterLookDirection
+      - Awaitable
+      - Async
+    extension_points:
+      - OverwriteFromActor (override)
+      - ApplyToActor (override)
+notes: 親クラス ActorState<T> のシリアライズ可能な状態管理機能を拡張し、視線方向のみを追加で保持する。ApplyToActor は Awaitable を返すが、内部処理は同期的に完了する。
+confidence: high

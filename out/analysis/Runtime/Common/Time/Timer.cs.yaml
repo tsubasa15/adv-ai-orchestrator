@@ -1,0 +1,21 @@
+file: Runtime/Common/Time/Timer.cs
+symbols:
+  - name: Timer
+    kind: class
+    purpose: 非同期タイマーの管理と実行（ループ/単発/時間スケール無視/キャンセル対応）
+    stateful: true
+    dependencies:
+      - UnityEngine.Object
+      - UnityEngine.Time
+      - Naninovel.AsyncToken
+      - Naninovel.Awaitable
+      - Naninovel.Async
+      - Naninovel.Engine
+      - Naninovel.AsyncOperationDestroyedException
+      - System.Action
+      - System.Guid
+    extension_points:
+      - protected virtual async Awaitable WaitAndComplete(AsyncToken token) のオーバーライド
+      - protected virtual async Awaitable WaitAndLoop(AsyncToken token) のオーバーライド
+notes: WaitAndCompleteとWaitAndLoopはprotected virtualで継承クラスによる動作の差し替えが可能。lastRunGuidによる多重実行の排他制御と、AsyncToken/UnityEngine.Objectによるキャンセル・オブジェクト破棄の検知ロジックが組み込まれている。
+confidence: high

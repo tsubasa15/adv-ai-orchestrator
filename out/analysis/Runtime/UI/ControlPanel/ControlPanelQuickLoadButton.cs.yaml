@@ -1,0 +1,19 @@
+file: Runtime/UI/ControlPanel/ControlPanelQuickLoadButton.cs
+symbols:
+  - name: ControlPanelQuickLoadButton
+    kind: class
+    purpose: クイックロードボタンのUI制御とロード処理の実装
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - IStateManager
+      - Engine
+      - StateConfiguration
+      - LoadingScreen
+      - UIComponent
+      - GameSlotManager
+    extension_points:
+      - ScriptableButtonのライフサイクルメソッド(Awake, Start, OnEnable, OnDisable, OnButtonClick)のオーバーライド
+      - StateConfiguration.ShowLoadingUIによるローディングUI表示の有効化設定
+notes: GameSlotManagerのイベント購読/解除をOnEnable/OnDisableで適切に管理している。QuickLoadは非同期だがprivate async voidで実装されており、エラーハンドリングは行われていない。
+confidence: high

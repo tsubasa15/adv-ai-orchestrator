@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/ConditionContextAttribute.cs
+symbols:
+  - name: ConditionContextAttribute
+    kind: class
+    purpose: コマンドパラメータをブール式として扱い、評価結果に基づいてコマンドの実行有無を決定するための属性
+    stateful: false
+    dependencies: [ParameterContextAttribute, ValueContextType, Constants]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルで定義されており、エディタ拡張用ブリッジサービス向けにのみ有効。sealedクラスであり継承不可。
+confidence: high

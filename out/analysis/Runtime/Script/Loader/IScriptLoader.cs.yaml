@@ -1,0 +1,10 @@
+file: Runtime/Script/Loader/IScriptLoader.cs
+symbols:
+  - name: IScriptLoader
+    kind: interface
+    purpose: シナリオスクリプトに関連するリソースのプリロード/読み込み/アンロードを処理する
+    stateful: false
+    dependencies: [IEngineService, Awaitable, Action<float>]
+    extension_points: [IEngineServiceインターフェースの実装, OnLoadProgressイベントの購読, Loadメソッドの実装, Releaseメソッドの実装]
+notes: Awaitableは非同期処理の完了を待つための型。ResourcePolicyとIScriptTrackはXMLドキュメントコメントで言及されているが、コード内では直接参照されていない。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/CGGallery/CGGalleryPanel.cs
+symbols:
+  - name: CGGalleryPanel
+    kind: class
+    purpose: CGギャラリーのUIパネルを管理し、リソースの初期化、スロットのグループ化、ページナビゲーション、表示切替、フォーカス処理を担当する
+    stateful: true
+    dependencies: [CustomUI, ICGalleryUI, CanvasGroup, ResourceLoaderConfiguration, CGViewerPanel, CGGalleryGrid, CGGalleryGridSlot, CGSlotData, IResourceProviderManager, ILocalizationManager, IUIManager, Engine, Inputs, EventUtils, ParseUtils, IntUnityEvent, Awaitable]
+    extension_points: ["virtual ResourceLoaderConfiguration[] CGSources (リソースローダー設定の差し替え)", "virtual CGViewerPanel ViewerPanel (表示パネルの差し替え)", "virtual CGGalleryGrid Grid (グリッドの差し替え)", "virtual CGGalleryGridSlot LastViewed (最終閲覧スロットの取得/設定)", "protected virtual void HandleCancelInput() (キャンセル入力ハンドラのオーバーライド)", "protected virtual void HandlePageInput(Vector2 force) (ページ移動入力ハンドラのオーバーライド)"]
+notes: Initializeメソッド内でローカル関数を使用してリソースパスの解析とスロットデータのグループ化を行っている。フォーカス管理はポインティングデバイスモードとキーボード/コントローラーモードで分岐する。
+confidence: high

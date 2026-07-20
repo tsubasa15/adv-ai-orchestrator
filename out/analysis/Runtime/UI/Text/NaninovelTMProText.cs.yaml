@@ -1,0 +1,42 @@
+file: Runtime/UI/Text/NaninovelTMProText.cs
+symbols:
+  - name: NaninovelTMProText
+    kind: class
+    purpose: TMProテキストのラッパー。Naninovel固有のタグ処理、アラビア語/RTL対応、クリックイベント管理を行う
+    stateful: true
+    dependencies:
+      - TextMeshProUGUI
+      - TMP_LinkInfo
+      - TMP_TextUtilities
+      - TextTagCompiler
+      - RTLSupport
+      - Engine
+      - IInputManager
+      - IUIManager
+      - ITipsUI
+      - IUnlockableManager
+      - ExpressionEvaluator
+      - ObjectUtils
+      - FastStringBuilder
+    extension_points:
+      - ContinueTrigger (virtual property)
+      - RubyVerticalOffset (virtual property)
+      - RubySizeScale (virtual property)
+      - UnlockTipsOnPrint (virtual property)
+      - FixArabicText (virtual property)
+      - TipTemplate (virtual property)
+      - LinkTemplate (virtual property)
+      - TopmostCanvas (virtual property)
+      - Edited (virtual property)
+      - OnPointerClick (virtual method)
+      - HasEventsAtChar (virtual method)
+      - PopEventsAtChar (virtual method)
+      - OnLinkClicked (virtual method)
+      - OnTipClicked (virtual method)
+      - SetTMProText (virtual method)
+      - FixArabic (virtual method)
+      - IsRuby (virtual method)
+      - CreateTagCompiler (virtual method)
+      - シリアライズフィールドによるインスペクタ設定 (rubyVerticalOffset, rubySizeScale, unlockTipsOnPrint, tipTemplate, onTipClicked, fixArabicText, fixArabicFarsi, fixArabicTextTags, fixArabicPreserveNumbers, linkTemplate, onLinkClicked)
+notes: Awake時にEditedフラグをチェックしてPrefabモードでのテキスト初期化を回避。tagCompilerの初期化はAwakeではなくSetTMProText内で遅延実行される。イベントタグはeventByCharIdxで文字インデックス順に管理され、PopEventsAtCharで消費される。アラビア語対応はRTLSupport.FixRTLを介して実装。
+confidence: high

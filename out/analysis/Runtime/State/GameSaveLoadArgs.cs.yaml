@@ -1,0 +1,10 @@
+file: Runtime/State/GameSaveLoadArgs.cs
+symbols:
+  - name: GameSaveLoadArgs
+    kind: struct
+    purpose: ゲームのセーブ・ロード操作に関連する引数データ
+    stateful: false
+    dependencies: ["SaveType", "IEquatable<GameSaveLoadArgs>"]
+    extension_points: []
+notes: readonly structとして不変データキャリアを構成しており、IStateManagerのセーブ/ロードイベント引数として使用される。SaveTypeは外部定義に依存する。
+confidence: high

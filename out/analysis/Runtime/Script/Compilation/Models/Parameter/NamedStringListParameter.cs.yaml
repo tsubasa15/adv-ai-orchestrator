@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedStringListParameter.cs
+symbols:
+  - name: NamedStringListParameter
+    kind: class
+    purpose: NullableNamedStringのコレクションを保持するシリアライズ可能なコマンドパラメータ
+    stateful: true
+    dependencies: [ParameterList<NullableNamedString>, NullableNamedString, NamedString, List<NullableNamedString>, Command]
+    extension_points: [ParseItemValueText (protected overrideメソッドによるアイテムパース処理のカスタマイズ)]
+notes: ParseItemValueText内でParseNamedValueTextを呼び出して名前と値を分離し、NamedStringを生成する。基底クラスが提供するValueおよびHasValueプロパティを使用して状態を管理している。
+confidence: high

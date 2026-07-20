@@ -1,0 +1,10 @@
+file: Runtime/UI/TextReveal/CharRevealInfo.cs
+symbols:
+  - name: CharRevealInfo
+    kind: struct
+    purpose: テキスト文字の表示状態（開始時刻、所要時間、キャンセルトークン）を保持する不変データ構造
+    stateful: false
+    dependencies: [AsyncToken]
+    extension_points: []
+notes: readonly structであり、プロパティはすべてget-onlyのため不変。外部からの拡張ポイントや仮想メンバーは存在しない。
+confidence: high

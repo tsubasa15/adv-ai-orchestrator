@@ -1,0 +1,24 @@
+file: Runtime/Localization/LocalizationEjector.cs
+symbols:
+  - name: LocalizationEjector
+    kind: class
+    purpose: コミュニティローカライズ向けにスクリプトおよびテキストリソースをエクスポートする
+    stateful: false
+    dependencies:
+      - IResourceProviderManager
+      - ILocalizationManager
+      - Engine
+      - IScriptManager
+      - Script
+      - Compiler
+      - ManagedTextConfiguration
+      - ScriptLocalizer
+      - ManagedTextLocalizer
+      - ManagedTextUtils
+    extension_points:
+      - コンストラクタによるIResourceProviderManagerとILocalizationManagerのDI注入
+      - ILocalizationManager.ConfigurationによるSourceLocale, AnnotationPrefix, RecordSeparatorの設定
+      - Engine.GetConfiguration<ManagedTextConfiguration>による設定の参照
+      - Engine.GetServiceOrErr<IScriptManager>によるIScriptManagerの実装差し替え
+notes: コマンドライン引数(-nani-eject)でエジェクト対象ロケールを指定可能。既存の出力ファイルが存在する場合は既存内容とマージして上書きする。非同期処理にはNaninovel独自の実装Awaitableを使用している。
+confidence: high

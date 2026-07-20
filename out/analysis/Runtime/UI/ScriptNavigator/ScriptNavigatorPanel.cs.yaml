@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptNavigator/ScriptNavigatorPanel.cs
+symbols:
+  - name: ScriptNavigatorPanel
+    kind: class
+    purpose: スクリプトパスの収集処理を定義するナビゲーターパネル
+    stateful: false
+    dependencies: [NavigatorPanel, IScriptNavigatorUI, ScriptManager, ScriptLoader, Awaitable, Async]
+    extension_points: [LocateAllScriptPaths (protected override), IScriptNavigatorUI (interface)]
+notes: 親クラスの実装に依存しており、このクラス自体はパス収集ロジックの簡易ラッパーとして機能している。
+confidence: high

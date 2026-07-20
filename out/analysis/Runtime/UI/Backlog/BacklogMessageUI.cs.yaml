@@ -1,0 +1,10 @@
+file: Runtime/UI/Backlog/BacklogMessageUI.cs
+symbols:
+  - name: BacklogMessageUI
+    kind: class
+    purpose: 履歴（バックログ）内の単一メッセージの表示・音声再生・ロールバック操作を管理するUIコンポーネント
+    stateful: true
+    dependencies: [ScriptableUIBehaviour, LocalizableText, PlaybackSpot, IAudioManager, IStateManager, ICharacterManager, IBacklogUI, Button, GameObject, UnityEvent]
+    extension_points: [virtualプロパティ（Text, AuthorId, AuthorLabel, RollbackSpot, VoicePaths, AuthorPanel, PlayVoiceButton, RollbackButton）, virtualメソッド（GetState, Initialize, Append, Clear, SetText, SetAuthor, SetVoice, SetRollbackSpot, HandlePlayVoiceButtonClicked, HandleRollbackButtonClicked）, シリアライズ済みフィールド（authorPanel, playVoiceButton, rollbackButton）によるUnityエディタでのUIコンポーネント設定]
+notes: SetTextとSetAuthorでLocalizableText.Juggleを使用し、リソース管理を自動処理している。SetRollbackSpotはIStateManager.CanRollbackToでロールバック可能か動的に判定し、ボタン表示を制御する。音声再生とロールバックは非同期（async void）で実行され、ボタン操作を無効化して多重クリックを防ぐ。
+confidence: high

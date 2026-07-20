@@ -1,0 +1,13 @@
+file: Editor/Project/IMetadataProvider.cs
+symbols:
+  - name: IMetadataProvider
+    kind: interface
+    purpose: 外部ツール向けにプロジェクト固有のメタデータを取得する
+    stateful: false
+    dependencies:
+      - Project
+    extension_points:
+      - 外部実装の差し替え（パラメータレスコンストラクタを持つクラス）
+      - デフォルト実装へのフォールバック
+notes: 実装クラスはパラメータレスコンストラクタを持つことが期待されており、カスタム実装が見つからない場合はデフォルト実装が実行される。
+confidence: high

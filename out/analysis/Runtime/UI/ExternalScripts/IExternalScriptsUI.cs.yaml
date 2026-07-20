@@ -1,0 +1,10 @@
+file: Runtime/UI/ExternalScripts/IExternalScriptsUI.cs
+symbols:
+  - name: IExternalScriptsUI
+    kind: interface
+    purpose: 外部シナリオスクリプト（コミュニティモデイング機能）を閲覧するためのUI要素のセットを表す
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: [IExternalScriptsUIインターフェースの実装]
+notes: 空のインターフェースであり、IManagedUIを継承している。NaninovelのDIコンテナ登録用マーカーとして使用されている。
+confidence: high

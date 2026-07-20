@@ -1,0 +1,17 @@
+file: Runtime/Input/SwipeInteraction.cs
+symbols:
+  - name: SwipeInteraction
+    kind: class
+    purpose: ポインターの移動距離・時間・方向を判定してスワイプジェスチャを検出する
+    stateful: true
+    dependencies:
+      - UnityEngine.InputSystem.IInputInteraction
+      - UnityEngine.InputSystem.InputInteractionContext
+      - UnityEngine.InputSystem.Pointer
+      - UnityEngine.Screen
+      - UnityEngine.Vector2
+    extension_points:
+      - public シリアライズフィールド (Direction, MinDistance, MaxTime) によるパラメータ設定
+      - IInputInteraction インターフェース実装による Unity Input System アセットとしての登録
+notes: Reset() メソッドが空実装であり、内部状態(swiping, startPos, startTime)を明示的にクリアしていない。DPIのフォールバック値はハードコード(100)。方向判定は正規化ベクトルの成分閾値(0.7/0.5)で実装されている。
+confidence: high

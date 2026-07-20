@@ -1,0 +1,16 @@
+file: Runtime/Common/Utilities/DeferAwaitable.cs
+symbols:
+  - name: DeferAwaitable
+    kind: struct
+    purpose: 非同期処理の遅延実行と破棄時の実行を管理する構造体
+    stateful: false
+    dependencies: [Naninovel.Awaitable, System.IAsyncDisposable, System.Threading.Tasks.ValueTask]
+    extension_points: []
+  - name: DeferAwaitable<TState>
+    kind: struct
+    purpose: 状態を保持しながら非同期処理の遅延実行と破棄時の実行を管理するジェネリック構造体
+    stateful: true
+    dependencies: [Naninovel.Awaitable, System.IAsyncDisposable, System.Threading.Tasks.ValueTask]
+    extension_points: []
+notes: DisposeAsyncが呼ばれた際にコンストラクタで渡されたFuncが実行される。IAsyncDisposableパターンを用いた遅延クリーンアップやタスク管理に利用される。UnityEngineはインポートされているが本ファイルでは未使用。
+confidence: high

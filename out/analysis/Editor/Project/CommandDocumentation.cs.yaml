@@ -1,0 +1,10 @@
+file: Editor/Project/CommandDocumentation.cs
+symbols:
+  - name: CommandDocumentation
+    kind: struct
+    purpose: コマンドのドキュメント情報（概要、備考、例）を保持する不変のデータ構造
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: readonly struct として定義されており、インスタンス生成後は状態が変更不可能。外部からの拡張ポイントや仮想メンバーは存在しない。
+confidence: high

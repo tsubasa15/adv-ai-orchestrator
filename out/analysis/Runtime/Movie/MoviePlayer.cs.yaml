@@ -1,0 +1,47 @@
+file: Runtime/Movie/MoviePlayer.cs
+symbols:
+  - name: MoviePlayer
+    kind: class
+    purpose: 動画の再生・停止・リソース管理を行うサービス
+    stateful: true
+    dependencies:
+      - IMoviePlayer
+      - MoviesConfiguration
+      - VideoPlayer
+      - AudioSource
+      - LocalizableResourceLoader<VideoClip>
+      - IInputManager
+      - IResourceProviderManager
+      - ILocalizationManager
+      - IAudioManager
+      - IInputHandle
+      - Engine
+      - ObjectUtils
+      - PathUtils
+      - AsyncToken
+      - Awaitable
+    extension_points:
+      - Configuration プロパティ (virtual)
+      - Playing プロパティ (virtual)
+      - Player プロパティ (protected virtual)
+      - AudioSource プロパティ (protected virtual)
+      - UrlStreaming プロパティ (protected virtual)
+      - Loader プロパティ (protected virtual)
+      - InitializeService() メソッド (virtual)
+      - ResetService() メソッド (virtual)
+      - DestroyService() メソッド (virtual)
+      - Play() メソッド (virtual)
+      - Stop() メソッド (virtual)
+      - HoldResources() メソッド (virtual)
+      - ReleaseResources() メソッド (virtual)
+      - CreatePlayer() メソッド (protected virtual)
+      - SetupAudioSource() メソッド (protected virtual)
+      - BuildStreamUrl() メソッド (protected virtual)
+      - LoadMovieClip() メソッド (protected virtual)
+      - PreparePlayer() メソッド (protected virtual)
+      - SetIsPlaying() メソッド (protected virtual)
+      - HandlePlaybackError() メソッド (protected virtual)
+      - OnMoviePlay / OnMovieStop イベント
+      - MoviesConfiguration 設定オブジェクト
+notes: WebGLプラットフォームではストリーミング再生を自動検出し、URLベースの読み込みを行う。AudioSourceはVideoPlayerのオーディオ出力をミキサーグループに接続する。再生準備完了までフレーム単位で待機するループ処理が含まれる。
+confidence: high

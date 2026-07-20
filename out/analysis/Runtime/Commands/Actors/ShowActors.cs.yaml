@@ -1,0 +1,27 @@
+file: Runtime/Commands/Actors/ShowActors.cs
+symbols:
+  - name: ShowActors
+    kind: class
+    purpose: 指定されたIDのアクターを表示状態にするコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - StringListParameter
+      - DecimalParameter
+      - BooleanParameter
+      - ExecutionContext
+      - Awaitable
+      - IActorManager
+      - Engine
+      - Async
+      - ListPool
+      - EasingType
+      - ActorManagerConfiguration
+    extension_points:
+      - Show メソッド (protected virtual)
+      - GetDuration メソッド (protected virtual)
+      - GetEasing メソッド (protected virtual)
+      - IActorManager インターフェースの実装によるカスタムマネージャーの登録
+      - ActorManagerConfiguration.DefaultDuration / DefaultEasing による設定拡張
+notes: 同一IDのアクターが複数存在する場合、処理可能な最初のIActorManagerのみを対象とする。メモリ効率のためListPoolとAsync.Rentを使用。Lazyパラメータがtrueの場合、可視性変更の完了を待たずにコマンドを返す。
+confidence: high

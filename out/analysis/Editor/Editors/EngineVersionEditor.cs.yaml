@@ -1,0 +1,20 @@
+file: Editor/Editors/EngineVersionEditor.cs
+symbols:
+  - name: EngineVersionEditor
+    kind: class
+    purpose: Naninovelのバージョン情報を更新し、Unity Package Manager用のpackage.jsonを生成するエディタ拡張クラス
+    stateful: false
+    dependencies:
+      - UnityEditor.Editor
+      - Naninovel.EngineVersion
+      - UnityEditor.SerializedObject
+      - UnityEditor.AssetDatabase
+      - UnityEditor.EditorUtility
+      - System.DateTime
+      - System.Globalization.CultureInfo
+      - System.IO.File
+    extension_points:
+      - OnInspectorGUI (public overrideによりサブクラスで上書き可能)
+      - クラス自体がsealed指定されていないため、継承による拡張が可能
+notes: Updateメソッドはstaticであり、エディタウィンドウのボタンクリック時にpackage.jsonのテンプレート置換とアセット保存を実行する。ParseBuildDateは定義されているがUpdate内では直接使用されていない。
+confidence: high

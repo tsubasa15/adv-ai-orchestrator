@@ -1,0 +1,10 @@
+file: Runtime/UI/ManagedUI.cs
+symbols:
+  - name: ManagedUI
+    kind: struct
+    purpose: UIManagerによって管理されるUIのメタデータ・値型ラッパー
+    stateful: false
+    dependencies: [IManagedUI, GameObject, Transform, Type]
+    extension_points: []
+notes: readonly structとして実装されており、値型としてコピー時のオーバーヘッドを低減する設計。IEquatableを実装し、UIComponentの参照等価性で比較を行う。
+confidence: high

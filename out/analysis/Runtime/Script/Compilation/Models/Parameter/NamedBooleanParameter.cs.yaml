@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedBooleanParameter.cs
+symbols:
+  - name: NamedBooleanParameter
+    kind: class
+    purpose: 文字列から名前とブール値を解析し、コマンドパラメータとしてシリアライズ可能なNamedBoolean値を表現する
+    stateful: false
+    dependencies: [NamedParameter<NamedBoolean, NullableBoolean>, NamedBoolean, NullableBoolean, RawValue]
+    extension_points: [ParseRawメソッドのprotected override, 暗黙的変換演算子]
+notes: ParseRaw内でInterpolatePlainTextやParseBooleanTextを呼び出しており、これらは親クラスまたは外部サービスから提供されている。[Serializable]属性が適用されているため、データ転送や設定保存に適している。
+confidence: high

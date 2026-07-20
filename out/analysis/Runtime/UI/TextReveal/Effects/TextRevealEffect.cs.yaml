@@ -1,0 +1,10 @@
+file: Runtime/UI/TextReveal/Effects/TextRevealEffect.cs
+symbols:
+  - name: TextRevealEffect
+    kind: class
+    purpose: テキスト表示効果（リーベルエフェクト）の基底クラス
+    stateful: true
+    dependencies: [MonoBehaviour, RevealableText, IRevealInfo]
+    extension_points: [Textプロパティ (virtual), Infoプロパティ (virtual)]
+notes: AssertRequiredObjectsは拡張メソッドとして呼び出されている。派生クラスはTextとInfoをオーバーライドして具体的な表示効果を実装する。
+confidence: high

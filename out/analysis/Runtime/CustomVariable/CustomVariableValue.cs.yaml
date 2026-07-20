@@ -1,0 +1,12 @@
+file: Runtime/CustomVariable/CustomVariableValue.cs
+symbols:
+  - name: CustomVariableValue
+    kind: struct
+    purpose: カスタムスクリプト変数の値を型安全に保持・管理する値型
+    stateful: true
+    dependencies:
+      - CustomVariableValueType
+      - Error
+    extension_points: []
+notes: Error型をスローして型不一致を検知する設計。IEquatableと演算子オーバーロードで値比較を完全実装。[SerializeField]によりUnityシリアライズ対応。
+confidence: high

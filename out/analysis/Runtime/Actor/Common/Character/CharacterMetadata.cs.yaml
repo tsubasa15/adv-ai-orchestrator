@@ -1,0 +1,28 @@
+file: Runtime/Actor/Common/Character/CharacterMetadata.cs
+symbols:
+  - name: CharacterMetadata
+    kind: class
+    purpose: キャラクターの構築・初期化に必要なデータ（外見、音声、表示名、ポーズ、強調演出など）を保持するメタデータクラス
+    stateful: false
+    dependencies:
+      - OrthoActorMetadata
+      - ActorMetadataMap
+      - ActorPose
+      - CharacterState
+      - CharacterLookDirection
+      - EasingType
+      - MessageSoundPlayback
+      - AudioSource
+      - Anchor
+      - PlaceholderCharacter
+      - CharactersConfiguration
+      - TextPrintersConfiguration
+      - AudioConfiguration
+    extension_points:
+      - GetPose<TState> (ベースクラスメソッドのオーバーライド)
+      - Implementation (コンストラクタで初期化されるが、ベースクラス経由で差し替え可能)
+      - Loader (キャラクターリソースのパスプレフィックス設定)
+      - Poses (Poseリストによる外見状態の定義)
+      - Anchors (キャラクター内部の仮想アンカーポイント定義)
+notes: コンストラクタ内で Implementation に PlaceholderCharacter がデフォルト設定される。GetPose はジェネリックキャストを含むが、リスト検索のみで実装されている。AudioSource は外部からアサイン可能なフィールド。
+confidence: high

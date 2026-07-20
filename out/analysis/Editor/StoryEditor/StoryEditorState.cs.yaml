@@ -1,0 +1,10 @@
+file: Editor/StoryEditor/StoryEditorState.cs
+symbols:
+  - name: StoryEditorState
+    kind: enum
+    purpose: StoryEditorの初期化・終了フェーズを表すステート列挙体
+    stateful: false
+    dependencies: [StoryEditor]
+    extension_points: []
+notes: 列挙値は0から4の暗黙的な連番であり、NativeReadyはネイティブライブラリは初期化済みだがWebViewとJS IPCが未完了の中間状態を示す。外部からの拡張や状態変更は行えない単純な定数定義。
+confidence: high

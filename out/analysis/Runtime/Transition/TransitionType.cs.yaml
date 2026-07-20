@@ -1,0 +1,10 @@
+file: Runtime/Transition/TransitionType.cs
+symbols:
+  - name: TransitionType
+    kind: enum
+    purpose: 利用可能なビルトイントランジションエフェクトの種類を定義する列挙体
+    stateful: false
+    dependencies: []
+    extension_points: ["Custom: ユーザー定義トランジションマスク用の特殊値"]
+notes: 本ファイルは列挙体の定義のみを含み、実際のレンダリング処理や外部サービスとの依存関係は記載されていない。Custom値はエンジン外部でユーザー定義エフェクトを識別・拡張するためのマーカーとして機能する。
+confidence: high

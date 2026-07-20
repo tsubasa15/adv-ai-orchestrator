@@ -1,0 +1,10 @@
+file: Editor/Project/MenuPath.cs
+symbols:
+  - name: MenuPath
+    kind: class
+    purpose: Unityエディタのメニュールートパス定義と、メニュー位置をTools配下/トップレベルに切り替えるコマンドを提供する
+    stateful: false
+    dependencies: [EditorUtils]
+    extension_points: []
+notes: NANINOVEL_MENU_UNDER_TOOLSコンパイルシンボルの有無により、メニューパスと表示位置が切り替わる。EditorUtilsを介してシンボル定義/解除を行う。
+confidence: high

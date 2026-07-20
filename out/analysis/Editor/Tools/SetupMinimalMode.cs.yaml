@@ -1,0 +1,10 @@
+file: Editor/Tools/SetupMinimalMode.cs
+symbols:
+  - name: SetupMinimalMode
+    kind: class
+    purpose: エディタメニューからNaninovelを最小限の構成（Minimal Mode）に設定するためのユーティリティ
+    stateful: false
+    dependencies: [ConfigurationSettings, EngineConfiguration, ScriptsConfiguration, ScriptPlayerConfiguration, StateConfiguration, InputConfiguration, CameraConfiguration, CustomVariablesConfiguration, UIConfiguration, Resource, Assets, Addressables]
+    extension_points: []
+notes: 設定オブジェクトの読み込み・プロパティ変更・EditorUtility.SetDirtyによる永続化を行う。リソース削除はAssetsとAddressablesの両方からGUIDで登録解除する。静的ユーティリティクラスであり、外部からの差し替え・拡張は不可能。
+confidence: high

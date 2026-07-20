@@ -1,0 +1,10 @@
+file: Runtime/Common/Collections/AsyncQueue.cs
+symbols:
+  - name: AsyncQueue<T>
+    kind: class
+    purpose: 非同期のアイテムキュー。スレッドセーフな待機と取得を提供する
+    stateful: true
+    dependencies: [Queue<T>, Semaphore, IReadOnlyCollection<T>, IDisposable, Awaitable<T>, AsyncToken, AsyncOperationCanceledException]
+    extension_points: []
+notes: Semaphore を用いて待機スレッドをブロックし、Enqueue でシグナルを発行する。IDisposable を実装しているため使用後は Dispose が必要。Awaitable<T> と AsyncToken は外部定義の型だが、非同期キャンセルと独自 awaitable 型として使用されている。
+confidence: high

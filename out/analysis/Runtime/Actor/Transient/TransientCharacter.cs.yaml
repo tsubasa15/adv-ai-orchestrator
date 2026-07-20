@@ -1,0 +1,10 @@
+file: Runtime/Actor/Transient/TransientCharacter.cs
+symbols:
+  - name: TransientCharacter
+    kind: class
+    purpose: 外部でライフサイクルが管理される一時的なキャラクターアクターの実装
+    stateful: true
+    dependencies: [ICharacterActor, TransientActor, ICharacterManager, CharacterMetadata, CharacterLookDirection, TransientTextPrinter, Awaitable, Tween, AsyncToken]
+    extension_points: [OnLookDirectionChanged イベント, LinkedPrinter プロパティ, LookDirection プロパティ, InitializeTransientActor メソッド, ChangeLookDirection メソッド, SetLookDirection メソッド]
+notes: ライフサイクルはNaninovel外部で管理される。LookDirectionの変更はイベントで通知され、LinkedPrinterを介してテキストプリンターと連携する。
+confidence: high

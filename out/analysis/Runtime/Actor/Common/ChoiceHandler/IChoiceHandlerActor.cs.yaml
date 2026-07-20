@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ChoiceHandler/IChoiceHandlerActor.cs
+symbols:
+  - name: IChoiceHandlerActor
+    kind: interface
+    purpose: シーン上の選択肢ハンドラーアクターを表現するためのインターフェース
+    stateful: false
+    dependencies: ["IActor", "Choice"]
+    extension_points: ["IActorを継承した実装クラスの提供"]
+notes: このファイルはインターフェース定義のみを含んでおり、具体的な状態管理や処理ロジックは実装クラスに委ねられている。選択肢の追加・削除・選択・一覧取得・検索の契約を定義している。
+confidence: high

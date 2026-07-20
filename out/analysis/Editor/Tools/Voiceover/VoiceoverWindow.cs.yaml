@@ -1,0 +1,10 @@
+file: Editor/Tools/Voiceover/VoiceoverWindow.cs
+symbols:
+  - name: VoiceoverWindow
+    kind: class
+    purpose: エディタウィンドウとしてボイスオーバー文書（Plaintext, Markdown, CSV）を生成・出力するツール
+    stateful: true
+    dependencies: [Engine, IScriptManager, ILocalizationManager, ITextManager, IVoiceoverDocumentGenerator, Script, ScriptPlaylist, PrintText, AutoVoiceResolver, LocalizableTextResolver, CleanDirectoryPrompt, EditorWindow, AssetDatabase, EditorUtility]
+    extension_points: [IVoiceoverDocumentGenerator: 外部実装をTypeCacheで自動検出し、文書生成処理を差し替え可能]
+notes: PlayerPrefsを使用して設定を永続化。非同期処理(Awaitable)でUIブロックを回避。カスタムジェネレーターが存在する場合は標準フォーマット選択UIを非表示にし、そのジェネレーターに処理を委譲。
+confidence: high

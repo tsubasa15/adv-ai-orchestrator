@@ -1,0 +1,10 @@
+file: Runtime/Attributes/LayerMaskAttribute.cs
+symbols:
+  - name: LayerMaskAttribute
+    kind: class
+    purpose: Unityのレイヤーマスクリストをインスペクターに描画するためのプロパティ属性
+    stateful: false
+    dependencies: [PropertyAttribute]
+    extension_points: []
+notes: 本体は空のマーカークラスであり、実際の描画ロジックは別ファイルのPropertyDrawerが担当する。[Conditional("UNITY_EDITOR")]によりエディタービルド時のみコンパイルされる。
+confidence: high

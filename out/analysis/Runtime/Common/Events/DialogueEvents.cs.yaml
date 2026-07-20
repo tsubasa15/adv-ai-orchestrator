@@ -1,0 +1,10 @@
+file: Runtime/Common/Events/DialogueEvents.cs
+symbols:
+  - name: DialogueEvents
+    kind: class
+    purpose: Dialogueモードの切り替えイベントをUnityEvent経由で外部に公開し、スクリプト再生をルーティングするMonoBehaviour
+    stateful: true
+    dependencies: [Dialogue, BoolUnityEvent, UnityEvent, MonoBehaviour]
+    extension_points: ["EnterDialogueメソッド (virtual)", "ExitDialogueメソッド (virtual)"]
+notes: OnEnable/OnDisableでDialogueの静的イベント購読を管理しているため、コンポーネントの有効無効状態に依存してイベントがトリガーされる。Forget()を使用しているため非同期処理の完了待ちは行わない。
+confidence: high

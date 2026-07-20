@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Character/CharacterManager.cs
+symbols:
+  - name: CharacterManager
+    kind: class
+    purpose: キャラクターアクターの管理、アバターテクスチャの割り当て・読み込み、配置・視線制御、話者強調処理を担うマネージャー
+    stateful: true
+    dependencies: [OrthoActorManager, ICharacterManager, ITextManager, ITextPrinterManager, IResourceProviderManager, ResourceLoader<Texture2D>, CharactersConfiguration, CameraConfiguration, ExpressionEvaluator, ActorAnchor]
+    extension_points: [ICharacterManagerインターフェース実装, protected virtualプロパティ(AvatarPathByCharId, AvatarTextureLoader), virtualメソッド群(SetAvatarTexturePathFor, GetAuthorName, ArrangeCharacters, ConstructActor, HandleAuthorHighlighting, ApplyPose, InitializeAnchors等), CharactersConfiguration/CameraConfiguration設定, OnCharacterAvatarChangedイベント]
+notes: アバターテクスチャは非同期読み込みが不可能なため初期化時に全ロードされる。HandleAuthorHighlightingは印刷イベントに購読し、話者に応じてポーズ変更とZ位置の入れ替えを行う。GameStateはキャラクターIDとアバターパスのマッピングのみをシリアライズする。
+confidence: high

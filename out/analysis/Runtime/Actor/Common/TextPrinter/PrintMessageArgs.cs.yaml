@@ -1,0 +1,12 @@
+file: Runtime/Actor/Common/TextPrinter/PrintMessageArgs.cs
+symbols:
+  - name: PrintMessageArgs
+    kind: struct
+    purpose: ITextPrinterManagerが呼び出すテキスト表示イベントに関連する引数を保持する不変データ構造体
+    stateful: false
+    dependencies:
+      - ITextPrinterActor
+      - PrintedMessage
+    extension_points: []
+notes: readonly structとしてフィールドが不変であり、IEquatable<T>とGetHashCodeを明示的に実装して値ベースの比較とハッシュ計算をサポートしている。イベント引数として使用されることを想定したDTO的な役割。
+confidence: high

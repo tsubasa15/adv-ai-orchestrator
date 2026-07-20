@@ -1,0 +1,10 @@
+file: Runtime/Camera/ICameraManager.cs
+symbols:
+  - name: ICameraManager
+    kind: interface
+    purpose: シーンのレンダリングに必要なカメラおよび関連システムを管理する
+    stateful: false
+    dependencies: [IEngineService<CameraConfiguration>, CameraConfiguration, Camera, Awaitable, Tween, AsyncToken, QualitySettings, Vector3, Quaternion, Texture2D]
+    extension_points: [IEngineService<CameraConfiguration>によるサービス契約, CameraConfigurationによる初期設定, 実装クラスの差し替え]
+notes: Enabledプロパティはゲーム状態にシリアライズされない一時的な状態。OrthographicSizeとFOVはZoomの影響を受けない基準値。Awaitable型を使用し非同期処理に対応。SetLookModeはプレイヤー入力によるカメラ操作モードを有効化する。
+confidence: high

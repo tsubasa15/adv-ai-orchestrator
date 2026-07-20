@@ -1,0 +1,11 @@
+file: Runtime/UI/ManagedUIExtensions.cs
+symbols:
+  - name: ManagedUIExtensions
+    kind: class
+    purpose: IManagedUIの表示・非表示をデフォルト時間で非同期実行するための拡張メソッドを提供する
+    stateful: false
+    dependencies:
+      - IManagedUI
+    extension_points: []
+notes: 拡張メソッドとして定義されており、内部ではIManagedUI.ChangeVisibilityを呼び出し、.Forget()で非同期処理を破棄している。状態を保持しない。
+confidence: high

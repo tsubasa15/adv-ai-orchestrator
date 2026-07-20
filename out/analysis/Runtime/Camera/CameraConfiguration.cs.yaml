@@ -1,0 +1,20 @@
+file: Runtime/Camera/CameraConfiguration.cs
+symbols:
+  - name: CameraConfiguration
+    kind: class
+    purpose: カメラの設定管理、シーン座標系の変換、サムネイル撮影設定、レンダリングオプションの管理
+    stateful: true
+    dependencies:
+      - UnityEngine.Vector2Int
+      - UnityEngine.Vector3
+      - UnityEngine.Rect
+      - UnityEngine.Camera
+      - UnityEngine.Screen
+      - Naninovel.Configuration
+      - Naninovel.EasingType
+    extension_points:
+      - virtual メソッド: SceneToWorldSpace(Vector3), WorldToSceneSpace(Vector3), EvaluateSceneRect()
+      - 公開フィールド: CustomCameraPrefab, CustomUICameraPrefab (カメラプレハブの差し替え)
+      - プロジェクト設定エディタ経由での全公開フィールドの設定変更
+notes: Screenクラスに依存しておりプラットフォーム依存の動作をする可能性がある。EvaluateSceneRect()はMatchScreenWidthフラグによって解像度計算ロジックが分岐する。静的メソッドは座標変換のユーティリティとして提供されている。
+confidence: high

@@ -1,0 +1,16 @@
+file: Editor/Script/VisualEditor/Searcher/SearcherDatabaseBase.cs
+symbols:
+  - name: SearcherDatabaseBase
+    kind: abstract class
+    purpose: 検索対象アイテムのコレクションを管理し、ファイル読み込み・インデックス構築・検索ロジックの基底を提供する
+    stateful: true
+    dependencies:
+      - SearcherItem
+      - EditorJsonUtility
+      - StreamReader
+    extension_points:
+      - Search(string query, out float localMaxScore) メソッド（抽象メソッド、継承クラスで実装必須）
+      - SerializeToFile() メソッド（空の実装、継承クラスでオーバーライド可能）
+      - クラスの継承（protected コンストラクタにより外部からの直接 new を制限）
+notes: EditorJsonUtility を使用しているためエディタ専用コンポーネント。SerializeToFile は現在空実装であり、データ永続化は Unity のシリアライズシステムに依存している。AddItemToIndex は再帰的に子アイテムの ID とパスを生成し、インデックスに追加する。
+confidence: high

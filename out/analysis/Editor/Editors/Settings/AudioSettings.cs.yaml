@@ -1,0 +1,23 @@
+file: Editor/Editors/Settings/AudioSettings.cs
+symbols:
+  - name: AudioSettings
+    kind: class
+    purpose: オーディオ関連設定（BGM/SFX/ボイス）のエディタUIを提供する設定エディタ
+    stateful: false
+    dependencies:
+      - ResourcefulSettings<AudioConfiguration>
+      - AudioConfiguration
+      - AudioClip
+      - IAudioPlayer
+      - VoiceMapWindow
+      - Configuration
+      - SerializedProperty
+    extension_points:
+      - HelpUri (設定ヘルプURIのオーバーライド)
+      - ResourcesTypeConstraint (リソース型制約のオーバーライド)
+      - ResourcesPrefix (リソースプレフィックスのオーバーライド)
+      - ResourcesSelectionTooltip (リソース選択ツールチップのオーバーライド)
+      - DrawConfigurationEditor (設定エディタ描画ロジックの拡張)
+      - OverrideConfigurationDrawers (設定プロパティの描画ドローアのカスタマイズ)
+notes: 静的コンストラクタでIAudioPlayerの実装オプションを初期化し、エディタ上でオーディオプレイヤーの実装を選択可能にする。ボイス自動生成が有効な場合、VoiceMapWindowを開くボタンを動的に表示する。
+confidence: high

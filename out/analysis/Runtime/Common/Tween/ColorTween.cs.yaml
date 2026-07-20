@@ -1,0 +1,22 @@
+file: Runtime/Common/Tween/ColorTween.cs
+symbols:
+  - name: ColorTweenMode
+    kind: enum
+    purpose: カラー値のトゥイーン適用モードを定義する列挙体
+    stateful: false
+    dependencies: []
+    extension_points: []
+  - name: ColorTween
+    kind: struct
+    purpose: Color値の補間計算を実行し、結果をコールバックで通知するトゥイーン構造体
+    stateful: true
+    dependencies:
+      - ITweenValue
+      - Tween
+      - Color
+      - ColorTweenMode
+      - Action<Color>
+    extension_points:
+      - ITweenValueインターフェースの実装により外部のトゥイーンエンジンから登録・実行可能
+notes: コンストラクタ内でthis.mode = mode;が重複代入されている。modeがAlpha時はRGB成分をfrom値で固定し、RGB時はAlpha成分を固定する。Props.Easing.Tweenで各チャンネルを補間し、onTweenで結果を通知する。
+confidence: high

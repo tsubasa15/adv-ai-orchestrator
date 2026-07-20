@@ -1,0 +1,10 @@
+file: Runtime/Commands/Audio/PlayBgm.cs
+symbols:
+  - name: PlayBgm
+    kind: class
+    purpose: BGMの再生・変更・フェード制御を行うコマンド
+    stateful: false
+    dependencies: [AudioManager, AudioCommand, Command.IPreloadable, ExecutionContext, StringParameter, DecimalParameter, BooleanParameter, AudioConfiguration, AsyncToken]
+    extension_points: [PreloadResources (virtual), ReleaseResources (virtual), Play (protected virtual), PlayOrModifyTrack (protected virtual)]
+notes: 既に再生中のトラックに対しては再生位置をリセットせず、音量やループ設定のみを更新する。IntroBgmPathはループ設定の影響を受けず一度だけ再生される。Waitパラメータでフェード完了まで次のコマンドの実行を待機できる。
+confidence: high

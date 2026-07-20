@@ -1,0 +1,10 @@
+file: Runtime/Engine/ServiceInitializationData.cs
+symbols:
+  - name: ServiceInitializationData
+    kind: struct
+    purpose: サービス初期化時のメタデータを格納するための不変なデータ構造
+    stateful: false
+    dependencies: [Type, InitializeAtRuntimeAttribute, IEquatable<ServiceInitializationData>]
+    extension_points: []
+notes: InitializeAtRuntimeAttributeのメタデータから反射的にコンストラクタ引数の型を取得しているため、対象型に複数のコンストラクタがある場合、First()により予期せぬコンストラクタが選択されたり例外が発生したりする可能性がある。
+confidence: high

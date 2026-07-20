@@ -1,0 +1,23 @@
+file: Runtime/UI/CGGallery/CGGalleryGridSlot.cs
+symbols:
+  - name: CGGalleryGridSlot
+    kind: class
+    purpose: CGギャラリーのグリッドスロットを表し、画像の非同期読み込み、アンロック状態の監視、UI表示の更新、および選択処理を担当する
+    stateful: true
+    dependencies:
+      - ScriptableGridSlot
+      - CGSlotData
+      - ILocalizationManager
+      - IUnlockableManager
+      - Engine
+      - Async
+      - RawImage
+      - Texture2D
+      - BaseEventData
+    extension_points:
+      - virtual プロパティ: LastSelectTime, Data, ThumbnailImage, LockedTexture, LoadingTexture, CGTextures, AnyUnlocked
+      - virtual メソッド: Initialize, Bind, LoadCGTextures, UnloadCGTextures, Refresh, HandleItemUpdated, HandleLocaleChanged
+      - シリアライズ済みフィールド: thumbnailImage, lockedTexture, loadingTexture (インスペクタから設定可能)
+      - イベントフック: unlockables.OnItemUpdated, l10n.OnLocaleChanged (ハンドラをオーバーライドまたは外部購読で拡張可能)
+notes: 非同期読み込みはAsync.Allで並列実行され、TextureLoaderのキャッシュ参照を保持する。HandleItemUpdated内でIdが未設定の場合の待機処理が含まれている。Awake/OnDestroyでエンジンサービスへのイベント購読/解除を適切に管理している。
+confidence: high

@@ -1,0 +1,18 @@
+file: Runtime/UI/GameSettings/GameSettingsMasterVolumeSlider.cs
+symbols:
+  - name: GameSettingsMasterVolumeSlider
+    kind: class
+    purpose: ゲーム設定UIのマスターボリューム調整スライダー
+    stateful: true
+    dependencies:
+      - ScriptableSlider
+      - IAudioManager
+      - Engine
+      - UIComponent
+    extension_points:
+      - Awake (protected override)
+      - Start (protected override)
+      - OnValueChanged (protected override)
+      - ScriptableSlider基底クラスの継承
+notes: Engine.GetServiceOrErrでIAudioManagerを取得し、UIComponent.valueとMasterVolumeの同期を行う。基底クラスScriptableSliderのUIComponentプロパティに依存しているため、UIコンポーネントの初期化順序に注意が必要。
+confidence: high

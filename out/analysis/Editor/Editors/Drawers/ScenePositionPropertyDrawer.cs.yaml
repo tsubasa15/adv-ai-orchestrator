@@ -1,0 +1,19 @@
+file: Editor/Editors/Drawers/ScenePositionPropertyDrawer.cs
+symbols:
+  - name: ScenePositionPropertyDrawer
+    kind: class
+    purpose: ScenePositionAttribute属性のUnityエディタ用プロパティドローア。ワールド座標またはナニノベル独自のシーン座標系(0-100)で3D位置を編集可能にする
+    stateful: true
+    dependencies:
+      - UnityEditor.PropertyDrawer
+      - UnityEditor.EditorGUI
+      - UnityEditor.SerializedProperty
+      - UnityEngine.Rect
+      - UnityEngine.Vector3
+      - Naninovel.ScenePositionAttribute
+      - Naninovel.CameraConfiguration
+      - Naninovel.Configuration
+    extension_points:
+      - UnityのPropertyDrawerを継承しOnGUIとGetPropertyHeightをオーバーライドすることで、Unityエディタのプロパティ表示をカスタマイズ可能
+notes: 内部でCameraConfigurationの初期位置と解像度を用いてワールド座標とシーン座標(0-100)の変換を行う。EditorGUI.BeginChangeCheck()により変更時のみSerializedPropertyの値を更新し、エディタのUndo/Redoに対応している。プロパティ表示高さは固定で2行分。
+confidence: high

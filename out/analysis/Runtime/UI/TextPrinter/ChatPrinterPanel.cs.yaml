@@ -1,0 +1,26 @@
+file: Runtime/UI/TextPrinter/ChatPrinterPanel.cs
+symbols:
+  - name: ChatPrinterPanel
+    kind: class
+    purpose: チャット形式のテキスト表示パネルを実装し、メッセージの生成・スクロール・表示アニメーション・キャラクターメタデータ適用・選択肢ハンドラー埋め込みを管理する
+    stateful: true
+    dependencies:
+      - UITextPrinterPanel
+      - ILocalizableUI
+      - ChatMessage
+      - PrintedMessage
+      - ICharacterManager
+      - IChoiceHandlerManager
+      - Engine
+      - MonoBehaviourActor<ChoiceHandlerMetadata>
+      - IManagedUI
+      - ScriptableUIBehaviour
+      - LayoutRebuilder
+      - Async
+    extension_points:
+      - virtual プロパティ: ScrollRect, MessagesContainer, MessagePrototype, MessageLimit, InputIndicator, RevealDelayModifier, ChoiceHandlerId, ChoiceHandlerContainer
+      - virtual メソッド: SpawnChatMessage, SetRevealProgress, DestroyAllMessages, ScrollToBottom, EmbedChoiceHandler, HandleChoiceVisibilityChanged
+      - シリアライズフィールド: messageLimit, revealDelayModifier, choiceHandlerId (インスペクタから設定可能)
+      - ILocalizableUI インターフェース実装 (ローカライズ対応)
+notes: メッセージ追加時に末尾のメッセージを破棄して再作成する AppendText 実装はパフォーマンスに留意が必要。スクロール位置調整はレイアウト再構築を待機する必要があるため Async.Frames(1) を使用。選択肢ハンドラーは指定 ID でエンジンに登録・親オブジェクトへアタッチする仕組み。
+confidence: high

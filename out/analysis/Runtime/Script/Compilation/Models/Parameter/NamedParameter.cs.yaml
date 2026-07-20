@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedParameter.cs
+symbols:
+  - name: NamedParameter<TValue, TNamedValue>
+    kind: class
+    purpose: コマンドパラメータの値と名前を分離して保持する抽象クラス
+    stateful: false
+    dependencies: [CommandParameter<TValue>, INamed<TNamedValue>, INullableValue]
+    extension_points: []
+notes: TValue は INamed<TNamedValue> を、TNamedValue は class および INullableValue を制約とする。Name と NamedValue プロパティは基底クラスの HasValue と Value を参照して値を分割取得する。ToString は null 文字列を除去する実装のみ。
+confidence: high

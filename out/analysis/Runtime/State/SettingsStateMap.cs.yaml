@@ -1,0 +1,10 @@
+file: Runtime/State/SettingsStateMap.cs
+symbols:
+  - name: SettingsStateMap
+    kind: class
+    purpose: エンジンのサービス設定状態をシリアライズ可能に管理するマップ
+    stateful: false
+    dependencies: [StateMap]
+    extension_points: []
+notes: StateMap.Withをラップする静的ファクトリメソッドのみを提供。設定値のキー名を明示的に指定する機能は提供されていない。
+confidence: high

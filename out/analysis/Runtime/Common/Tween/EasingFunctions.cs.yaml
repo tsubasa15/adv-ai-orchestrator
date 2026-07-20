@@ -1,0 +1,10 @@
+file: Runtime/Common/Tween/EasingFunctions.cs
+symbols:
+  - name: EasingFunctions
+    kind: class
+    purpose: 補間（トゥイーン）のイージング関数を一元管理・提供するユーティリティクラス
+    stateful: false
+    dependencies: [EasingType, Mathf, Error]
+    extension_points: []
+notes: 全メソッドがstaticであり、EasingType列挙型に基づいてswitch式でルーティングする。Error型はNaninovel独自のエラー型と推測されるが、コード内では直接使用のみ。イージング計算は純粋な数学関数であり、外部状態に依存しない。
+confidence: high

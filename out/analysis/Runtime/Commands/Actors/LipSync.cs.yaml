@@ -1,0 +1,10 @@
+file: Runtime/Commands/Actors/LipSync.cs
+symbols:
+  - name: LipSync
+    kind: class
+    purpose: 指定したキャラクターのリップシンク口アニメーションの再生・停止を制御するコマンド
+    stateful: false
+    dependencies: [Command, ICharacterManager, Engine, Awaitable, ExecutionContext, NamedBooleanParameter, IReceiver]
+    extension_points: [IReceiver インターフェースの実装によりキャラクター側でリップシンク制御を受け付ける仕組みを定義可能]
+notes: Executeメソッド内でICharacterManagerを取得し、指定IDのアクターがIReceiverを実装しているかチェックしてAllowLipSyncを呼び出す。アクターが存在しないまたは未対応の場合はWarnを出力して即時完了する。
+confidence: high

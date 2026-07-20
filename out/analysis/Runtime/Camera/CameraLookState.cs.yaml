@@ -1,0 +1,10 @@
+file: Runtime/Camera/CameraLookState.cs
+symbols:
+  - name: CameraLookState
+    kind: struct
+    purpose: CameraLookControllerのシリアライズ可能な状態データを表現する
+    stateful: false
+    dependencies: [Vector2, IEquatable<CameraLookState>]
+    extension_points: []
+notes: IEquatable<T>、GetHashCode、==/!=演算子を明示的に実装しており、値型としての等値比較とハッシュ計算が最適化されている。[SerializeField]属性によりUnityエディタ上でシリアライズ可能。
+confidence: high

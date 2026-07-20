@@ -1,0 +1,25 @@
+file: Runtime/Localization/TextLocalizer.cs
+symbols:
+  - name: TextLocalizer
+    kind: class
+    purpose: スクリプト内のローカライズ可能テキストの読み込み・保持・解放・解決およびロケール切替時のリソース管理を行う
+    stateful: true
+    dependencies:
+      - ITextManager
+      - IScriptManager
+      - ILocalizationManager
+      - ICommunityLocalization
+      - ITextLocalizer
+      - LocalizableText
+      - Resource<Script>
+      - LocaleChangedArgs
+      - ManagedTextUtils
+      - Async
+    extension_points:
+      - ITextLocalizerインターフェースの実装による外部差し替え
+      - InitializeService, ResetService, DestroyServiceによるライフサイクルフック
+      - Load, Hold, Release, Resolveによるテキスト処理フック
+      - LoadL10nDocumentForScript, Resolve, ResolveFromScript, ResolveFromDocument, UsingL10nDocuments, HandleLocaleChanged, HandleScriptUnloadedのprotected virtualメソッドによる動作拡張
+      - UsingL10nDocumentsのロジックによる外部L10nドキュメント使用の有効化判定
+notes: Async.Rentによるタスクプーリングを使用し、メモリ効率を考慮している。ロケール切替時にソースロケールと非ソースロケールの境界でL10nドキュメントの読み込み/解放を自動制御する。翻訳が見つからない場合はソースロケールまたはプレースホルダ形式でフォールバックする。
+confidence: high

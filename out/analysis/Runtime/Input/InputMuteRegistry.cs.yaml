@@ -1,0 +1,10 @@
+file: Runtime/Input/InputMuteRegistry.cs
+symbols:
+  - name: InputMuteRegistry
+    kind: class
+    purpose: 入力ミュート状態の参照ベースのトランジェント管理
+    stateful: true
+    dependencies: [IDisposable, SetPool<T>]
+    extension_points: [AllowedIdsByMuter プロパティ, AllowedIds プロパティ, AddMuter メソッド, RemoveMuter メソッド, IsAllowed メソッド, Dispose メソッド, UpdateAllowedIds メソッド]
+notes: SetPool<T>を使用してHashSetをプールしGC負荷を低減している。UpdateAllowedIdsは各ミューターの許可ID集合の共通部分（Intersect）を計算し、いずれかのミューターがnull/空集合（全ミュート）を指定した場合は即座にAllowedIdsを空にする。
+confidence: high

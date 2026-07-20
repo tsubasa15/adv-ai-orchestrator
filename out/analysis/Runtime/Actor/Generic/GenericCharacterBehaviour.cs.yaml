@@ -1,0 +1,10 @@
+file: Runtime/Actor/Generic/GenericCharacterBehaviour.cs
+symbols:
+  - name: GenericCharacterBehaviour
+    kind: class
+    purpose: キャラクターの視線方向変更および発話状態変更イベントを管理・通知するビヘイビア
+    stateful: true
+    dependencies: [GenericActorBehaviour, CharacterLookDirection, UnityEvent, Action]
+    extension_points: [OnLookDirectionChangedイベント, OnIsSpeakingChangedイベント, Inspector設定用UnityEvent(onLookDirectionChanged, onStartedSpeaking, onFinishedSpeaking), Inspector設定用パラメータ(transformByLookDirection, lookDeltaAngle)]
+notes: virtualメソッドやインターフェース実装は存在せず、クラス自体の振る舞い差し替えは不可。外部からのイベント発火はpublicなNotifyメソッド経由で実行される。
+confidence: high

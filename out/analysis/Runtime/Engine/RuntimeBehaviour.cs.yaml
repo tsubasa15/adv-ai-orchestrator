@@ -1,0 +1,10 @@
+file: Runtime/Engine/RuntimeBehaviour.cs
+symbols:
+  - name: RuntimeBehaviour
+    kind: class
+    purpose: Unityランタイム環境におけるエンジン動作のライフサイクル管理とイベント公開
+    stateful: true
+    dependencies: [MonoBehaviour, IEngineBehaviour, GameObject]
+    extension_points: [IEngineBehaviourインターフェースの実装, OnUpdate/OnLateUpdate/OnDestroyイベントによる外部購読]
+notes: Createメソッドは静的ファクトリとしてGameObjectを生成し、dontDestroyOnLoadフラグでシーン遷移時の破棄有無を制御する。IEngineBehaviour.OnDestroyは明示的実装で内部イベントにマッピングしている。
+confidence: high

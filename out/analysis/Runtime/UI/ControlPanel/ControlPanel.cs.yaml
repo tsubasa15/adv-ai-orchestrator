@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanel.cs
+symbols:
+  - name: ControlPanel
+    kind: class
+    purpose: テキストプリンター内に埋め込まれた再生コントロールの表示を、入力モードに応じて切り替える
+    stateful: true
+    dependencies: [IInputManager, InputMode, Engine, MonoBehaviour]
+    extension_points: [OnEnable (protected virtual), HandleInputModeChanged (protected virtual)]
+notes: OnEnableはvirtualだがOnDisableは非virtualであるため、派生クラスでOnDisableをオーバーライドする場合はbase.OnDisable()の明示的な呼び出しが必要。
+confidence: high

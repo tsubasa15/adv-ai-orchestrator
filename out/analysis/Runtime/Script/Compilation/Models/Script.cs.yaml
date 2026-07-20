@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Script.cs
+symbols:
+  - name: Script
+    kind: class
+    purpose: コンパイル済みシナリオスクリプトファイルのデータモデルおよび管理クラス
+    stateful: true
+    dependencies: [ScriptableObject, ScriptTextMap, ScriptPlaylist, ScriptLine, Command, CryptoUtils]
+    extension_points: []
+notes: ScriptableObjectを継承しておりUnityアセットとして保存される。staticファクトリメソッドCreateで生成され、内部状態はシリアライズされる。拡張ポイント（virtual/インターフェース）は定義されていない。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/GraphicUtils.cs
+symbols:
+  - name: GraphicUtils
+    kind: class
+    purpose: Unity UI Graphicコンポーネントの透明度操作と判定を行う静的ユーティリティクラス
+    stateful: false
+    dependencies: [UnityEngine.Graphic, UnityEngine.Debug, UnityEngine.Mathf, UnityEngine.Color]
+    extension_points: []
+notes: SetOpacityは既存のRGB値を保持してアルファ値のみを更新する。IsTransparent/IsOpaqueは浮動小数点誤差を考慮した近似判定を行う。Debug.Assertはデバッグビルドのみ有効なnullチェックであり、リリースビルドでは実行されない点に注意。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Engine/ProjectStats.cs
+symbols:
+  - name: ProjectStats
+    kind: class
+    purpose: Naninovelプロジェクトの統計情報（スクリプト数、コマンド数、単語数）を保持・読み込みするデータコンテナ
+    stateful: true
+    dependencies: [UnityEngine.ScriptableObject, UnityEngine.Resources]
+    extension_points: []
+notes: Resourcesフォルダ配下のパスからScriptableObjectをロードし、存在しない場合はCreateInstanceで新規作成する静的ファクトリを持つ。フィールドはpublicで直接変更可能。
+confidence: high

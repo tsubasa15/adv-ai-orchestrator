@@ -1,0 +1,10 @@
+file: Runtime/Engine/TypeCache.cs
+symbols:
+  - name: TypeCache
+    kind: class
+    purpose: EngineTypesのキャッシュアセットをリソースから読み込み、エディタ/ビルド環境に応じて解決する
+    stateful: false
+    dependencies: [EngineTypes, TextAsset, JsonUtility, Resources, Error]
+    extension_points: [EditorResolver: エディタドメイン再読み込み時に型解決を差し替えるためのstatic delegateプロパティ]
+notes: エディタ実行時はEditorResolverを優先し、ビルド時はResources.LoadでJSONアセットを読み込む。アセットが見つからない場合やJSONが空/無効の場合はErrorをスローする。
+confidence: high

@@ -1,0 +1,23 @@
+file: Runtime/Common/Dialogue.cs
+symbols:
+  - name: Dialogue
+    kind: class
+    purpose: ナニノベルをドロップインの対話/カットシーンシステムとして使用するためのモード制御とライフサイクル管理
+    stateful: false
+    dependencies:
+      - Engine
+      - RuntimeInitializer
+      - IStateManager
+      - IInputManager
+      - ICameraManager
+      - IScriptPlayer
+      - ScriptAssets
+      - InteractionBlocker
+      - Awaitable
+      - Error
+    extension_points:
+      - OnEntered イベント（対話モード起動時のフック）
+      - OnExited イベント（対話モード終了時のフック）
+      - Enter, Exit, EnterAndPlay, EnterAndPlayAsset メソッド（外部からの呼び出しによる制御）
+notes: 静的クラスであり、ドメインリロード時にRuntimeInitializeOnLoadMethodで状態を初期化する。Engineのサービスロケーター経由でサブシステムを制御し、Awaitableを使用して非同期処理をラップしている。
+confidence: high

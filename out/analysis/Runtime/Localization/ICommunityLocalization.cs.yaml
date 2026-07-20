@@ -1,0 +1,19 @@
+file: Runtime/Localization/ICommunityLocalization.cs
+symbols:
+  - name: ICommunityLocalization
+    kind: interface
+    purpose: プレイヤーコミュニティが作成したローカライズリソースへのアクセスを可能にする
+    stateful: false
+    dependencies:
+      - IEngineService
+      - IResourceLoader<TextAsset>
+      - TMP_FontAsset
+      - Awaitable<TMP_FontAsset>
+      - TextAsset
+    extension_points:
+      - Active プロパティ (ローカライズ有効状態の取得)
+      - Author プロパティ (ローカライズ作者名の取得)
+      - TextLoader プロパティ (テキストリソース管理の取得)
+      - LoadFont メソッド (フォントアセットの非同期読み込み)
+notes: IEngineServiceを継承しており、ITextManagerのリソースを置き換える形で動作する。LoadFontは非同期処理を返す。
+confidence: high

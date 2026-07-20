@@ -1,0 +1,27 @@
+file: Runtime/Commands/Branching/InputCustomVariable.cs
+symbols:
+  - name: InputCustomVariable
+    kind: class
+    purpose: ユーザーにテキスト入力フィールドを表示し、入力値を指定のカスタム変数に割り当てるコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - Command.IPreloadable
+      - Command.ILocalizable
+      - IUIManager
+      - IVariableInputUI
+      - StringParameter
+      - LocalizableTextParameter
+      - BooleanParameter
+      - CustomVariableValueType
+      - ExecutionContext
+      - IScriptTrack
+      - ParseUtils
+      - LocalizableText
+    extension_points:
+      - PreloadResources (virtual)
+      - ReleaseResources (virtual)
+      - ParseValueType (protected virtual)
+      - IsNextCommandStop (protected virtual)
+notes: 非同期実行に対応し、UI表示中にスクリプト再生を一時停止するかどうかをSkipPlayerStopで制御。後方互換性のため次のコマンドがStopの場合の挙動をIsNextCommandStopで特別処理。ParseValueTypeは文字列からCustomVariableValueType列挙体への変換を担う。
+confidence: high

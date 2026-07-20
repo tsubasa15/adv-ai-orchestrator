@@ -1,0 +1,30 @@
+file: Runtime/Actor/Common/ChoiceHandler/ChoiceHandlerManager.cs
+symbols:
+  - name: ChoiceHandlerManager
+    kind: class
+    purpose: 選択肢ハンドラーの管理、選択状態の追跡、およびセーブデータの保存・復元を担当するサービス
+    stateful: true
+    dependencies:
+      - ActorManager
+      - IChoiceHandlerManager
+      - IChoiceHandlerActor
+      - ChoiceHandlerState
+      - ChoiceHandlerMetadata
+      - ChoiceHandlersConfiguration
+      - IResourceProviderManager
+      - ILocalizationManager
+      - IResourceLoader
+      - LocalizableResourceLoader
+      - GameStateMap
+      - PlaybackSpot
+      - Awaitable
+      - Error
+    extension_points:
+      - IChoiceHandlerManager インターフェースによる実装の差し替え
+      - virtual プロパティ ChoiceButtonLoader によるボタンリソースローダーの差し替え
+      - virtual プロパティ DefaultHandlerId によるデフォルトハンドラーIDの設定
+      - protected virtual PickedChoices 辞書による選択状態管理ロジックの拡張
+      - virtual メソッド PushSelectedChoice / PopSelectedChoice による選択フローのカスタマイズ
+      - ChoiceHandlersConfiguration による初期設定値の外部提供
+    notes: 選択肢の選択履歴を PlaybackSpot 単位で管理し、GameState にシリアライズしてセーブデータに保存する。初期化時にローカライズ対応のボタンローダーを生成し、破棄時にリソースを解放する。
+    confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/AwaitInput.cs
+symbols:
+  - name: I
+    kind: class
+    purpose: シナリオ再生をユーザーの継続入力（CTC）まで一時停止するコマンド。@wait iのショートカット
+    stateful: false
+    dependencies: [Command, Awaitable, ExecutionContext, Wait]
+    extension_points: []
+notes: Iクラス名は[i]エイリアスとの後方互換性のために維持されている。内部ではWaitコマンドを生成しWaitMode.InputLiteralで実行を委譲している。
+confidence: high

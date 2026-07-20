@@ -1,0 +1,10 @@
+file: Editor/Editors/LabeledButtonEditor.cs
+symbols:
+  - name: LabeledButtonEditor
+    kind: class
+    purpose: LabeledButtonコンポーネントのインスペクタ表示をカスタマイズするエディタクラス
+    stateful: true
+    dependencies: [ButtonEditor, LabeledButton, SerializedProperty, EditorGUILayout, EditorGUI]
+    extension_points: [OnEnable, OnInspectorGUI, CustomEditor属性によるUnityエディタへの登録]
+notes: シリアライズプロパティの検索名("labelText", "labelColors")がターゲットコンポーネントのフィールド名と厳密に一致している必要がある。EditorGUI.indentLevelの操作により、ラベル設定項目をインスペクタ上で階層表示している。
+confidence: high

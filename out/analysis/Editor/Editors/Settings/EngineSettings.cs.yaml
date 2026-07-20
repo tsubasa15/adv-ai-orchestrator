@@ -1,0 +1,22 @@
+file: Editor/Editors/Settings/EngineSettings.cs
+symbols:
+  - name: EngineSettings
+    kind: class
+    purpose: Naninovelエンジン設定のUnityエディタUIを提供し、プロパティごとのカスタム描画ロジックを定義する
+    stateful: false
+    dependencies:
+      - ConfigurationSettings<EngineConfiguration>
+      - EngineConfiguration
+      - PackagePath
+      - BridgingService
+      - Configuration
+      - UnityEditor.EditorGUILayout
+      - UnityEditor.GUILayout
+      - UnityEditor.EditorGUI
+      - UnityEngine.GUIContent
+      - UnityEngine.SerializedProperty
+    extension_points:
+      - DrawConfigurationEditor: 設定エディタ全体の描画を拡張・上書きするprotected overrideメソッド
+      - OverrideConfigurationDrawers: 個別設定プロパティのカスタム描画デリゲートを登録・上書きするprotected overrideメソッド
+notes: #if JSON_AVAILABLEディレクティブによりNewtonsoft Jsonパッケージの有無でBridging関連設定の表示・動作が分岐する。プロパティ変更時にBridgingService.Restartを呼び出すなど、エディタ状態の即時反映ロジックが含まれる。
+confidence: high

@@ -1,0 +1,12 @@
+file: Runtime/Localization/LocalizationExtensions.cs
+symbols:
+  - name: LocalizationExtensions
+    kind: class
+    purpose: ILocalizationManagerの拡張メソッドを提供する
+    stateful: false
+    dependencies:
+      - ILocalizationManager
+      - LocalizationConfiguration
+    extension_points: []
+notes: staticクラスであり拡張メソッドとして定義されているため、継承やオーバーライドによる外部拡張は不可。ILocalizationManager.Configurationを介してLocalizationConfigurationにアクセスする。
+confidence: high

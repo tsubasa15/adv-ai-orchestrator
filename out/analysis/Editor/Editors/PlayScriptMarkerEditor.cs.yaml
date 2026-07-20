@@ -1,0 +1,10 @@
+file: Editor/Editors/PlayScriptMarkerEditor.cs
+symbols:
+  - name: PlayScriptMarkerEditor
+    kind: class
+    purpose: Timelineエディタ上でPlayScriptMarkerのオーバーレイ領域を青色で描画する
+    stateful: false
+    dependencies: [PlayScriptMarker, MarkerEditor, IMarker, MarkerUIStates, MarkerOverlayRegion, Rect, Color, EditorGUI]
+    extension_points: [DrawOverlayメソッドのオーバーライド]
+notes: #if TIMELINE_AVAILABLEディレクティブで条件コンパイルされており、Unity Timelineパッケージが有効な場合のみビルド対象となる。DrawLineはprivate staticメソッドとして実装され、描画ロジックをカプセル化している。
+confidence: high

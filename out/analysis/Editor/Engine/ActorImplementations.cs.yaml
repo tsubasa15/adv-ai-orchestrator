@@ -1,0 +1,16 @@
+file: Editor/Engine/ActorImplementations.cs
+symbols:
+  - name: ActorImplementations
+    kind: class
+    purpose: アクター実装タイプの登録・管理およびカスタムデータ型・リソース属性のマッピング
+    stateful: true
+    dependencies:
+      - Engine.Types
+      - IActor
+      - ActorResourcesAttribute
+      - CustomMetadata<T>
+    extension_points:
+      - Engine.Types.ActorImplementations への型登録
+      - Engine.Types.CustomActorMetadata への型登録
+notes: 静的コンストラクタでエンジン設定コレクションから型を自動登録する。カスタムデータ型のマッピングは基底クラスを遡るループで CustomMetadata<T> を検出し、ジェネリック引数から実装タイプ名を取得する。静的フィールドで状態を保持するため、実行時での動的な登録・削除は想定されていない。
+confidence: high

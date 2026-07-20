@@ -1,0 +1,10 @@
+file: Editor/Editors/TriggerEventsEditor.cs
+symbols:
+  - name: TriggerEventsEditor
+    kind: class
+    purpose: TriggerEventsコンポーネントのUnityエディタインスペクタUIを定義する
+    stateful: true
+    dependencies: [UnityEditor.Editor, Naninovel.TriggerEvents, UnityEditor.SerializedProperty, UnityEditor.EditorGUILayout]
+    extension_points: [UnityのCustomEditor属性によるインスペクタ差し替え, OnInspectorGUIメソッドのオーバーライド]
+notes: コリジョン、レイキャスト、ポインターの設定に応じてトリガーイベントフィールドを条件付きで表示するUIロジックがOnInspectorGUIに直接実装されている。表示ロジックのみの変更にはクラス自体の差し替えが必要。
+confidence: high

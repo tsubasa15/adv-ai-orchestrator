@@ -1,0 +1,10 @@
+file: Runtime/UI/TextReveal/TextRevealer.cs
+symbols:
+  - name: TextRevealer
+    kind: class
+    purpose: IRevealableTextインターフェースを用いて、フレームレート非依存の正規化速度でテキストを非同期に順次表示する
+    stateful: true
+    dependencies: ["IRevealableText", "Awaitable", "AsyncToken", "Engine.Time", "Async"]
+    extension_points: ["Revealメソッドはvirtual修飾子により派生クラスでのオーバーライドが可能"]
+notes: Revealメソッド内ではEngine.Time.Timeを用いてフレームレート非依存のタイマー処理を実装している。AsyncTokenによるキャンセル/完了判定と、確認が必要な場合の即時false返却ロジックが含まれる。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Project/AboutWindow.cs
+symbols:
+  - name: AboutWindow
+    kind: class
+    purpose: Naninovelのバージョン情報表示およびエディタ初回起動時の初期化処理を行うEditorWindow
+    stateful: true
+    dependencies: ["EditorWindow", "EngineVersion", "PackagePath", "StoryEditor", "TMP_PackageResourceImporter", "MenuPath", "AssetDatabase", "EditorSettings", "PlayerSettings", "Application", "GUILayout", "EditorGUILayout", "PlayerPrefs"]
+    extension_points: []
+notes: 初回起動時にEditorSettingsやPlayerSettingsを変更し、TMPリソースのインポートやデフォルトスクリプトの生成を行う。バージョン情報はPlayerPrefsに永続化される。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Commands/Text/ParametrizeGeneric.cs
+symbols:
+  - name: ParametrizeGeneric
+    kind: class
+    purpose: テキストプリンターへの表示パラメータ（作者、速度、結合、待機スキップなど）をインライン構文で適用するコマンド
+    stateful: false
+    dependencies: [Command, Command.IPreloadable, Command.ILocalizable, StringParameter, LocalizableTextParameter, DecimalParameter, BooleanParameter, Awaitable, ExecutionContext]
+    extension_points: [PreloadResources (virtual), ReleaseResources (virtual), Execute (override), Command.IPreloadable, Command.ILocalizable]
+notes: インライン構文 `[< ...>]` でパラメータを指定する。`NoWait`と`SkipAwaitInput`は相互排他。リソース管理のために`IPreloadable`と`ILocalizable`を実装し、静的/動的テキストリソースの読み込みメソッドを呼び出す。
+confidence: high

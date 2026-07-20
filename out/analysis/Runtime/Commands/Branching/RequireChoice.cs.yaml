@@ -1,0 +1,10 @@
+file: Runtime/Commands/Branching/RequireChoice.cs
+symbols:
+  - name: RequireChoice
+    kind: class
+    purpose: 選択肢を表示し、プレイヤーの選択までシナリオ再生を一時停止する。選択肢チェーンの最後を判定して自動停止する。
+    stateful: false
+    dependencies: [AddChoice, ExecutionContext, IScriptTrack, Awaitable, BranchingGroup, Branch, BranchTraits]
+    extension_points: [ShouldStop(IScriptTrack track) メソッドのオーバーライド]
+notes: ShouldStopメソッドは選択肢チェーンの終端を判定するためにプレイリストを前方スキャンする。goto/gosub/setはネスト時に無視される仕様。条件付き実行(if:...)はサポートされていないため、代わりにAddChoiceを使用する必要がある。
+confidence: high

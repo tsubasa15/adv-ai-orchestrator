@@ -1,0 +1,10 @@
+file: Runtime/Configuration/Configuration.cs
+symbols:
+  - name: Configuration
+    kind: class
+    purpose: プロジェクト固有の設定アセットの基底クラス。エンジンサービスの初期化と設定を行う。
+    stateful: true
+    dependencies: [UnityEngine.ScriptableObject, Naninovel.Engine, Naninovel.ProjectConfigurationProvider, System.Attribute]
+    extension_points: [EditInProjectSettingsAttributeを適用することでUnityプロジェクト設定メニューから編集可能になる]
+notes: 抽象クラスであり直接インスタンス化不可。GetOrDefaultはエンジン初期化状態に応じて静的メソッドまたはアセット読み込みで設定を取得する。
+confidence: high

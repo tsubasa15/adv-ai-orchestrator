@@ -1,0 +1,20 @@
+file: Editor/Tools/Spreadsheet/Sheet/SheetWriter.cs
+symbols:
+  - name: SheetWriter
+    kind: class
+    purpose: スプレッドシートのデータをCSV形式でファイルに書き出す
+    stateful: false
+    dependencies:
+      - Sheet
+      - Csv.Writer
+      - System.IO.FileStream
+      - System.IO.StreamWriter
+      - System.Text.Encoding
+      - System.Linq.Enumerable
+    extension_points:
+      - Encoding プロパティ (protected virtual)
+      - Write(Sheet, string) メソッド (public virtual)
+      - Write(Sheet, Csv.Writer) メソッド (protected virtual)
+      - GetRowCount(Sheet) メソッド (protected virtual)
+notes: GetRowCountはsheet.Columnsが空でないことを暗黙的に前提している。Csv.Writerを介して出力を抽象化しており、CSV生成ロジックの差し替えが可能。
+confidence: high

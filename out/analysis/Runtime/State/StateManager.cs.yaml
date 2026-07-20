@@ -1,0 +1,29 @@
+file: Runtime/State/StateManager.cs
+symbols:
+  - name: StateManager
+    kind: class
+    purpose: ゲーム状態の保存・読み込み・リセット・ロールバックを管理するコアサービス
+    stateful: true
+    dependencies:
+      - IStateManager
+      - StateConfiguration
+      - GameStateMap
+      - GlobalStateMap
+      - SettingsStateMap
+      - ISaveSlotManager<T>
+      - StateRollbackStack
+      - IScriptPlayer
+      - ICameraManager
+      - IStatefulService<T>
+      - Engine
+    extension_points:
+      - virtual メソッド群 (InitializeService, SaveGame, LoadGame, Rollback, ResetState, PerformOnGameSerializeTasks, PerformOnGameDeserializeTasks, HandleApplicationQuit など)
+      - イベント (OnGameLoadStarted, OnGameSaveStarted, OnResetStarted, OnRollbackStarted など)
+      - 外部タスク登録 API (AddOnGameSerializeTask, AddOnGameDeserializeTask)
+      - StateConfiguration による動作設定 (セーブフォルダパス、ロールバックステップ数、リカバリーロールバック、終了時自動セーブフラグなど)
+notes: |
+  - コンストラクタ内で設定文字列から ISaveSlotManager を動的生成している。
+  - Engine.AddPostInitializationTask で設定/グローバル状態の読み込みを他サービスより先に実行するよう保証している。
+  - ロールバックはスタックとタスクキューを用い、トラック間の同期を保ちながら状態を復元する。
+  - アプリケーション終了時はタイトル画面でない場合のみ AutoSave を実行する。
+confidence: high

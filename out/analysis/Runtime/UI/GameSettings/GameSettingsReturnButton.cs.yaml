@@ -1,0 +1,10 @@
+file: Runtime/UI/GameSettings/GameSettingsReturnButton.cs
+symbols:
+  - name: GameSettingsReturnButton
+    kind: class
+    purpose: 設定メニューの戻るボタンとして、設定を保存してメニューを非表示にする処理を担当する
+    stateful: true
+    dependencies: ["ScriptableButton", "GameSettingsMenu"]
+    extension_points: ["Awake (protected override)", "OnButtonClick (protected override)"]
+notes: OnButtonClick内でSaveSettingsAndHide()を呼び出し、.Forget()でコルーチンを無視して実行している。親オブジェクトからGameSettingsMenuを取得するため、シーン階層に依存する。
+confidence: high

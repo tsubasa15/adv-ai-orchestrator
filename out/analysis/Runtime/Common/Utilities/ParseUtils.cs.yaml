@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/ParseUtils.cs
+symbols:
+  - name: ParseUtils
+    kind: class
+    purpose: 不変カルチャに基づく文字列から数値・列挙型を安全に解析するためのユーティリティクラス
+    stateful: false
+    dependencies: [System.Globalization.CultureInfo, System.Globalization.NumberStyles, System.Linq, Naninovel.Compiler, Naninovel.Error]
+    extension_points: []
+notes: 拡張メソッドとしてAsInvariantInt/AsInvariantFloatを提供し、TryConstantParameterではCompilerの定数ローカライズ情報を参照してエイリアス変換を行う。
+confidence: high

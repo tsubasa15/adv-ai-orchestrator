@@ -1,0 +1,12 @@
+file: Runtime/Unlockable/UnlockableItemUpdatedArgs.cs
+symbols:
+  - name: UnlockableItemUpdatedArgs
+    kind: struct
+    purpose: アンロックアイテム更新イベントの引数を格納する不変のデータ構造
+    stateful: false
+    dependencies:
+      - System
+      - Naninovel.IUnlockableManager
+    extension_points: []
+notes: readonly structとして定義されており、フィールドはすべて読み取り専用。IEquatable<T>とGetHashCodeを明示的に実装しているため、値ベースの比較や辞書のキーとして安全に使用可能。イベント引数として渡されることを想定したDTO。
+confidence: high

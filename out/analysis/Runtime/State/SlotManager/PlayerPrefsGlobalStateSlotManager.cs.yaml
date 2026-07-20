@@ -1,0 +1,16 @@
+file: Runtime/State/SlotManager/PlayerPrefsGlobalStateSlotManager.cs
+symbols:
+  - name: PlayerPrefsGlobalStateSlotManager
+    kind: class
+    purpose: GlobalStateMapのセーブデータをPlayerPrefsに保存するためのスロットマネージャー
+    stateful: true
+    dependencies:
+      - PlayerPrefsSaveSlotManager<GlobalStateMap>
+      - GlobalStateMap
+      - StateConfiguration
+      - PathUtils
+    extension_points:
+      - KeyPrefix (protected override: セーブデータのキープレフィックスをカスタマイズ)
+      - Binary (protected override: セーブファイルのバイナリ形式フラグをカスタマイズ)
+notes: 親クラスPlayerPrefsSaveSlotManager<GlobalStateMap>を継承し、セーブフォルダパスと設定オブジェクトをコンストラクタで注入する。PathUtils.FormatPathでパスを正規化してKeyPrefixに結合する。
+confidence: high

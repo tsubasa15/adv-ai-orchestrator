@@ -1,0 +1,16 @@
+file: Runtime/UI/Common/ReactToAspectRatio.cs
+symbols:
+  - name: ReactToAspectRatio
+    kind: class
+    purpose: 画面のアスペクト比が指定閾値を跨いだことを検知し、UnityEventを発火させる
+    stateful: true
+    dependencies: [UnityEngine.MonoBehaviour, UnityEngine.Events.UnityEvent, Naninovel.AspectMonitor]
+    extension_points: []
+  - name: ThresholdReachedEvent
+    kind: class
+    purpose: アスペクト比閾値到達時のブール値引数付きUnityEventのシリアライズ可能ラッパー
+    stateful: false
+    dependencies: [UnityEngine.Events.UnityEvent]
+    extension_points: []
+notes: AspectMonitorは外部クラスであり、本スクリプトはAwake/OnDestroyでその初期化とイベント購読解除を管理している。virtualやinterfaceによる拡張ポイントは定義されていない。
+confidence: high

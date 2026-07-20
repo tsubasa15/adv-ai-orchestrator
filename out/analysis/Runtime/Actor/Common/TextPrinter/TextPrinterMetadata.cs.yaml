@@ -1,0 +1,18 @@
+file: Runtime/Actor/Common/TextPrinter/TextPrinterMetadata.cs
+symbols:
+  - name: TextPrinterMetadata
+    kind: class
+    purpose: TextPrinterActorの構築と初期化に必要な設定データを保持するメタデータクラス
+    stateful: false
+    dependencies:
+      - OrthoActorMetadata
+      - ActorMetadataMap<TextPrinterMetadata>
+      - UITextPrinter
+      - TextPrintersConfiguration
+      - ActorPose<TState>
+    extension_points:
+      - GetPose<TState>メソッド（オーバーライド可能だが現在はnullを返す）
+      - Implementationプロパティ（コンストラクタでUITextPrinterを指定）
+      - Loaderプロパティ（コンストラクタでTextPrintersConfiguration.DefaultPathPrefixを指定）
+notes: コンストラクタ内でUITextPrinterとTextPrintersConfiguration.DefaultPathPrefixを直接指定しているため、デフォルトの実装クラスやパスプレフィックスを変更するには派生クラスを作成するか、コンストラクタをオーバーライドする必要がある。
+confidence: high

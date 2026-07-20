@@ -1,0 +1,27 @@
+file: Runtime/Commands/Playback/Await.cs
+symbols:
+  - name: Await
+    kind: class
+    purpose: シナリオの再生を非同期トラックまたはネストされたコマンドラインの完了まで一時停止する
+    stateful: true
+    dependencies:
+      - Command
+      - Command.INestedHost
+      - ScriptPlaylist
+      - ExecutionContext
+      - Awaitable
+      - IScriptPlayer
+      - Engine
+      - StringParameter
+      - BooleanParameter
+      - Async
+      - CancellationTokenRegistration
+    extension_points:
+      - AwaitTrack (protected virtual)
+      - AwaitNested (protected virtual)
+      - GetNextPlaybackIndex (public override)
+      - Execute (public override)
+      - TrackId (StringParameter)
+      - Complete (BooleanParameter)
+notes: ネストブロックの再生状態をnestingフラグとCancellationTokenRegistrationで管理し、GetNextPlaybackIndexでプレイリストのインデックス制御を行う。AwaitTrackは入力待機中のトラックの待機をデッドロック防止のため警告する。
+confidence: high

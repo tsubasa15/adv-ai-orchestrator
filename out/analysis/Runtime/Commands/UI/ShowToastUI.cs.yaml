@@ -1,0 +1,25 @@
+file: Runtime/Commands/UI/ShowToastUI.cs
+symbols:
+  - name: ShowToastUI
+    kind: class
+    purpose: 指定されたテキスト、外観、持続時間で自己非表示のポップアップ通知（トースト）UIを表示するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - Command.IPreloadable
+      - Command.ILocalizable
+      - LocalizableTextParameter
+      - StringParameter
+      - DecimalParameter
+      - IUIManager
+      - IToastUI
+      - Engine
+      - ExecutionContext
+      - Awaitable
+    extension_points:
+      - PreloadResources (virtual)
+      - ReleaseResources (virtual)
+      - Execute (override)
+      - IToastUI (外部UIコンポーネントの差し替え)
+notes: Engine.GetServiceOrErr<IUIManager>().GetUI<IToastUI>()により実行時にUIマネージャーからIToastUIを取得して表示を委譲する。パラメータはLocalizableTextParameterを使用しており、静的・動的テキストリソースの読み込み/解放をCommand基底クラスとIPreloadable/ILocalizableインターフェース経由で処理する。
+confidence: high

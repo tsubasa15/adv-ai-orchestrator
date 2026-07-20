@@ -1,0 +1,10 @@
+file: Runtime/ManagedText/ManagedTextFieldAssigner.cs
+symbols:
+  - name: ManagedTextFieldAssigner
+    kind: class
+    purpose: ManagedTextAttributeが付与された静的フィールドに、ITextManagerから読み込んだテキスト値をリフレクションで割り当てる
+    stateful: true
+    dependencies: [ITextManager, ManagedTextAttribute, ManagedTextUtils, ManagedTextRecord, Engine.Types, Awaitable, Async]
+    extension_points: [コンストラクタによるITextManagerの依存性注入]
+notes: Assign実行時に内部リスト(tasks, fields)をクリアし、Engine.Types.ManagedTextFieldHostsから対象型を列挙してリフレクションでフィールドに値を設定する。値取得はRecord.Value > Comment > Keyの順でフォールバックする。
+confidence: high

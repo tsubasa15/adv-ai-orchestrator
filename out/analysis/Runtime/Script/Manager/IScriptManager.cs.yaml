@@ -1,0 +1,20 @@
+file: Runtime/Script/Manager/IScriptManager.cs
+symbols:
+  - name: IScriptManager
+    kind: interface
+    purpose: シナリオスクリプトの管理とランタイム登録・エンドポイント解決
+    stateful: false
+    dependencies:
+      - IEngineService<ScriptsConfiguration>
+      - ScriptsConfiguration
+      - IResourceLoader<Script>
+      - Script
+      - Endpoint
+      - EndpointSyntaxTraits
+    extension_points:
+      - IEngineService<ScriptsConfiguration>による設定注入
+      - ScriptLoader/ExternalScriptLoaderプロパティの実装
+      - AddTransientScript/RemoveTransientScript/HasTransientScriptによるランタイムスクリプト登録
+      - ResolveEndpoint/SerializeEndpointによるエンドポイント構文の解決とシリアライズ
+notes: 一時スクリプトはセーブデータにソーステキストがシリアライズされるため、セーブロード間で保持される。TotalCommandsCountはビルド時またはエディタメニュー実行時に更新される。ExternalScriptLoaderはScriptsConfiguration.EnableCommunityModdingが有効な場合にコミュニティMOD用として使用される。
+confidence: high

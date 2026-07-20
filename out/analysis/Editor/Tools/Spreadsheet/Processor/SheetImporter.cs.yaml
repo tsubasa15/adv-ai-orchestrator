@@ -1,0 +1,31 @@
+file: Editor/Tools/Spreadsheet/Processor/SheetImporter.cs
+symbols:
+  - name: SheetImporter
+    kind: class
+    purpose: CSV形式の翻訳スプレッドシートを解析し、Naninovelのローカライズドキュメントに書き出す
+    stateful: true
+    dependencies:
+      - SheetReader
+      - Sheet
+      - SheetColumn
+      - ManagedTextDocument
+      - ManagedTextDetector
+      - ManagedTextUtils
+      - Engine
+      - PathUtils
+      - Constants
+    extension_points:
+      - L10nFolder (protected virtual プロパティ)
+      - SourceLocale (protected virtual プロパティ)
+      - SheetReader (protected virtual プロパティ)
+      - Import (public virtual メソッド)
+      - Reset (protected virtual メソッド)
+      - TryGetKeyColumn (protected virtual メソッド)
+      - IndexKeys (protected virtual メソッド)
+      - IsKeyColumn (protected virtual メソッド)
+      - IsAnnotationColumn (protected virtual メソッド)
+      - IsSourceColumn (protected virtual メソッド)
+      - ImportLocaleColumn (protected virtual メソッド)
+      - TryLoadL10nDocument (protected virtual メソッド)
+notes: 全プロパティとメソッドがvirtual修飾子付きであり、継承による動作変更が設計上の主要な拡張手段。Engine.Warnを用いてインポート失敗時に警告出力。ManagedTextDetectorとManagedTextUtilsにより、出力テキストがマルチラインかインラインかを自動判別して適切な形式でシリアライズ。
+confidence: high

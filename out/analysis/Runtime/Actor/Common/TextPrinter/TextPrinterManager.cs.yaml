@@ -1,0 +1,30 @@
+file: Runtime/Actor/Common/TextPrinter/TextPrinterManager.cs
+symbols:
+  - name: TextPrinterManager
+    kind: class
+    purpose: テキストプリンターアクターの管理、メッセージ表示制御、および設定・ゲーム状態の永続化を担当するランタイムサービス
+    stateful: true
+    dependencies:
+      - OrthoActorManager
+      - ITextPrinterActor
+      - TextPrinterState
+      - TextPrinterMetadata
+      - TextPrintersConfiguration
+      - IStatefulService
+      - ITextPrinterManager
+      - SettingsStateMap
+      - GameStateMap
+      - IScriptPlayer
+      - CameraConfiguration
+      - PrintedMessage
+      - PrintMessageArgs
+      - Awaitable
+      - AsyncToken
+    extension_points:
+      - DefaultPrinterId, BaseRevealSpeed, BaseAutoDelay, Player プロパティの virtual によるオーバーライド
+      - SaveServiceState / LoadServiceState (SettingsStateMap, GameStateMap) メソッドの virtual によるオーバーライド
+      - Print メソッドの virtual によるオーバーライド
+      - ITextPrinterManager インターフェースによる外部公開API
+      - TextPrintersConfiguration による設定値の外部化
+notes: InitializeAtRuntime属性によりシーンロード時に自動初期化される。Printメソッドはスクリプトプレイヤーのスキップ状態やメタデータ設定を参照して表示速度を動的に調整する。状態管理は設定系(BaseRevealSpeed等)とゲーム進行系(DefaultPrinterId)で分離され、それぞれ異なるStateMap経由で保存・復元される。
+confidence: high

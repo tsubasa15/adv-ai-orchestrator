@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/AppearanceContextAttribute.cs
+symbols:
+  - name: AppearanceContextAttribute
+    kind: class
+    purpose: コマンドや式関数のパラメータに外観（Appearance）レコードのコンテキストを関連付ける属性
+    stateful: false
+    dependencies: [ParameterContextAttribute, ValueContextType, Attribute, ConditionalAttribute]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルでエディタ環境でのみ有効。ActorContextAttributeと組み合わせて使用することを想定。sealedクラスであり直接の継承は不可。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/Pause/IPauseUI.cs
+symbols:
+  - name: IPauseUI
+    kind: interface
+    purpose: 入力によって切り替えられるポーズ用UIパネルを表す
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: [外部実装に差し替え可能なインターフェース]
+notes: メンバーを一切定義していない空のインターフェースであり、IManagedUIの継承とDIによる実装差し替えを目的としている。XMLコメントからInputConfiguration.PauseNameによる入力トリガーが想定されるが、実際の処理ロジックは本ファイルに含まれない。
+confidence: high

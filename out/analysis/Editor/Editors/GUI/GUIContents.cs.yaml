@@ -1,0 +1,10 @@
+file: Editor/Editors/GUI/GUIContents.cs
+symbols:
+  - name: GUIContents
+    kind: class
+    purpose: Unityエディタ用GUIアイコンのキャッシュと読み込み管理
+    stateful: false
+    dependencies: [GUIContent, Dictionary<string, GUIContent>, AssetDatabase, EditorGUIUtility, PackagePath, EditorGUI, Error]
+    extension_points: []
+notes: LoadIconはアセットインポート前のnullリトライを想定している。LoadUnityIconはリフレクションでUnity内部の非公開GUIContents型にアクセスする。WithXは解像度に応じた@1x/@2xサフィックスを付与する。
+confidence: high

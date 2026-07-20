@@ -1,0 +1,25 @@
+file: Runtime/Common/Collections/SerializableMap.cs
+symbols:
+  - name: SerializableMap
+    kind: abstract class
+    purpose: シリアライズ対応辞書のための抽象ベースクラス
+    stateful: false
+    dependencies: []
+    extension_points: []
+  - name: SerializableMap<TKey, TValue>
+    kind: abstract class
+    purpose: Unityシリアライズに対応したジェネリック辞書のシリアライズラッパー
+    stateful: true
+    dependencies:
+      - System.Collections.Generic.Dictionary<TKey, TValue>
+      - ISerializationCallbackReceiver
+      - IDeserializationCallback
+      - ISerializable
+      - IDictionary<TKey, TValue>
+      - IReadOnlyDictionary<TKey, TValue>
+      - IDictionary
+    extension_points:
+      - GetValue(TValue[], int): 保護されたvirtualメソッド。シリアライズ復元時の値取得をカスタマイズ可能
+      - SetValue(TValue[], int, TValue): 保護されたvirtualメソッド。シリアライズ時の値保存をカスタマイズ可能
+notes: Unityのシリアライザはジェネリック型を直接サポートしないため、[SerializeField]属性付きの配列に展開して保存し、ISerializationCallbackReceiverのコールバックで復元する。GetValue/SetValueをオーバーライドすることで、シリアライズ前後の値変換（例：参照解決や特殊なシリアライズ形式）を可能にしている。
+confidence: high

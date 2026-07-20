@@ -1,0 +1,21 @@
+file: Runtime/Commands/Playback/Wait.cs
+symbols:
+  - name: Wait
+    kind: class
+    purpose: スクリプト実行を指定された待機条件（入力、タイマー、またはその組み合わせ）が満たされるまで一時停止する
+    stateful: false
+    dependencies:
+      - Command
+      - StringParameter
+      - ExecutionContext
+      - Engine
+      - IScriptPlayer
+      - Awaitable
+      - Async
+      - ParseUtils
+    extension_points:
+      - WaitForInput (protected virtual)
+      - WaitForInputOrTimer (protected virtual)
+      - WaitForTimer (protected virtual)
+notes: 常に最低1フレーム待機する処理が含まれており、テキスト行前後でのスキップ可能タイマーの挙動を安定させる。WaitModeパラメータは'i'（入力待機）、'i<秒数>'（入力またはタイマー）、'<秒数>'（タイマー）の3パターンをパースして処理する。Engine.Time.Timeを使用してタイマー精度を確保している。
+confidence: high

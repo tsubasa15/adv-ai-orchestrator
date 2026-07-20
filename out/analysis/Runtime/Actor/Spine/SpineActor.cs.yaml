@@ -1,0 +1,32 @@
+file: Runtime/Actor/Spine/SpineActor.cs
+symbols:
+  - name: SpineActor<TMeta>
+    kind: class
+    purpose: Spineアニメーションを扱うアクターの抽象基底クラス
+    stateful: true
+    dependencies:
+      - MonoBehaviourActor<TMeta>
+      - Blur.IBlurable
+      - OrthoActorMetadata
+      - SpineController
+      - TransitionalRenderer
+      - SpineDrawer
+      - LocalizableResourceLoader<GameObject>
+      - EmbeddedAppearanceLoader<GameObject>
+      - Engine
+      - Tween
+      - Transition
+      - AsyncToken
+      - Awaitable
+    extension_points:
+      - Controller プロパティ (virtual)
+      - Renderer プロパティ (protected virtual)
+      - Drawer プロパティ (protected virtual)
+      - Blur() メソッド (virtual)
+      - SetAppearance() メソッド (protected virtual)
+      - SetVisibility() メソッド (protected virtual)
+      - DrawSpine() メソッド (protected virtual)
+      - InitializeController() メソッド (protected virtual)
+      - Blur.IBlurable インターフェース実装
+notes: Spine prefabsのルートにSpineControllerコンポーネントが必須。Engine.Behaviour.OnUpdateでカスタム描画ループを登録。可視状態とティントカラーのアルファ値を連動させる処理が含まれる。NANINOVEL_ENABLE_SPINE定義が必要。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/TextPrinter/MessageTemplate.cs
+symbols:
+  - name: MessageTemplate
+    kind: struct
+    purpose: 文字メッセージのフォーマットテンプレート（著者IDと置換パターンを保持）
+    stateful: false
+    dependencies: [CharactersConfiguration]
+    extension_points: []
+notes: Applicableメソッドは著者IDのマッチングロジック（*、+、-）をカプセル化している。[SerializeField]によりUnityエディタ上でシリアライズ可能。
+confidence: high

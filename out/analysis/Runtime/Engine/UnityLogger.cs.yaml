@@ -1,0 +1,16 @@
+file: Runtime/Engine/UnityLogger.cs
+symbols:
+  - name: UnityLogger
+    kind: class
+    purpose: NaninovelのILoggerインターフェースを実装し、UnityのDebugクラスへログ出力を委譲するアダプター
+    stateful: false
+    dependencies: [ILogger, UnityEngine.Debug]
+    extension_points: []
+  - name: ILogger
+    kind: interface
+    purpose: ログ出力の契約を定義するインターフェース
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 状態を持たない単純なアダプタークラス。virtualメソッドや設定項目が存在しないため、外部からの拡張・差し替えはインターフェース経由でのDI依存性注入に依存する
+confidence: high

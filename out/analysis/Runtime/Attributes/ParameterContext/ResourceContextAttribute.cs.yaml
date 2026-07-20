@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/ResourceContextAttribute.cs
+symbols:
+  - name: ResourceContextAttribute
+    kind: class
+    purpose: パラメータにリソースのパスプレフィックスを関連付けるための属性
+    stateful: false
+    dependencies: [ParameterContextAttribute, ValueContextType]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルによりエディタ環境限定で動作。sealedクラスであり継承不可。外部ツール連携用のブリッジサービス向け。
+confidence: high

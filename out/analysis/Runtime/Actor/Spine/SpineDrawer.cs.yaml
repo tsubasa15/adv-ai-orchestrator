@@ -1,0 +1,10 @@
+file: Runtime/Actor/Spine/SpineDrawer.cs
+symbols:
+  - name: SpineDrawer
+    kind: class
+    purpose: SpineキャラクターをTransitionalRendererへCommandBufferとRenderTexture経由で描画する
+    stateful: true
+    dependencies: [SpineController, TransitionalRenderer, RenderCanvas, MeshRenderer, MeshFilter, CommandBuffer, RenderTexture, Material, MaterialPropertyBlock, Graphics]
+    extension_points: []
+notes: 一時RenderTextureの管理とCommandBufferによるメッシュ描画を内部で完結しており、外部からの振る舞い変更は不可。NANINOVEL_ENABLE_SPINEマクロで条件コンパイルされる。
+confidence: high

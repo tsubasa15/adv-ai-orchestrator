@@ -1,0 +1,10 @@
+file: Runtime/Input/InputTrigger.cs
+symbols:
+  - name: InputTrigger
+    kind: class
+    purpose: クリックまたはタッチ入力をIInputHandleのPulse()呼び出しに変換するUnityコンポーネント
+    stateful: false
+    dependencies: ["IInputManager", "Engine", "IInputHandle", "PointerEventData", "MonoBehaviour", "IPointerClickHandler"]
+    extension_points: ["InputId プロパティ (protected virtual)", "OnPointerClick メソッド (public virtual)"]
+notes: Engine.GetService<IInputManager>()を介してIInputManagerを取得し、指定されたinputIdに対応するIInputHandleに対してPulse()を呼び出す。null合体演算子による安全な呼び出しが実装されている。
+confidence: high

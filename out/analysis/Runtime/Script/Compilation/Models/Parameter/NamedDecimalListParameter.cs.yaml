@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedDecimalListParameter.cs
+symbols:
+  - name: NamedDecimalListParameter
+    kind: class
+    purpose: NullableNamedFloatのコレクションをシリアライズ可能なコマンドパラメータとして表現する
+    stateful: true
+    dependencies: [ParameterList<NullableNamedFloat>, NullableNamedFloat, List<NullableNamedFloat>]
+    extension_points: [ParseItemValueText (protected overrideによる項目パーサーのカスタマイズ)]
+notes: ParseItemValueText内でParseNamedValueTextとParseFloatTextを呼び出し、結果をNamedFloatにラップして返す。暗黙的変換演算子によりList<NullableNamedFloat>との相互変換が可能。
+confidence: high

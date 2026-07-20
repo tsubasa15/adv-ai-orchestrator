@@ -1,0 +1,10 @@
+file: Runtime/UI/Backlog/BacklogChoice.cs
+symbols:
+  - name: BacklogChoice
+    kind: struct
+    purpose: バックログUIに記録される選択肢オプションを表す不変データ構造
+    stateful: false
+    dependencies: [LocalizableText, IEquatable<BacklogChoice>]
+    extension_points: []
+notes: readonly structとして定義されており、EqualsおよびGetHashCodeを明示的に実装して値比較を最適化している。外部からの状態変更や動作の差し替えは不可能。
+confidence: high

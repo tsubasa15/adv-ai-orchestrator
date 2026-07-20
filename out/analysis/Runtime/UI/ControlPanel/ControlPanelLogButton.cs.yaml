@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanelLogButton.cs
+symbols:
+  - name: ControlPanelLogButton
+    kind: class
+    purpose: 一時停止UIを非表示にしバックログUIを表示するボタン
+    stateful: false
+    dependencies: [ScriptableLabeledButton, Engine, IUIManager, IPauseUI, IBacklogUI]
+    extension_points: [OnButtonClick (protected override)]
+notes: Engine.GetServiceOrErrによりIUIManagerの取得に失敗すると実行時エラーとなる。?.演算子でnull安全にUIの表示状態を制御している。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/TextPrinter/AuthorImage.cs
+symbols:
+  - name: AuthorImage
+    kind: class
+    purpose: 現在のテキストメッセージの著者（キャラクター）のアバター画像を表示・管理する
+    stateful: true
+    dependencies: [ScriptableUIBehaviour, ImageCrossfader, RawImage, CanvasGroup, Texture, Awaitable, Async]
+    extension_points: [ChangeTextureメソッド（virtual）、Awake/OnDestroyライフサイクルフック（override）]
+notes: ImageCrossfaderはRawImageをラップしてテクスチャのクロスフェードを処理する。FadeTimeは親クラスScriptableUIBehaviourから継承される。nullテクスチャが渡されると画像を非表示にする。
+confidence: high

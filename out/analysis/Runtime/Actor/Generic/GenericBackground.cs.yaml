@@ -1,0 +1,20 @@
+file: Runtime/Actor/Generic/GenericBackground.cs
+symbols:
+  - name: GenericBackground
+    kind: class
+    purpose: IBackgroundActorの実装。GenericBackgroundBehaviourコンポーネントを介して背景アクターを表現し、外観やプロパティ変更をビヘイビアのイベントにルーティングするファサード
+    stateful: false
+    dependencies:
+      - IBackgroundActor
+      - GenericActor<GenericBackgroundBehaviour, BackgroundMetadata>
+      - GenericBackgroundBehaviour
+      - BackgroundMetadata
+      - EmbeddedAppearanceLoader<GameObject>
+      - GameObject
+    extension_points:
+      - GenericActor<T, TMeta>の継承による動作拡張
+      - IBackgroundActorインターフェースの実装
+      - ActorResources属性による関連リソースの指定
+      - コンストラクタ引数による依存注入
+notes: 実際の描画・状態管理は親クラスGenericActorとGenericBackgroundBehaviourに完全に委譲しており、本クラスはアクター管理用の薄いラッパーとして機能する。
+confidence: high

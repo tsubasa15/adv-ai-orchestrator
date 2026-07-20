@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/PaginationView.cs
+symbols:
+  - name: PaginationView
+    kind: class
+    purpose: ページ送りUI（前へ/次へボタンとページ表示ラベル）を構成するビジュアル要素
+    stateful: true
+    dependencies: [VisualElement, Label, Button, ScriptView, EditorGUIUtility]
+    extension_points: []
+notes: ScriptViewの静的プロパティ（StyleSheet, DarkStyleSheet, CustomStyleSheet）に依存してスタイルシートを適用するため、ScriptViewの初期化順序や実装変更の影響を受ける。EditorGUIUtility.isProSkinはエディター実行時のみ評価される。
+confidence: high

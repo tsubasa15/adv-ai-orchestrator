@@ -1,0 +1,10 @@
+file: Runtime/Common/Async/Async.cs
+symbols:
+  - name: Async
+    kind: class
+    purpose: 非同期操作とAwaitableのユーティリティ・拡張メソッドを提供する静的ヘルパークラス
+    stateful: false
+    dependencies: [Awaitable, AwaitableCompletionSource, Engine, AsyncToken, ListPool, UnityEngine.Object, ResourceRequest, IEnumerator, Task]
+    extension_points: []
+notes: 内部でAwaitableCompletionSourceのプールを活用し、NextFrame/EndOfFrameではヒープ割り当てを避けるため非同期メソッドを使用しない。例外処理はOperationCanceledExceptionを無視し他をEngine.Errでログ出力。コルーチン変換はネスト対応の独自ランナーを実装。
+confidence: high

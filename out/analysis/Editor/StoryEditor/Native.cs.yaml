@@ -1,0 +1,10 @@
+file: Editor/StoryEditor/Native.cs
+symbols:
+  - name: Native
+    kind: class
+    purpose: Unityエディタとネイティブライブラリ間のP/Invokeブリッジ（ファイル操作、ビュー管理、コールバック登録）
+    stateful: false
+    dependencies: ["System.Runtime.InteropServices", "System.IntPtr", "System.String", "System.Byte", "System.Double"]
+    extension_points: []
+notes: 静的クラスであり、[DllImport]属性を用いてネイティブDLL（Naninovel.StoryEditor）の関数を直接呼び出す。文字列マーシャリングはUTF-8に明示的に設定され、コールバックはデリゲート経由でネイティブ側に渡される。macOSと他プラットフォームで読み込むライブラリ拡張子が条件コンパイルで切り替わる。
+confidence: high

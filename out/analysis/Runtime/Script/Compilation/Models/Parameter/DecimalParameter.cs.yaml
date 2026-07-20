@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/DecimalParameter.cs
+symbols:
+  - name: DecimalParameter
+    kind: class
+    purpose: float値を持つシリアライズ可能なコマンドパラメータモデル
+    stateful: true
+    dependencies: [CommandParameter<float>, RawValue, NullableFloat]
+    extension_points: [ParseRaw (protected override), 暗黙型変換演算子 (float, NullableFloat)]
+notes: ParseRawメソッドで文字列補間と浮動小数点パースを委譲しており、NullableFloat型との双方向暗黙変換をサポートしている。
+confidence: high

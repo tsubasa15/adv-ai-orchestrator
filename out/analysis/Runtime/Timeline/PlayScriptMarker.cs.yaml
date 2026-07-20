@@ -1,0 +1,10 @@
+file: Runtime/Timeline/PlayScriptMarker.cs
+symbols:
+  - name: PlayScriptMarker
+    kind: class
+    purpose: TimelineマーカーとしてNaninovelのシナリオスクリプトを実行するための設定データコンテナ
+    stateful: false
+    dependencies: [Marker, INotification, DefaultSwitch, ScriptAssetRefAttribute]
+    extension_points: []
+notes: #if TIMELINE_AVAILABLE で条件コンパイル。INotification.idは固定値"NaninovelPlayScript"。プロパティはprivate setでUnityエディタでのシリアライズ専用。実行ロジックは実装されておらず、Timeline再生時の通知トリガーおよび設定値保持が主目的。
+confidence: high

@@ -1,0 +1,16 @@
+file: Runtime/Common/Utilities/RenderUtils.cs
+symbols:
+  - name: CameraBlitOptions
+    kind: struct
+    purpose: カメラブロット処理のオプション設定を格納する値型
+    stateful: false
+    dependencies: [Action]
+    extension_points: []
+  - name: RenderUtils
+    kind: class
+    purpose: カメラのレンダリングターゲット管理、一時レンダーテクスチャの貸出、フレーム終了時の非同期カメラブロット処理を行う静的ユーティリティクラス
+    stateful: false
+    dependencies: [ICameraManager, Camera, RenderTexture, Async, Defer, Engine, UnityEngine.Rendering.Universal.CameraExtensions, UnityEngine.Rendering.Universal.UniversalAdditionalCameraData, UnityEngine.Rendering.RenderPipeline, ArrayPool, Predicate<Camera>]
+    extension_points: [CameraBlitOptions.OnBlit デリゲートによるブロット実行前フック, FindBaseCamera の filter パラメータによるカメラ選択ロジックのカスタマイズ]
+notes: URPとビルトインパイプラインの差異をコンパイル時条件分岐(#if URP_AVAILABLE)で処理している。EnsureGLTargetはUnityエディタのシーンビューカメラがCamera.currentに漏れ出す問題のワークアラウンド。BlitCameraとStartBlitCameraはIDisposableを返してリソース解放とOnUpdateイベント登録解除を管理している。
+confidence: high

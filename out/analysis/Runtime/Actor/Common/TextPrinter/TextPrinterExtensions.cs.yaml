@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/TextPrinter/TextPrinterExtensions.cs
+symbols:
+  - name: TextPrinterExtensions
+    kind: class
+    purpose: ITextPrinterActor向けのメッセージおよびフォーマットテンプレートの管理・照会用拡張メソッドを提供する
+    stateful: false
+    dependencies: [ITextPrinterActor, PrintedMessage, MessageTemplate, ListPool<T>, IDisposable]
+    extension_points: []
+notes: 静的ユーティリティクラスであり継承・オーバーライド不可。ListPoolを用いたオブジェクトプーリングにより一時リストの生成コストを低減している。ITextPrinterManagerはXMLコメントのみに言及され、コード上は参照されていない。
+confidence: high

@@ -1,0 +1,22 @@
+file: Runtime/UI/Movie/MovieUI.cs
+symbols:
+  - name: MovieUI
+    kind: class
+    purpose: ムービー再生時の画像表示とフェードオーバーレイの制御
+    stateful: true
+    dependencies:
+      - UnityEngine.RawImage
+      - Naninovel.UI.CustomUI
+      - Naninovel.UI.IMovieUI
+      - Naninovel.Engine
+      - Naninovel.Configuration.MoviesConfiguration
+    extension_points:
+      - IMovieUIインターフェースの実装
+      - MovieImageプロパティ（virtual）
+      - FadeImageプロパティ（virtual）
+      - SetMovieTextureメソッド（virtual）
+      - Awakeメソッド（override）
+      - HandleVisibilityChangedメソッド（override）
+      - MoviesConfiguration.CustomFadeTexture設定
+notes: Awakeで必須UIオブジェクトの存在を検証し、表示切替時にテクスチャと不透明度を初期化する。Engine.GetConfiguration経由でカスタムフェードテクスチャを動的に適用する。
+confidence: high

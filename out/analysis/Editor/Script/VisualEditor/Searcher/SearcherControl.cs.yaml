@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/Searcher/SearcherControl.cs
+symbols:
+  - name: SearcherControl
+    kind: class
+    purpose: エディタ内の検索ウィンドウUIを管理し、検索入力、結果リスト表示、自動補完、キーボード操作、項目展開/折りたたみを処理する
+    stateful: true
+    dependencies: [VisualElement, ListView, TextField, Label, Searcher, SearcherItem, ScriptsConfiguration, Configuration, EditorApplication, InputEvent, KeyDownEvent, ItemExpanderState]
+    extension_points: ["Searcher.Adapter (外部実装によるUIバインド・項目生成・選択通知の委譲)", "Searcher.SortComparison (ソート順序のカスタマイズ)", "ScriptsConfiguration.InsertLineKey/InsertLineModifier (キーバインド設定)", "Setup()のselectionCallback (選択アクションの注入)", "UXMLテンプレート (検索ウィンドウのUI構造定義)"]
+notes: UnityのListView/ScrollViewのフォーカス奪い問題を回避するためのワークアラウンド(HackDueToListViewScrollViewStealingFocus)を実装。検索語の自動補完機能(Tabキー)とプレビュー表示を独自実装。階層構造を持つ検索結果の展開/折りたたみ状態をHashSetで管理し、ListViewの表示リストを動的に再生成。内部クラス(internal)であり、外部からの直接インスタンス化は制限されるが、UI Toolkitの標準的なパターンに従って構成。
+confidence: high

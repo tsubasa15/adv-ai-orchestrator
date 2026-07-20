@@ -1,0 +1,33 @@
+file: Runtime/Commands/Visuals/SpawnEffect.cs
+symbols:
+  - name: SpawnEffect
+    kind: class
+    purpose: 視覚効果のスポーンを管理する抽象コマンド基底クラス
+    stateful: false
+    dependencies:
+      - Command
+      - Command.IPreloadable
+      - ISpawnManager
+      - Engine
+      - Spawn
+      - DestroySpawned
+      - BooleanParameter
+      - StringListParameter
+      - DecimalListParameter
+      - StringParameter
+      - IntegerParameter
+      - DecimalParameter
+      - ExecutionContext
+      - Awaitable
+    extension_points:
+      - Path (抽象プロパティ、派生クラスで実装必須)
+      - DestroyWhen (仮想プロパティ、破棄フラグ)
+      - SpawnManager (仮想プロパティ、スポーンマネージャーの差し替え)
+      - PreloadResources (仮想メソッド、リソースプリロード処理)
+      - ReleaseResources (仮想メソッド、リソース解放処理)
+      - GetSpawnParameters (抽象メソッド、スポーン用パラメータ取得)
+      - GetDestroyParameters (仮想メソッド、破棄用パラメータ取得)
+      - GetScenePosition, GetPosition, GetRotation, GetScale (仮想メソッド、位置/回転/スケールパラメータ取得)
+      - ToSpawnParam (仮想メソッド、各種パラメータ型を文字列に変換)
+notes: コマンドの実行ロジックは内部のSpawnまたはDestroySpawnedコマンドに委譲している。Engine.GetServiceOrErrを使用してISpawnManagerを取得する。リソース管理はIPreloadableインターフェース経由で非同期プリロードと解放を行う。
+confidence: high

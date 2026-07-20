@@ -1,0 +1,10 @@
+file: Editor/Editors/RevealableTextEditor.cs
+symbols:
+  - name: RevealableTextEditor
+    kind: class
+    purpose: RevealableTextコンポーネントのインスペクタ表示をカスタマイズし、Ruby（ふりがな）設定の描画を親クラスに追加する
+    stateful: true
+    dependencies: [NaninovelTMProTextEditor, SerializedProperty, EditorGUILayout, RevealableText]
+    extension_points: [OnEnable (protected override), DrawExtraRubySettings (protected override)]
+notes: OnEnableでシリアライズプロパティをキャッシュし、DrawExtraRubySettingsでインスペクタUIを描画する。親クラスの実装を拡張するのみで、独自のロジックは持たない。
+confidence: high

@@ -1,0 +1,19 @@
+file: Runtime/Localization/LocalizationEvents.cs
+symbols:
+  - name: LocalizationEvents
+    kind: class
+    purpose: ILocalizationManagerの機能とイベントをUnityEvent経由で外部公開するコンポーネント
+    stateful: true
+    dependencies:
+      - UnityEvents
+      - ILocalizationManager
+      - Engine
+      - BoolUnityEvent
+      - StringUnityEvent
+      - LocaleChangedArgs
+    extension_points:
+      - HandleLocaleChanged (virtualメソッド)
+      - HandleEngineInitialized (protected override)
+      - HandleEngineDestroyed (protected override)
+notes: Engine.TryGetServiceでサービス取得を試み、失敗時はServiceAvailableにfalseを発行。HandleLocaleChangedはvirtualで派生クラスでのカスタマイズが可能。
+confidence: high

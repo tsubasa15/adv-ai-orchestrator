@@ -1,0 +1,10 @@
+file: Runtime/Localization/ScriptLocalizer.cs
+symbols:
+  - name: ScriptLocalizer
+    kind: class
+    purpose: シナリオスクリプトを解析し、ローカライズ対象のテキストIDと値を抽出してManagedTextDocumentを生成する
+    stateful: true
+    dependencies: [Script, ManagedTextDocument, ManagedTextRecord, Command, LocalizableTextParameter, ScriptFormatter, TextSplitter, ISymbols, ScriptLine, CommentLine, CommandLine, GenericLine, PrintText, Error]
+    extension_points: [Options クラスによる生成オプション設定、OnUntranslated デリゲートによる未翻訳テキスト検知時のフック、Command.ILocalizable インターフェースを実装した独自コマンドの自動収集]
+    notes: Localizeメソッド呼び出し中に内部状態(ids, text, records等)を保持・更新するためスレッドセーフではない。既存ドキュメントを渡すと既存のValueを維持し、新規テキストは空Valueで追加する。注釈機能はOptions.Annotateで制御され、コマンド構造や行頭コメントをコメントフィールドに埋め込む。
+    confidence: high

@@ -1,0 +1,17 @@
+file: Runtime/UI/Title/TitleExternalScriptsButton.cs
+symbols:
+  - name: TitleExternalScriptsButton
+    kind: class
+    purpose: 外部スクリプト（コミュニティMOD）管理UIを表示するためのボタンコンポーネント
+    stateful: false
+    dependencies:
+      - ScriptableButton
+      - Engine
+      - ScriptsConfiguration
+      - IUIManager
+      - IExternalScriptsUI
+    extension_points:
+      - Start (protected override)
+      - OnButtonClick (protected override)
+notes: ScriptsConfiguration.EnableCommunityModdingがfalseの場合、Start時に自身を非表示にする。OnButtonClickではIUIManager経由でIExternalScriptsUIを取得しShow()を呼び出す。
+confidence: high

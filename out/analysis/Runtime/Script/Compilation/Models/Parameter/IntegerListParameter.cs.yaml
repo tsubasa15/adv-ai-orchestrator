@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/IntegerListParameter.cs
+symbols:
+  - name: IntegerListParameter
+    kind: class
+    purpose: NullableIntegerのコレクションを保持するシリアライズ可能なコマンドパラメータ
+    stateful: true
+    dependencies: ["ParameterList<NullableInteger>", "NullableInteger", "List<int?>", "int?[]", "System.SerializableAttribute"]
+    extension_points: ["ParseItemValueTextメソッドのオーバーライドによる要素パース処理のカスタマイズ", "List<int?>およびint?[]との暗黙的変換演算子"]
+notes: ParseItemValueText内でParseIntegerTextを呼び出し、リスト要素のテキスト解析を委譲している。暗黙的変換により外部のint?配列/リストとの相互変換がシームレスに行える。
+confidence: high

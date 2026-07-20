@@ -1,0 +1,10 @@
+file: Runtime/Commands/UI/UnloadScene.cs
+symbols:
+  - name: UnloadScene
+    kind: class
+    purpose: 指定された名前のUnityシーンを非同期でアンロードする
+    stateful: false
+    dependencies: [Command, StringParameter, ExecutionContext, UnityEngine.SceneManagement.SceneManager]
+    extension_points: []
+notes: additiveモードでロードされたシーンに限定してアンロード可能。ビルド設定へのシーン追加が必須。
+confidence: high

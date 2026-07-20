@@ -1,0 +1,10 @@
+file: Runtime/FX/DigitalGlitch.cs
+symbols:
+  - name: DigitalGlitch
+    kind: class
+    purpose: カメラにデジタルグリッチポストエフェクトを適用し、指定時間・強度で実行する
+    stateful: true
+    dependencies: [ISpawnManager, ICameraManager, Engine, Spawn.IParameterized, Spawn.IAwaitable, CameraComponent, Material, Shader, RenderTexture, Graphics]
+    extension_points: ["protected virtual Duration", "protected virtual Intensity", "protected virtual SpawnManager", "protected virtual SpawnedPath", "public virtual SetSpawnParameters", "public virtual AwaitSpawn", "CameraComponentのpublic設定フィールド", "URP/Built-inパイプラインの条件分岐"]
+notes: 内部にCameraComponentクラスをネストしてポストプロセス処理をカプセル化。URPとBuilt-inパイプラインの両方に対応するため#if URP_AVAILABLEでレンダリングコールバックを切り替える。Materialは非表示フラグ付きで遅延生成し、破棄時に適切に解放する。
+confidence: high

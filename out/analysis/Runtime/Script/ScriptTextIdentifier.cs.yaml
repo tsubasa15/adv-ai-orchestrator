@@ -1,0 +1,10 @@
+file: Runtime/Script/ScriptTextIdentifier.cs
+symbols:
+  - name: ScriptTextIdentifier
+    kind: class
+    purpose: スクリプト内のローカライズ可能テキストに永続的なIDを自動生成・割り当て、または解除する
+    stateful: true
+    dependencies: [Script, Command, ICommandParameter, LocalizableTextParameter, RawValuePart, ScriptTextMap, Engine, StringUtils, Error]
+    extension_points: []
+notes: Identify/UnIdentifyメソッドは指定されたScriptを直接変更（ミューテーション）し、内部状態（existingIds, modifications等）を使用して処理を追跡する。同一インスタンスでの並列実行は想定されていない。ID衝突時はEngine.Warnを呼び出す。
+confidence: high

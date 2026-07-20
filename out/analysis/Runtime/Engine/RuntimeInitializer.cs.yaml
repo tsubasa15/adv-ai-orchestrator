@@ -1,0 +1,30 @@
+file: Runtime/Engine/RuntimeInitializer.cs
+symbols:
+  - name: RuntimeInitializer
+    kind: class
+    purpose: ランタイム環境におけるNaninovelエンジンの初期化フローを管理・実行するMonoBehaviour
+    stateful: true
+    dependencies:
+      - Engine
+      - IConfigurationProvider
+      - EngineConfiguration
+      - ServiceInitializationData
+      - InitializeAtRuntimeAttribute
+      - IEngineService
+      - IEngineBehaviour
+      - RuntimeBehaviour
+      - ITime
+      - IScriptManager
+      - IScriptPlayer
+      - MoviesConfiguration
+      - TitleScreen
+      - AsyncSource
+    extension_points:
+      - IConfigurationProviderの外部注入
+      - EngineConfigurationの各設定項目（ShowInitializationUI, EnableDevelopmentConsole, SceneIndependentなど）
+      - InitializeAtRuntimeAttributeによるエンジンサービス登録
+      - ServiceInitializationDataによるカスタムサービス初期化データ注入
+      - RequestFastInitializationによる初期化後のスクリプト/ムービー再生スキップ
+      - initializeOnAwakeシリアライズフィールドによるAwakeトリガー制御
+notes: 静的メソッドとMonoBehaviourのライフサイクルを併用し、サービス初期化順序は依存関係に基づくトポロジカルソートで制御。初期化UIの表示やスクリプト再生は設定に依存し、非同期処理で実行される。
+confidence: high

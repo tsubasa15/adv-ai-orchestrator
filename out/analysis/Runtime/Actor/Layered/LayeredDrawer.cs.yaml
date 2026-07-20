@@ -1,0 +1,39 @@
+file: Runtime/Actor/Layered/LayeredDrawer.cs
+symbols:
+  - name: LayeredDrawer
+    kind: class
+    purpose: カメラまたはCommandBufferを用いてレイヤー化されたアクターの描画を管理・実行するクラス
+    stateful: true
+    dependencies:
+      - ILayeredRendererLayer
+      - LayeredRendererLayer
+      - LayeredCameraLayer
+      - LayeredActorLayer
+      - RenderCanvas
+      - CommandBuffer
+      - RenderTexture
+      - Camera
+      - Transform
+      - Graphics
+    extension_points:
+      - Layersプロパティ（virtual getter）
+      - ReleaseCameraLayer（virtual）
+      - Dispose（virtual）
+      - DrawLayers（virtual）
+      - DrawGizmos（virtual）
+      - EvaluateDrawDimensions（protected virtual）
+      - DrawWithCamera（protected virtual）
+      - ClearLayers（protected virtual）
+      - GetRenderers（protected virtual）
+      - UpdateCanvas（protected virtual）
+      - EvaluateCanvasRect（protected virtual）
+      - PrepareRenderTexture（protected virtual）
+      - PrepareCommandBuffer（protected virtual）
+      - DrawLayer（protected virtual）
+      - CountRenderers（protected virtual）
+      - BuildCameraLayers（protected virtual）
+      - HoldCameraLayer（protected virtual）
+      - BuildRendererLayers（protected virtual）
+      - IDisposableインターフェース実装
+notes: カメラモードとレンダラーモードの2つの描画パスを分岐する。カメラモードではCulling Layerを動的に確保・解放し、static辞書で管理する。レンダラーモードではCommandBufferとGraphics.DrawMeshで直接描画する。[RuntimeInitializeOnLoadMethod]によりCulling Layerの借用状態をリセットする。reversedフラグで描画順序を反転可能。
+confidence: high

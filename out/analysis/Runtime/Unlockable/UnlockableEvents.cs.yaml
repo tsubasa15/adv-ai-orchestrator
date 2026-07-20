@@ -1,0 +1,25 @@
+file: Runtime/Unlockable/UnlockableEvents.cs
+symbols:
+  - name: UnlockableEvents
+    kind: class
+    purpose: IUnlockableManagerが管理するアンロックアイテムの状態変更イベントを監視・通知するMonoBehaviour
+    stateful: true
+    dependencies:
+      - Naninovel.Engine
+      - Naninovel.IUnlockableManager
+      - Naninovel.UnlockableItemUpdatedArgs
+      - UnityEngine.Events.UnityEvent
+      - System.Action
+    extension_points:
+      - UnlockableItemId プロパティ (virtual)
+      - OnEnable メソッド (virtual)
+      - OnDisable メソッド (virtual)
+      - Initialize メソッド (virtual)
+      - HandleItemUpdated メソッド (virtual)
+      - Inspector設定用 UnityEvent フィールド (onUnlockedStateChanged, onUnlocked, onLocked)
+notes: |
+  - OnEnable/OnDisableでEngineおよびManagerのイベント購読を適切に管理している。
+  - Initializeメソッド内でmanagerへの購読解除後に再購読しているため、初期化済み状態での再呼び出しでも安全に動作する。
+  - InvokeEventsメソッド内でonLockedの呼び出しにnull条件演算子(?.)が付いていないが、Inspectorで必ず設定されることを想定している可能性がある。
+  - 初期化時に現在のアンロック状態を即時反映するため、コンポーネント有効化時にイベントが重複して発火する可能性がある。
+confidence: high

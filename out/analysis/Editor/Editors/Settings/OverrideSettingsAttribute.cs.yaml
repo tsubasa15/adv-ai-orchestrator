@@ -1,0 +1,10 @@
+file: Editor/Editors/Settings/OverrideSettingsAttribute.cs
+symbols:
+  - name: OverrideSettingsAttribute
+    kind: class
+    purpose: Naninovel設定エディタの表示時にビルトイン設定を差し替えるための属性
+    stateful: false
+    dependencies: [System.Attribute, ConfigurationSettings]
+    extension_points: [ConfigurationSettings実装クラスへの適用によるエディタ設定の差し替え]
+notes: 属性はフィールド・プロパティを持たずステートレス。AttributeUsageでClassのみ対象かつ継承不可に設定。
+confidence: high

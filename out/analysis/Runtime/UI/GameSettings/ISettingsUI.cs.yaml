@@ -1,0 +1,10 @@
+file: Runtime/UI/GameSettings/ISettingsUI.cs
+symbols:
+  - name: ISettingsUI
+    kind: interface
+    purpose: ゲーム設定を管理するためのUI要素のセットを表す
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: [ISettingsUIインターフェースの実装によるUI定義]
+notes: 空のインターフェースであり、実際のUI要素の構築は実装クラスに完全に委ねられている。IManagedUIを継承しているため、NaninovelのUI管理・破棄サイクルに従う必要がある。
+confidence: high

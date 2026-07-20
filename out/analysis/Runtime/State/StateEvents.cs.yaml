@@ -1,0 +1,23 @@
+file: Runtime/State/StateEvents.cs
+symbols:
+  - name: StateEvents
+    kind: class
+    purpose: IStateManagerのAPIとイベントをUnityEvent経由で外部（UIやスクリプト）にルーティングするコンポーネント
+    stateful: false
+    dependencies:
+      - IStateManager
+      - IUIManager
+      - SaveLoadMenu
+      - Engine
+      - UnityEvent
+      - BoolUnityEvent
+      - GameSaveLoadArgs
+    extension_points:
+      - HandleLoadStarted (protected virtual)
+      - HandleLoadFinished (protected virtual)
+      - HandleSaveStarted (protected virtual)
+      - HandleSaveFinished (protected virtual)
+      - HandleGameDeleted (protected virtual)
+      - 公開UnityEventフィールド (ServiceAvailable, RollbackEnabled, AnySaveExists, LoadStarted, LoadFinished, SaveStarted, SaveFinished, ResetStarted, ResetFinished, RollbackStarted, RollbackFinished)
+notes: 非同期メソッドの呼び出しにForget()を使用しており、Naninovelの非同期処理基盤に依存している。HandleEngineInitialized内でIStateManagerのイベントを購読し、HandleEngineDestroyedでステータスイベントを発火してクリーンアップを行う。AnySaveExistsはセーブ完了時とゲーム削除時に再評価される。
+confidence: high

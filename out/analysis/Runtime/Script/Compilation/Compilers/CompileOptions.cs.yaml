@@ -1,0 +1,12 @@
+file: Runtime/Script/Compilation/Compilers/CompileOptions.cs
+symbols:
+  - name: CompileOptions
+    kind: struct
+    purpose: スクリプトコンパイル時の設定とエラー収集を管理する構造体
+    stateful: false
+    dependencies:
+      - ICollection<CompileError>
+      - CompileError
+    extension_points: []
+notes: readonly struct として定義されており、構造体自体は不変。Errors フィールドは外部から渡されたコレクションへの参照を保持し、IScriptCompiler.CompileScript の設定パラメータとして使用される。コンパイルエラーの収集用バッファとして機能する。
+confidence: high

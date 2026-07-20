@@ -1,0 +1,10 @@
+file: Editor/Editors/Drawers/ReadOnlyPropertyDrawer.cs
+symbols:
+  - name: ReadOnlyPropertyDrawer
+    kind: class
+    purpose: ReadOnlyAttributeが適用されたシリアライズプロパティをインスペクター上で読み取り専用として描画するPropertyDrawer
+    stateful: false
+    dependencies: [PropertyDrawer, ReadOnlyAttribute, SerializedProperty, GUIContent, Rect, GUI, EditorGUI]
+    extension_points: []
+notes: GUI.enabledを直接操作して描画中のプロパティを無効化している。Unityの標準PropertyDrawerの仕組みをそのまま利用しているため、カスタム描画ロジックは含まない。
+confidence: high

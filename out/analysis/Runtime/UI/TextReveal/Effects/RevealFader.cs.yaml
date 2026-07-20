@@ -1,0 +1,10 @@
+file: Runtime/UI/TextReveal/Effects/RevealFader.cs
+symbols:
+  - name: RevealFader
+    kind: class
+    purpose: 文字の出現アニメーションをフェードインさせるテキスト表示エフェクト
+    stateful: true
+    dependencies: [TextRevealEffect, TMP_Text, TMP_EventManager, TMP_CharacterInfo, TMP_VertexDataUpdateFlags, Engine]
+    extension_points: []
+notes: TMP_EventManagerのTEXT_CHANGED_EVENTを購読してテキスト変更を検知。supportCustomOpacity有効時は<alpha>タグ等の個別透明度をcustomOpacity辞書でキャッシュし、EvaluateOpacityで適用上限を制限する。メッシュのcolors32を直接操作しUpdateVertexDataで反映するため、Updateループ内でパフォーマンス影響に注意が必要。
+confidence: high

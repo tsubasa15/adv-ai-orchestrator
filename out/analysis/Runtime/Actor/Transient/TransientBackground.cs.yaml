@@ -1,0 +1,10 @@
+file: Runtime/Actor/Transient/TransientBackground.cs
+symbols:
+  - name: TransientBackground
+    kind: class
+    purpose: 外部でライフサイクルが管理される一時的な背景アクターの実装
+    stateful: false
+    dependencies: [IBackgroundManager, BackgroundMetadata, IBackgroundActor, TransientActor<IBackgroundManager, BackgroundMetadata>]
+    extension_points: [IBackgroundActorインターフェースの実装, TransientActor基底クラスのvirtualメソッド]
+notes: ライフサイクルはNaninovel外部で管理される。[ActorResources]属性でリソースパスがnull/無効に設定されているため、リソース自動解決は行われない。
+confidence: high

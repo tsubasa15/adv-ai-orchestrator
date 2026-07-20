@@ -1,0 +1,24 @@
+file: Runtime/Actor/Common/ChoiceHandler/ChoiceHandlerMetadata.cs
+symbols:
+  - name: ChoiceHandlerMetadata
+    kind: class
+    purpose: 選択肢ハンドラアクタの構築と初期化に必要なデータを表現する
+    stateful: false
+    dependencies:
+      - ActorMetadata
+      - UIChoiceHandler
+      - ChoiceHandlersConfiguration
+      - ActorPose<TState>
+    extension_points:
+      - GetPose<TState> (override)
+      - Implementation プロパティ (継承元)
+      - Loader プロパティ (継承元)
+  - name: Map
+    kind: class
+    purpose: ChoiceHandlerMetadataのコレクション/マップをシリアライズ可能にするラッパ
+    stateful: false
+    dependencies:
+      - ActorMetadataMap<ChoiceHandlerMetadata>
+    extension_points: []
+notes: コンストラクタでデフォルトの実装型とローダー設定を初期化している。WaitHideOnChoiceはインスペクタ設定用フィールド。GetPoseは常にnullを返すためポーズ機能は未実装。
+confidence: high

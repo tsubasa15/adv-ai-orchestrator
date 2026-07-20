@@ -1,0 +1,10 @@
+file: Runtime/Actor/Video/VideoBackground.cs
+symbols:
+  - name: VideoBackground
+    kind: class
+    purpose: VideoClipを使用して背景を表現するIBackgroundActorの実装
+    stateful: true
+    dependencies: [VideoActor<BackgroundMetadata>, IBackgroundActor, BackgroundMatcher, StandaloneAppearanceLoader<VideoClip>, Configuration, AudioConfiguration, VideoClip, Awaitable, TransitionalRenderer]
+    extension_points: [MixerGroupプロパティのオーバーライド, Initializeメソッドのオーバーライド, Disposeメソッドのオーバーライド, ActorResources属性によるリソースタイプの指定, コンストラクタによる依存性注入]
+notes: BackgroundMatcherの生成と停止がInitialize/Disposeで明示的に管理されている。AudioConfigurationからBgmGroupPathを取得しMixerGroupとして設定する。非同期初期化に対応している。
+confidence: high

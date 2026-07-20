@@ -1,0 +1,10 @@
+file: Runtime/Localization/LocaleChangedArgs.cs
+symbols:
+  - name: LocaleChangedArgs
+    kind: readonly struct
+    purpose: ロケール変更イベントの引数として、変更前後のロケール文字列を保持する不変データ構造体
+    stateful: false
+    dependencies: [System.String, System.IEquatable<T>, System.HashCode]
+    extension_points: []
+notes: XMLドキュメントコメントよりILocalizationManager.OnLocaleChangedイベントの引数として使用されることが明記されている。readonly structでフィールドが公開されているが、コンストラクタ経由での初期化のみ可能であり不変性を維持している。IEquatable<T>とGetHashCodeの実装により、値ベースの比較とコレクションでの使用が最適化されている。
+confidence: high

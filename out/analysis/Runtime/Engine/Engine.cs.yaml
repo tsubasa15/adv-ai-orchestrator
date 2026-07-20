@@ -1,0 +1,33 @@
+file: Runtime/Engine/Engine.cs
+symbols:
+  - name: Engine
+    kind: class
+    purpose: NaninovelエンジンのコアAPIへの中央アクセスポイント。初期化、サービス管理、オブジェクト生成、設定、ログ出力、ライフサイクルを統括する。
+    stateful: true
+    dependencies:
+      - EngineTypes
+      - EngineConfiguration
+      - IEngineBehaviour
+      - ITime
+      - IEngineService
+      - IConfigurationProvider
+      - Configuration
+      - ILogger
+      - AsyncSource
+      - Awaitable
+      - InstantiateOptions
+      - PlaybackSpot
+      - Error
+      - UnityLogger
+      - TypeCache
+      - EngineVersion
+      - ParseUtils
+    extension_points:
+      - ライフサイクルイベント: OnInitializationStarted, OnInitializationFinished, OnInitializationProgress, OnDestroyed
+      - 初期化フック: AddPreInitializationTask, AddPostInitializationTask
+      - ロガー差し替え: UseLoggerメソッド
+      - 依存性注入: InitializeメソッドのEngineParams経由でBehaviour, Time, Services, ConfigurationProviderを外部から注入可能
+      - サービス検索: FindService, FindAllServicesでPredicateによるフィルタリング拡張
+      - リセット制御: Resetメソッドで特定のサービス種別を除外可能
+notes: 静的クラスとして実装されており、エンジン初期化中は非同期処理(Awaitable)とAsyncSourceで状態管理される。オブジェクト生成はBehaviour配下に親子関係を持たせ、objectsリストで追跡する。IL2CPPストリップ防止属性がアセンブリレベルで付与されている。
+confidence: high

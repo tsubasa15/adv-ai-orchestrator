@@ -1,0 +1,10 @@
+file: Runtime/ManagedText/TextManager.cs
+symbols:
+  - name: TextManager
+    kind: class
+    purpose: テキストドキュメントの読み込み・キャッシュ・解析・ローカライゼーション切替を管理する
+    stateful: true
+    dependencies: [ITextManager, ManagedTextConfiguration, IResourceLoader, IResourceProviderManager, ILocalizationManager, ICommunityLocalization, ScriptLocalizationParser, ManagedTextFieldAssigner, ManagedTextDocument, ManagedTextUtils, ManagedTextPaths]
+    extension_points: [Configuration (virtual), DocumentLoader (virtual), InitializeService (virtual), ResetService (virtual), DestroyService (virtual), GetDocument (virtual), HandleTextLoaded (protected virtual), HandleTextUnloaded (protected virtual), HandleLocaleChanged (protected virtual), ParseDocument (protected virtual), IsScriptL10nDocument (protected virtual)]
+notes: 読み込み済みドキュメントをdocByPath辞書でメモリキャッシュする。コミュニティローカライゼーションの有無でTextLoaderの生成を切り替える。ローカライゼーション切替時にManagedTextFieldAssignerを呼び出してUIフィールドを再設定する。
+confidence: high

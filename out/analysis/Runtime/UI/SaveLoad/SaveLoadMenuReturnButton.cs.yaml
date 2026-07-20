@@ -1,0 +1,10 @@
+file: Runtime/UI/SaveLoad/SaveLoadMenuReturnButton.cs
+symbols:
+  - name: SaveLoadMenuReturnButton
+    kind: class
+    purpose: 保存・ロードメニューの戻るボタンとして機能し、クリック時にメニューを非表示にする
+    stateful: true
+    dependencies: [ScriptableButton, ISaveLoadUI]
+    extension_points: ["Awake (protected override)", "OnButtonClick (protected override)"]
+notes: ISaveLoadUIは親オブジェクトからGetComponentInParentで取得するため、UIの階層構造に依存する。ScriptableButtonの仮想メソッドをオーバーライドして動作を定義している。
+confidence: high

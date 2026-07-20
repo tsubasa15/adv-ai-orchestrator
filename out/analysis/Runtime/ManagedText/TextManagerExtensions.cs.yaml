@@ -1,0 +1,10 @@
+file: Runtime/ManagedText/TextManagerExtensions.cs
+symbols:
+  - name: TextManagerExtensions
+    kind: class
+    purpose: ITextManager用のテキストドキュメントおよびレコード取得を安全に行う拡張メソッドを提供する
+    stateful: false
+    dependencies: [ITextManager, ManagedTextDocument, ManagedTextRecord, Error]
+    extension_points: []
+notes: 全メソッドは同期処理であり、ITextManager.GetDocumentおよびManagedTextDocument.TryGetに依存する。GetDocumentOrErrは失敗時にError例外をスローし、他はnullまたはfalseを返す安全なバリアントを提供する。パターンマッチング(is not { })を用いたnullチェックを採用している。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Tools/Spreadsheet/Sheet/SheetReader.cs
+symbols:
+  - name: SheetReader
+    kind: class
+    purpose: CSVファイルを読み込み、Sheetオブジェクトとして構造化して返す
+    stateful: true
+    dependencies: [Csv.Reader, Sheet, SheetColumn]
+    extension_points: ["Columns, Rows, Cells, ColumnCount プロパティ", "Reset メソッド", "Read(string path) メソッド", "Read(Csv.Reader csv) メソッド", "ReadRow メソッド", "CreateColumns メソッド"]
+notes: 全ての読み込み関連メソッドと状態保持プロパティが protected virtual として定義されており、継承によるカスタマイズを前提とした設計。Excelの非標準CSV（空白のトリミング有無）への対応のため TrimFields を false に設定。行単位で読み取ったデータを列単位（SheetColumn）に変換する処理が含まれる。
+confidence: high

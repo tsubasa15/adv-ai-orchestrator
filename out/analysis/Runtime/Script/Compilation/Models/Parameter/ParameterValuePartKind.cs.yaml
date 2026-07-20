@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/ParameterValuePartKind.cs
+symbols:
+  - name: ParameterValuePartKind
+    kind: enum
+    purpose: RawValuePartの種別を定義する列挙体
+    stateful: false
+    dependencies: [RawValuePart]
+    extension_points: []
+notes: 単純な型判別用の列挙体であり、拡張ポイントや状態管理は存在しない。
+confidence: high

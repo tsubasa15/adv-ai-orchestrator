@@ -1,0 +1,18 @@
+file: Editor/Editors/Drawers/ScriptAssetRefDrawer.cs
+symbols:
+  - name: ScriptAssetRefDrawer
+    kind: class
+    purpose: Unityエディタ用プロパティドローア。ScriptアセットのGUIDを文字列で保持するプロパティをオブジェクトフィールドとして表示し、GUIDとオブジェクトのキャッシュ同期およびシリアライズ値の更新を行う
+    stateful: true
+    dependencies:
+      - UnityEditor.PropertyDrawer
+      - UnityEditor.EditorGUI
+      - UnityEditor.AssetDatabase
+      - UnityEngine.Object
+      - UnityEngine.Script
+      - Naninovel.ScriptAssetRefAttribute
+      - Naninovel.EditorUtils
+      - System.Collections.Generic.Dictionary
+    extension_points: []
+notes: 静的キャッシュ(cachedObjects)によりGUIDからScriptオブジェクトをロードし、エディタ描画時の重複ロードを回避している。プロパティ値はGUID文字列として保持され、オブジェクトフィールドの選択変更時にGUIDへ同期される。
+confidence: high

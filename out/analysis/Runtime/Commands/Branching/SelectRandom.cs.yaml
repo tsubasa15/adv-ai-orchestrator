@@ -1,0 +1,10 @@
+file: Runtime/Commands/Branching/SelectRandom.cs
+symbols:
+  - name: SelectRandom
+    kind: class
+    purpose: 入れ子コマンドのリストから重み付き確率で1つを選択して実行するコマンド
+    stateful: false
+    dependencies: [Command, Command.INestedHost, ScriptPlaylist, ExecutionContext, Awaitable, DecimalListParameter, UnityEngine.Random, DocAttribute, BranchingGroupAttribute, BranchAttribute, BranchTraits]
+    extension_points: [protected virtual PickRandomNestedメソッド, public DecimalListParameter Weight, Command基底クラス継承, Command.INestedHostインターフェース実装]
+notes: 重み付きランダム選択は各候補の(Random.value * weight)の最大値を採用する方式。有効な候補がない場合は入れ子ブロックをスキップする。ScriptPlaylistのインデント構造に依存して実行フローを制御する。
+confidence: high

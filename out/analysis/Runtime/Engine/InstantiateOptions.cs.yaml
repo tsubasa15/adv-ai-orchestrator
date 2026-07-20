@@ -1,0 +1,10 @@
+file: Runtime/Engine/InstantiateOptions.cs
+symbols:
+  - name: InstantiateOptions
+    kind: struct
+    purpose: Engine.Instantiateのオプションパラメータを格納するデータ構造
+    stateful: false
+    dependencies: [UnityEngine.Transform, UnityEngine.Vector3, UnityEngine.Quaternion]
+    extension_points: []
+notes: 純粋なデータコンテナ（DTO）であり、メソッドやロジックを持たない。オプション値はnull許容型で表現され、未指定時はEngine側の既定値が適用される。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/CryptoUtils.cs
+symbols:
+  - name: CryptoUtils
+    kind: class
+    purpose: 暗号ハッシュ・乱数生成・Base64URIエンコーディングの静的ユーティリティ
+    stateful: false
+    dependencies: [SHA256Managed, RNGCryptoServiceProvider, Encoding, Convert]
+    extension_points: []
+notes: 全メソッドがstaticであり状態を持たない。SHA256ManagedとRNGCryptoServiceProviderは.NETの推奨パターンとは異なるが機能する。PersistentHashCodeはSuperFastHashアルゴリズムに基づく非暗号用ハッシュで、文字列の永続的かつ変更されないハッシュ値生成を目的としている。
+confidence: high

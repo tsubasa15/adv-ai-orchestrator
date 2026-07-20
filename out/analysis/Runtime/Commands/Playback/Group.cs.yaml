@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/Group.cs
+symbols:
+  - name: Group
+    kind: class
+    purpose: ネストされたブロック内でのコマンドのグループ化
+    stateful: false
+    dependencies: ["Command", "Command.INestedHost", "RequireNested", "PlaybackGroup", "Branch", "BranchTraits", "Doc"]
+    extension_points: ["Command.INestedHost インターフェースの実装"]
+notes: 属性（RequireNested, PlaybackGroup, Branch）とインターフェース（INestedHost）のみで構成されるマーカークラス。実際の処理ロジックは親クラスCommandまたはエンジン内部のディスパッチャに委譲される。@randomコマンドがネストされた行の複数実行を正しく処理できるよう、コマンドをグループ化するためのマーカとして機能する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Editors/Settings/StateSettings.cs
+symbols:
+  - name: StateSettings
+    kind: class
+    purpose: 状態設定（StateConfiguration）のUnityエディタインスペクタ表示をカスタマイズする設定エディタ
+    stateful: false
+    dependencies: ["ConfigurationSettings<StateConfiguration>", "StateConfiguration", "ISaveSlotManager<GameStateMap>", "ISaveSlotManager<GlobalStateMap>", "ISaveSlotManager<SettingsStateMap>", "SerializedProperty", "Configuration"]
+    extension_points: ["OverrideConfigurationDrawers() メソッドによるインスペクタ描画ロジックの差し替え", "ISaveSlotManager<T> 実装の動的登録・切り替え（InitializeImplementationOptions / DrawImplementations 経由）"]
+notes: 静的コンストラクタでISaveSlotManagerの実装候補を初期化し、OverrideConfigurationDrawersでプロパティごとのカスタム描画と条件付き表示（EnableStateRollback）を定義している。
+confidence: high

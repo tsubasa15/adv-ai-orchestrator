@@ -1,0 +1,26 @@
+file: Runtime/Commands/Text/ModifyTextPrinter.cs
+symbols:
+  - name: ModifyTextPrinter
+    kind: class
+    purpose: テキストプリンターアクターの外観・デフォルト状態・表示制御・アンカー設定を変更するコマンド
+    stateful: false
+    dependencies:
+      - ModifyOrthoActor
+      - ITextPrinterActor
+      - TextPrinterState
+      - TextPrinterMetadata
+      - TextPrintersConfiguration
+      - ITextPrinterManager
+      - NamedStringParameter
+      - BooleanParameter
+      - ExecutionContext
+      - Tween
+      - ActorManager
+    extension_points:
+      - Modifyメソッドのオーバーライド
+      - AllowPreload / AssignedId / AlternativeAppearance プロパティのオーバーライド
+      - ActorContext / AppearanceContext 属性によるパラメータ設定
+      - ITextPrinterManager インターフェースの実装差し替え
+      - TextPrintersConfiguration.DefaultPathPrefix によるデフォルトパス設定
+notes: base.Modify(ctx)を最初に呼び出す必要がある。PositionまたはScenePositionが明示的に設定された場合、AnchoringAllowedは自動的にfalseに設定される。HideOtherがtrueの場合、Tweenを使用して他のプリンターを非表示にする。
+confidence: high

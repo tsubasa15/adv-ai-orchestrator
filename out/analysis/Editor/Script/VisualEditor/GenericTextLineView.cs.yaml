@@ -1,0 +1,15 @@
+file: Editor/Script/VisualEditor/GenericTextLineView.cs
+symbols:
+  - name: GenericTextLineView
+    kind: class
+    purpose: スクリプト行のテキスト表示・編集を行うUIビュー
+    stateful: true
+    dependencies:
+      - ScriptLineView
+      - LineTextField
+      - VisualElement
+    extension_points:
+      - GenerateLineText (virtual/overrideによりテキスト生成ロジックの差し替え可能)
+      - コンストラクタ (lineIndex, lineIndent, lineText, containerの引数による初期化カスタマイズ)
+notes: 親クラスのGenerateLineIndent()を呼び出してインデントを付与し、LineTextFieldの値と結合して行テキストを生成する。Contentは親クラスから継承されたUIコンテナ。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanelAutoPlayButton.cs
+symbols:
+  - name: ControlPanelAutoPlayButton
+    kind: class
+    purpose: 自動再生モードの切り替えと、その状態に応じたボタンラベルの視覚的フィードバック
+    stateful: true
+    dependencies: ["ScriptableLabeledButton", "IScriptPlayer", "Engine", "UIComponent"]
+    extension_points: ["Awake (protected override)", "OnEnable (protected override)", "OnDisable (protected override)", "OnButtonClick (protected override)"]
+notes: IScriptPlayerはEngine.GetServiceOrErrで取得され、OnEnable/OnDisableでイベント購読と解除を行う。HandleAutoModeChangeはUIComponent.LabelColorMultiplierを直接操作して色を変更する。
+confidence: high

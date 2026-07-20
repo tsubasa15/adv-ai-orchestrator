@@ -1,0 +1,45 @@
+file: Runtime/Script/Compilation/Models/Parameter/CommandParameter.cs
+symbols:
+  - name: CommandParameter
+    kind: static class
+    purpose: コマンドパラメータの生成・抽出・参照プレフィックス付与を行う静的ヘルパークラス
+    stateful: false
+    dependencies:
+      - ICommandParameter
+      - Command
+      - ParameterInfo
+      - RawValue
+      - PlaybackSpot
+      - ScriptTextIdentifier
+      - RawValuePart
+      - ParameterValuePartKind
+    extension_points: []
+    notes: リフレクションを使用してCommandクラスのフィールドからICommandParameterを実装したフィールドを抽出する。ExtractとExtractFieldsはコンパイル時のメタデータ解析に使用される。
+    confidence: high
+  - name: CommandParameter<TValue>
+    kind: abstract class
+    purpose: コマンドパラメータの値保持・パース・動的値評価を行うジェネリック抽象基底クラス
+    stateful: true
+    dependencies:
+      - ICommandParameter
+      - Nullable<TValue>
+      - RawValue
+      - PlaybackSpot
+      - ExpressionEvaluator
+      - Engine
+      - RuntimeBehaviour
+      - Compiler
+      - ParseUtils
+      - RawValuePart
+      - ParameterValuePartKind
+      - StringBuilder
+    extension_points:
+      - AssignRaw: 外部から生の値と再生スポットを割り当てる処理を差し替え可能
+      - EvaluateDynamicValue: 動的値(式)の評価ロジックを拡張可能
+      - InterpolatePlainText: プレーンテキストの補間処理を拡張可能
+      - ParseIntegerText: 整数文字列のパース処理を拡張可能
+      - ParseFloatText: 浮動小数点数文字列のパース処理を拡張可能
+      - ParseBooleanText: 論理値文字列のパース処理を拡張可能
+      - ParseNamedValueText: 名前付き値文字列のパース処理を拡張可能
+    notes: ParseRawは抽象メソッドであり、派生クラスで具体的な値変換ロジックを実装する必要がある。DynamicValueがtrueの場合はEvaluateDynamicValueで式評価を行い、falseの場合はParseRawで直接パースする。SetValueは内部のrawフィールドをリセットする。
+    confidence: high

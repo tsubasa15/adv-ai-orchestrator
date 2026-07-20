@@ -1,0 +1,10 @@
+file: Runtime/UI/ClickThrough/IClickThroughPanel.cs
+symbols:
+  - name: IClickThroughPanel
+    kind: interface
+    purpose: 画面全体を覆う透過UIパネルのインターフェース。表示中はUI操作と入力をブロックし、クリック時に非表示化とコールバック実行を制御する。
+    stateful: false
+    dependencies: [IManagedUI, System.Action]
+    extension_points: [Showメソッドの実装, Hideメソッドの実装, IManagedUIインターフェースの継承]
+notes: ShowメソッドのallowedInputsパラメータにより、表示中に許可する入力サンプラーを制限可能。onClickはnull許容。
+confidence: high

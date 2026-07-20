@@ -1,0 +1,26 @@
+file: Runtime/Actor/Spine/SpineCharacter.cs
+symbols:
+  - name: SpineCharacter
+    kind: class
+    purpose: Spineアニメーションキャラクターのアクター実装（視線方向・口パク同期の管理）
+    stateful: true
+    dependencies:
+      - SpineActor<CharacterMetadata>
+      - ICharacterActor
+      - LipSync.IReceiver
+      - SpineController
+      - CharacterMetadata
+      - EmbeddedAppearanceLoader<GameObject>
+      - CharacterLookDirection
+      - Tween
+      - Awaitable
+      - AsyncToken
+      - CharacterLipSyncer
+    extension_points:
+      - protected virtual LipSyncer プロパティ
+      - virtual ChangeLookDirection メソッド
+      - virtual AllowLipSync メソッド
+      - ICharacterActor インターフェース実装
+      - LipSync.IReceiver インターフェース実装
+notes: base.Initialize() でLipSyncerを生成し、base.Dispose() で破棄する。視線方向変更はRenderer経由で実行されOnLookDirectionChangedイベントを発火する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Placeholder/PlaceholderBackgroundAppearance.cs
+symbols:
+  - name: PlaceholderBackgroundAppearance
+    kind: class
+    purpose: プレースホルダー背景の外観設定（色、速度、角度、テキスト設定など）を保持するデータ構造
+    stateful: false
+    dependencies: [Color, Vector2, Array, SerializableAttribute]
+    extension_points: []
+notes: 静的読み取り専用フィールドとしてプリセット（Black, White, Light, Dark, City, Desert, Snow, Mist, Cosmos）が定義されている。WithNameメソッドはプロトタイプをコピーして新しい名前を割り当てる。すべてのフィールドは[SerializeFiled]属性によりUnityインスペクターで編集可能。仮想メンバーやインターフェースによる拡張ポイントは存在しない。
+confidence: high

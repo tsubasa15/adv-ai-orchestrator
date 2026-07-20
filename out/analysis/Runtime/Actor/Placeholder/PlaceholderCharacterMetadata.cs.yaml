@@ -1,0 +1,10 @@
+file: Runtime/Actor/Placeholder/PlaceholderCharacterMetadata.cs
+symbols:
+  - name: PlaceholderCharacterMetadata
+    kind: class
+    purpose: プレースホルダーキャラクターのメタデータとデフォルト表情定義を保持する
+    stateful: false
+    dependencies: [CustomMetadata<PlaceholderCharacter>, Array]
+    extension_points: []
+notes: PlaceholderAppearancesフィールドはpublicかつシリアライズ対象であり、Unityエディタやランタイムで直接値を差し替え可能。GetDefaultAppearancesはstaticメソッドのため派生クラスでのオーバーライドは不可。
+confidence: high

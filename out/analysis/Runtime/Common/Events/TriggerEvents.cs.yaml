@@ -1,0 +1,23 @@
+file: Runtime/Common/Events/TriggerEvents.cs
+symbols:
+  - name: TriggerEvents
+    kind: class
+    purpose: 衝突・レイキャスト・入力・ホバーの制約条件を満たした際にUnityEventを発火させるトリガー管理コンポーネント
+    stateful: true
+    dependencies:
+      - UnityEngine.MonoBehaviour
+      - UnityEngine.Events.UnityEvent
+      - UnityEngine.EventSystems.IPointerEnterHandler
+      - UnityEngine.EventSystems.IPointerExitHandler
+      - UnityEngine.EventSystems.PointerEventData
+      - Naninovel.RaycastEvents
+      - UnityEngine.InputSystem.InputActionReference
+      - UnityEngine.Collider
+      - UnityEngine.Collider2D
+    extension_points:
+      - IPointerEnterHandler / IPointerExitHandler インターフェース実装
+      - 公開UnityEventフィールド群（TriggerActivated, TriggerConstraintsMet, TriggerConstraintsUnmet, TriggerColliderEntered, TriggerColliderExited, TriggerRaycastEntered, TriggerRaycastExited, TriggerPointerEntered, TriggerPointerExited）
+      - 公開設定プロパティ（Activatable, CollideWith, RaycastFrom, PerformInput, HoverWithPointer）
+      - 公開制御メソッド（EnableTriggerActivation, DisableTriggerActivation）
+notes: 物理システム（Physics/Physics2D）とInputSystemの有無に応じて条件コンパイルで機能が切り替わる。制約判定はUpdateループで行われ、入力は制約判定（ConstraintsMet）から除外され、発火条件のみで評価される。PointerイベントはUnityのEventSystemに依存する。
+confidence: high

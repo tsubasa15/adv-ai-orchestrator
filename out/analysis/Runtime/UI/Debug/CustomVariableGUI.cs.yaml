@@ -1,0 +1,10 @@
+file: Runtime/UI/Debug/CustomVariableGUI.cs
+symbols:
+  - name: CustomVariableGUI
+    kind: class
+    purpose: カスタム変数の一覧表示・検索・値編集・即時反映を行うデバッグ用GUI
+    stateful: true
+    dependencies: [ICustomVariableManager, IStateManager, CustomVariableValue, CustomVariableUpdatedArgs, GameSaveLoadArgs, ParseUtils, Engine]
+    extension_points: []
+notes: UnityのIMGUI(OnGUI)を使用しているため、エディタ・ビルド時の描画パフォーマンスに留意が必要。UI状態(show, search, windowRect)を静的フィールドで管理しており、単一インスタンスのみの表示を前提としている。型変換と値設定のロジックがSetEditedValue/ToRecordValueに直接実装されており、現在はvirtualやインターフェースによる拡張ポイントが存在しない。
+confidence: high

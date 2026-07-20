@@ -1,0 +1,10 @@
+file: Runtime/Input/InputExtensions.cs
+symbols:
+  - name: InputExtensions
+    kind: class
+    purpose: IInputHandle に対する入力操作の簡易拡張メソッドを提供する
+    stateful: false
+    dependencies: [IInputHandle]
+    extension_points: []
+notes: 静的クラスであり状態を持たない。IInputHandle.Activate を内部で呼び出すラッパーとして機能し、外部からの継承やオーバーライドは不可能。
+confidence: high

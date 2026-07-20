@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedStringParameter.cs
+symbols:
+  - name: NamedStringParameter
+    kind: class
+    purpose: NamedString値を持つコマンドパラメータのモデル
+    stateful: false
+    dependencies: ["NamedParameter<NamedString, NullableString>", "NamedString", "NullableString", "RawValue"]
+    extension_points: ["ParseRawメソッドのオーバーライドによる値解析処理のカスタマイズ"]
+notes: ParseRaw内でParseNamedValueTextとInterpolatePlainTextを呼び出してNamedStringを構築している。暗黙的変換演算子によりNamedStringとの相互変換が可能。
+confidence: high

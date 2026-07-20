@@ -1,0 +1,10 @@
+file: Runtime/UI/GameSettings/GameSettingsSkipModeDropdown.cs
+symbols:
+  - name: GameSettingsSkipModeDropdown
+    kind: class
+    purpose: ゲームのスキップモードを選択・同期するUIドロップダウンコンポーネント
+    stateful: true
+    dependencies: [ScriptableDropdown, IScriptPlayer, ILocalizationManager, PlayerSkipMode, Engine, LocaleChangedArgs]
+    extension_points: [InitializeOptions, HandleLocaleChanged]
+notes: ScriptableDropdownを継承し、ドロップダウンの値変更をIScriptPlayerのSkipModeに反映する。ILocalizationManagerのロケール変更イベントを購読してUIオプションを再初期化し、[ManagedText]属性によりローカライズ対応テキストを管理する。
+confidence: high

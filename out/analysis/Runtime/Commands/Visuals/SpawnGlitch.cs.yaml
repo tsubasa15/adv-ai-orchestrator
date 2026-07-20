@@ -1,0 +1,10 @@
+file: Runtime/Commands/Visuals/SpawnGlitch.cs
+symbols:
+  - name: SpawnGlitch
+    kind: class
+    purpose: メインカメラにデジタルグリッチポストプロセスエフェクトを適用するコマンド
+    stateful: false
+    dependencies: [SpawnEffect, DecimalParameter, StringListParameter]
+    extension_points: [Pathプロパティ（エフェクト生成パスのオーバーライド）, GetSpawnParametersメソッド（エフェクト生成パラメータのオーバーライド）]
+notes: SpawnEffectを継承したコマンドクラス。DurationとIntensityはDecimalParameter型で、コマンド引数としてシリアライズ・実行時に使用される。
+confidence: high

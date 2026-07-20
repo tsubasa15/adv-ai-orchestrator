@@ -1,0 +1,10 @@
+file: Samples~/DialogueSystem/Runtime/PlayerController.cs
+symbols:
+  - name: PlayerController
+    kind: class
+    purpose: キーボード入力に基づいたプレイヤーの移動と回転を制御するサンプル用コントローラ
+    stateful: true
+    dependencies: [UnityEngine.MonoBehaviour, UnityEngine.CharacterController, UnityEngine.Transform, UnityEngine.InputSystem.Keyboard, UnityEngine.Time, UnityEngine.Quaternion]
+    extension_points: []
+notes: 公式サンプル用スクリプトであり、InputSystemのKeyboard APIを直接参照している。ダッシュのクールダウンや入力のスムージングは実装されていない。Inspector上でCharacterとGeometryをアサインする必要がある。
+confidence: high

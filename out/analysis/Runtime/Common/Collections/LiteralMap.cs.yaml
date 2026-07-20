@@ -1,0 +1,16 @@
+file: Runtime/Common/Collections/LiteralMap.cs
+symbols:
+  - name: LiteralMap<TValue>
+    kind: class
+    purpose: 大文字小文字を区別しない文字列キーを持つ汎用辞書
+    stateful: true
+    dependencies: [System.Collections.Generic.Dictionary, System.StringComparer, System.Collections.Generic.IDictionary]
+    extension_points: []
+  - name: SerializableLiteralStringMap
+    kind: class
+    purpose: シリアライズ対応の文字列値辞書
+    stateful: true
+    dependencies: [Naninovel.SerializableMap, System.Serializable, System.StringComparer, System.Collections.Generic.IReadOnlyDictionary]
+    extension_points: []
+notes: 両クラスともキーの比較にStringComparer.OrdinalIgnoreCaseをコンストラクタで固定している。SerializableLiteralStringMapはUnityのシリアライズ対応を前提とした親クラスSerializableMapを継承しており、独自コレクションのシリアライズ実装パターンを採用している。
+confidence: high

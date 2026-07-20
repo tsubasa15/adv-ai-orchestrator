@@ -1,0 +1,10 @@
+file: Runtime/State/StateConfiguration.cs
+symbols:
+  - name: StateConfiguration
+    kind: class
+    purpose: 保存ファイルの管理、スロット名生成、ロールバック設定、シリアライズハンドラの選択に関するプロジェクト設定を定義する
+    stateful: false
+    dependencies: [Configuration, UniversalGameStateSerializer, UniversalGlobalStateSerializer, UniversalSettingsStateSerializer]
+    extension_points: ["GameStateHandlerフィールドによるカスタムシリアライズハンドラの差し替え", "GlobalStateHandlerフィールドによるカスタムシリアライズハンドラの差し替え", "SettingsStateHandlerフィールドによるカスタムシリアライズハンドラの差し替え"]
+notes: シリアライズハンドラは文字列でアセンブリ完全名を保持し、実行時に型解決される。EnableStateRollbackはfalseに設定してもUnityエディタ上ではホットリロードのために常に有効になる。
+confidence: high

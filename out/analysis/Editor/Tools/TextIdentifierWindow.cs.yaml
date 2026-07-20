@@ -1,0 +1,23 @@
+file: Editor/Tools/TextIdentifierWindow.cs
+symbols:
+  - name: TextIdentifierWindow
+    kind: class
+    purpose: シナリオスクリプト内のテキストに一意の識別子を付与・解除するためのUnityエディタウィンドウ
+    stateful: true
+    dependencies:
+      - UnityEditor.EditorWindow
+      - Naninovel.Script
+      - Naninovel.ScriptTextIdentifier
+      - Naninovel.ScriptRevisions
+      - Naninovel.Compiler.ScriptFormatter
+      - Naninovel.Engine
+      - Naninovel.EditorUtils
+      - Naninovel.PackagePath
+      - Naninovel.Syntax.ScriptParser
+      - UnityEditor.AssetDatabase
+      - UnityEditor.EditorUtility
+      - UnityEditor.EditorGUILayout
+      - System.IO.File
+    extension_points: []
+notes: 直接ファイルI/Oでスクリプトアセットを修正し、ScriptRevisionsで改訂履歴を管理する。進捗表示とキャンセル処理を備えるが、改行コードやフォーマットの変更に注意が必要。
+confidence: high

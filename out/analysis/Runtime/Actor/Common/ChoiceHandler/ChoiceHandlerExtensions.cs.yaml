@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ChoiceHandler/ChoiceHandlerExtensions.cs
+symbols:
+  - name: ChoiceHandlerExtensions
+    kind: class
+    purpose: IChoiceHandlerActorに対する選択肢収集・判定のユーティリティ拡張メソッドを提供する
+    stateful: false
+    dependencies: [IChoiceHandlerActor, Choice, ListPool<Choice>, IDisposable, Predicate<Choice>]
+    extension_points: []
+notes: ListPoolを使用してリストの再利用を行いメモリ割り当てを抑制している。IChoiceHandlerActorのCollectChoicesおよびFindChoiceメソッドの呼び出しに依存している。
+confidence: high

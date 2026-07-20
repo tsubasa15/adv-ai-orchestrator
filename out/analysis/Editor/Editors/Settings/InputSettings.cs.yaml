@@ -1,0 +1,18 @@
+file: Editor/Editors/Settings/InputSettings.cs
+symbols:
+  - name: InputSettings
+    kind: class
+    purpose: Unityエディタ向けNaninovel入力設定UIの描画とInput Systemパッケージの統合管理
+    stateful: false
+    dependencies:
+      - ConfigurationSettings
+      - InputConfiguration
+      - SerializedProperty
+      - EditorGUILayout
+      - MessageType
+    extension_points:
+      - OverrideConfigurationDrawers() メソッドのオーバーライドによる設定項目描画ロジックの変更
+      - DrawConfigurationEditor() メソッドのオーバーライドによるエディタ描画のカスタマイズ
+      - IInputManager サービスの実装差し替え（コード内の警告メッセージで言及）
+notes: ENABLE_INPUT_SYSTEMおよびINPUT_SYSTEM_AVAILABLEのコンパイルフラグに基づきUnity Input Systemパッケージの存在判定を行う。パッケージ未インストール時はSpawnEventSystem、EventSystem、ActionMaps、DetectInputModeの描画を条件付きで制御し、警告ヘルプボックスを表示する。
+confidence: high

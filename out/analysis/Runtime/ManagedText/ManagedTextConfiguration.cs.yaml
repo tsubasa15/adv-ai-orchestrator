@@ -1,0 +1,10 @@
+file: Runtime/ManagedText/ManagedTextConfiguration.cs
+symbols:
+  - name: ManagedTextConfiguration
+    kind: class
+    purpose: 管理対象テキストドキュメントのリソースローダー設定と複数行フォーマット適用判定ルールを定義する設定クラス
+    stateful: true
+    dependencies: [Configuration, ResourceLoaderConfiguration, ManagedTextPaths, EditInProjectSettings]
+    extension_points: [IsMultilineDocumentメソッドのvirtual修飾子による派生クラス上書き, Loaderフィールドの差し替え, MultilineDocumentsフィールドの差し替え]
+notes: MultilineDocumentsの初期値はManagedTextPathsの定数に依存しており、パス末尾の*ワイルドカードによる前方一致または完全一致で複数行フォーマット適用対象を判定する。IsMultilineDocumentはvirtualのため外部からロジックを差し替え可能。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/State/IStateManager.cs
+symbols:
+  - name: IStateManager
+    kind: interface
+    purpose: ゲーム状態の保存・読み込み、永続データ管理、および状態巻き戻し機能を提供するエンジンサービスインターフェース
+    stateful: true
+    dependencies: [IEngineService<StateConfiguration>, StateConfiguration, GameSaveLoadArgs, GlobalStateMap, SettingsStateMap, GameStateMap, ISaveSlotManager<T>, Awaitable]
+    extension_points: [AddOnGameSerializeTask/RemoveOnGameSerializeTaskによるカスタムシリアライズタスクの登録, AddOnGameDeserializeTask/RemoveOnGameDeserializeTaskによるカスタムデシリアライズタスクの登録, ResetStateのexcludeパラメータによるリセット対象サービスのカスタマイズ, PushRollbackSnapshotのallowPlayerRollbackフラグによる巻き戻し権限の制御, Rollbackのpredicateパラメータによるカスタム巻き戻し条件の指定]
+notes: 3種類の状態マップ（Global, Settings, Game）を管理し、Awaitableを用いた非同期I/Oを実装。巻き戻し機能はスナップショットスタックと述語ベースの検索をサポート。イベントはセーブ/ロード/リセット/巻き戻しのライフサイクルを公開する。
+confidence: high

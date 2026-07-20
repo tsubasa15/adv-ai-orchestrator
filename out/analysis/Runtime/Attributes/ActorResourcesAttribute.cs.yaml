@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ActorResourcesAttribute.cs
+symbols:
+  - name: ActorResourcesAttribute
+    kind: class
+    purpose: エディタメニューにおけるリソース関連のポリシーを制御するためのカスタム属性
+    stateful: false
+    dependencies: ["System.Type", "System.Attribute"]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルでエディタ環境でのみ有効化される。IActor実装に付与することを想定しているが、AttributeTargets.Classとして定義されている。
+confidence: high

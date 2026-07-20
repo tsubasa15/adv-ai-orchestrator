@@ -1,0 +1,10 @@
+file: Editor/Tools/Upgrade.cs
+symbols:
+  - name: Upgrade
+    kind: class
+    purpose: v1.20からv1.21へのプロジェクトスクリプト資産をアップグレードするエディタツール
+    stateful: false
+    dependencies: [MetadataProvider, MetadataGenerator, ScriptParser, ScriptFormatter, CompileErrorHandler, EndpointValueResolver, ChoiceHandlersConfiguration, Engine, StringUtils, EditorUtility, AssetDatabase]
+    extension_points: []
+notes: メニュー項目から呼び出されるプライベートな静的メソッドのみで構成され、ローカル関数を用いて構文変換とコマンド置換を処理する。外部からの拡張や差し替えは不可能。
+confidence: high

@@ -1,0 +1,27 @@
+file: Runtime/Commands/Playback/ExecuteAsync.cs
+symbols:
+  - name: ExecuteAsync
+    kind: class
+    purpose: 非同期でネストされたスクリプト行を実行し、メインシナリオ再生と並列動作させるコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - Command.INestedHost
+      - StringParameter
+      - BooleanParameter
+      - ScriptPlaylist
+      - ExecutionContext
+      - Awaitable
+      - IScriptPlayer
+      - IScriptTrack
+      - PlaybackOptions
+      - Engine
+      - PlaybackSpot
+    extension_points:
+      - GetTrackId(): 生成されるトラックIDのカスタマイズ用
+      - GetAsyncTrack(string, int): 非同期トラックの取得・生成ロジックのカスタマイズ用
+      - CreateOptions(int): 再生オプションの生成ロジックのカスタマイズ用
+      - TrackId: スクリプトから設定可能なトラック識別子
+      - Loop: スクリプトから設定可能なループフラグ
+notes: 既存のトラックIDが重複する場合は停止して再利用し、新規の場合は作成する。PlaybackOptionsでLoopAtとDisposeを制御し、トラックのライフサイクルを管理する。GetNextPlaybackIndexはネストブロックのプレイリストインデックススキップを処理する。
+confidence: high

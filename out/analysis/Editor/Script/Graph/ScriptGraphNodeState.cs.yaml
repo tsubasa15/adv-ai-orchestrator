@@ -1,0 +1,10 @@
+file: Editor/Script/Graph/ScriptGraphNodeState.cs
+symbols:
+  - name: ScriptGraphNodeState
+    kind: struct
+    purpose: スクリプトグラフノードのステート（GUIDと位置情報）を値型で保持・比較する
+    stateful: false
+    dependencies: [UnityEngine.Rect]
+    extension_points: []
+notes: 値型（struct）として定義されており、シリアライズ対応と厳密な値比較（Equals/GetHashCode/演算子オーバーロード）が実装されている。外部からの拡張や状態管理のフックは存在しない。
+confidence: high

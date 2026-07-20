@@ -1,0 +1,19 @@
+file: Runtime/UI/IManagedUI.cs
+symbols:
+  - name: IManagedUI
+    kind: interface
+    purpose: IUIManagerによって管理されるUIオブジェクトの動作契約を定義する
+    stateful: false
+    dependencies:
+      - IUIManager
+      - Camera
+      - Awaitable
+      - AsyncToken
+      - TMPro.TMP_FontAsset
+    extension_points:
+      - インターフェースの実装によるUIコンポーネントの差し替え
+      - Initializeによる非同期初期化処理のカスタマイズ
+      - ChangeVisibilityによる可視性遷移アニメーションのカスタマイズ
+      - SetFont/SetFontSizeによるテキストフォント適用ロジックのカスタマイズ
+notes: 可視性変更は即座にプロパティに反映され、アニメーション完了までメソッドをブロックする仕様。ModalGroupに'*'を指定すると明示的な解除までモーダル状態を維持する。AwaitableとAsyncTokenはNaninovel独自の非同期フレームワークを使用している。
+confidence: high

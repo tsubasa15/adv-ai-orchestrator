@@ -1,0 +1,10 @@
+file: Runtime/Commands/Text/FormatText.cs
+symbols:
+  - name: FormatText
+    kind: class
+    purpose: テキスト出力プリンターにフォーマットテンプレートを適用・管理するコマンド
+    stateful: false
+    dependencies: [PrinterCommand, NamedStringListParameter, StringParameter, ExecutionContext, ITextPrinterActor, MessageTemplate, ListPool<MessageTemplate>]
+    extension_points: [ShouldResetTemplates (protected virtual), ResetTemplates (protected virtual), AssignTemplates (protected virtual), AssignedPrinterId (protected override), Execute (public override)]
+notes: テンプレート名が "default" の場合はプリンター側のテンプレートをクリアし、それ以外は ListPool を活用して MessageTemplate を生成・設定する。メモリ割り当てを避けるため ListPool を使用している。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/LineTextField.cs
+symbols:
+  - name: LineTextField
+    kind: class
+    purpose: エディタ用のテキストフィールドUIコンポーネント。ラベル・値の設定、マウスイベントの伝播制御、Undoデータのバインドを行う
+    stateful: false
+    dependencies: [TextField, FieldUndoData, ScriptableObject, VisualElement, MouseDownEvent, HideFlags]
+    extension_points: []
+notes: staticフィールドのundoDataはScriptableObject.CreateInstanceで生成され全インスタンスで共有される。HandleFieldMouseDownは連続クリック時のフォーカス競合を防ぐため親要素へイベントを伝播させる。
+confidence: high

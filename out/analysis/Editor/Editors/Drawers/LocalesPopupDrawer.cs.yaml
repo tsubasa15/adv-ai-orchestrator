@@ -1,0 +1,20 @@
+file: Editor/Editors/Drawers/LocalesPopupDrawer.cs
+symbols:
+  - name: LocalesPopupDrawer
+    kind: class
+    purpose: Unityエディタ上で言語タグの選択ポップアップ（ドロップダウン）を描画するプロパティドローア
+    stateful: true
+    dependencies:
+      - PropertyDrawer
+      - LocalesPopupAttribute
+      - Languages
+      - SerializedProperty
+      - EditorGUI
+      - ArrayUtility
+    extension_points:
+      - OnGUIメソッドのオーバーライド
+      - GetPropertyHeightメソッドのオーバーライド
+      - 公開静的Drawメソッド群による外部からの直接呼び出し
+      - LocalesPopupAttribute.IncludeEmptyプロパティによる空オプションの有効化設定
+notes: 静的コンストラクタでLanguages.GetAll()の結果をキャッシュし、エディタ実行中の描画パフォーマンスを最適化している。空文字列とプレースホルダー値の相互変換を内部で処理する。
+confidence: high

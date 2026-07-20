@@ -1,0 +1,10 @@
+file: Editor/Editors/Drawers/DrawAsEulerPropertyDrawer.cs
+symbols:
+  - name: DrawAsEulerPropertyDrawer
+    kind: class
+    purpose: Quaternionプロパティをオイラー角（Vector3）形式でInspectorに表示・編集するカスタムPropertyDrawer
+    stateful: false
+    dependencies: [DrawAsEulerAttribute, PropertyDrawer, SerializedProperty, Quaternion, EditorGUI, EditorGUIUtility]
+    extension_points: [OnGUIメソッドのオーバーライド, GetPropertyHeightメソッドのオーバーライド]
+notes: Inspector上ではオイラー角として表示・編集可能だが、内部ではQuaternion値を直接操作している。ガムロックや360度ラップアラウンドによる表示の飛躍はUnityの標準的なオイラー角表示と同様の挙動となる。
+confidence: high

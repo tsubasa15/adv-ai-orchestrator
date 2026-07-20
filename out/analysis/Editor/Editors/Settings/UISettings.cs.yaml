@@ -1,0 +1,10 @@
+file: Editor/Editors/Settings/UISettings.cs
+symbols:
+  - name: UISettings
+    kind: class
+    purpose: UI関連リソースの設定管理とエディタインスペクタ描画のカスタマイズ
+    stateful: false
+    dependencies: ["ResourcefulSettings<UIConfiguration>", "UIConfiguration", "GameObject", "SerializedProperty", "EditorGUI", "EditorGUILayout", "MenuPath"]
+    extension_points: ["HelpUri", "ResourcesTypeConstraint", "ResourcesPrefix", "ResourcesSelectionTooltip", "OverrideConfigurationDrawers", "OpenResourcesWindowImpl"]
+notes: OverrideConfigurationDrawers内でUIConfiguration.ObjectsLayerの描画をフックし、Configuration.OverrideObjectsLayerがtrueの場合のみEditorGUILayout.LayerFieldを表示する。ResourcesPrefixはConfiguration.UILoader.PathPrefixから動的に取得される。
+confidence: high

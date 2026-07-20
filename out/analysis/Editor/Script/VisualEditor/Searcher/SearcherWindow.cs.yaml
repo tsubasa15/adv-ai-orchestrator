@@ -1,0 +1,25 @@
+file: Editor/Script/VisualEditor/Searcher/SearcherWindow.cs
+symbols:
+  - name: SearcherWindow
+    kind: class
+    purpose: エディタウィンドウとして検索結果をポップアップ表示し、ドラッグ移動・リサイズ・アイテム選択を管理する
+    stateful: true
+    dependencies:
+      - UnityEditor.EditorWindow
+      - Naninovel.Searcher.Searcher
+      - Naninovel.Searcher.SearcherDatabase
+      - Naninovel.Searcher.ISearcherAdapter
+      - Naninovel.Searcher.SearcherItem
+      - Naninovel.Searcher.SearcherControl
+      - UnityEngine.UIElements
+      - UnityEngine.Vector2
+      - UnityEngine.Rect
+    extension_points:
+      - Func<SearcherItem, bool> itemSelectedDelegate: 選択時の処理を外部から注入可能
+      - Alignment: ウィンドウの表示位置とアライメントを外部から指定可能
+      - Searcher/ISearcherAdapter: 検索ロジックやデータアダプタを外部から注入可能
+notes: |
+  - ウィンドウのドラッグ移動とリサイズはUIElementsのイベントキャプチャとOnGUIでのposition更新で実装されている
+  - フォーカス喪失時のクラッシュ回避のため、EditorApplication.updateにハック的なコールバックを登録している
+  - 静的フィールド(s_Size, s_Items, s_Searcher, s_ItemSelectedDelegate)がウィンドウインスタンス間で状態を共有しているため、同時表示には注意が必要
+confidence: high

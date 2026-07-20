@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ActorManagerExtensions.cs
+symbols:
+  - name: ActorManagerExtensions
+    kind: class
+    purpose: IActorManagerインターフェースに対するユーティリティ拡張メソッドを提供する
+    stateful: false
+    dependencies: [IActorManager, IActor, IActorManager<TActor, TState, TMeta, TConfig>, ActorState<TActor>, ActorMetadata, ActorManagerConfiguration<TMeta>, Error, ListPool<T>, Awaitable<T>]
+    extension_points: [IActorManagerおよびIActorManager<TActor, TState, TMeta, TConfig>インターフェースの実装による動作の差し替え, ジェネリック制約(TActor, TState, TMeta, TConfig)を満たす外部型による拡張]
+notes: ListPoolを使用したリストのレンタル/返却によりGC負荷を低減。GetOrAddActorは非同期処理を含む。AnyActorはFindActorを内部で利用してフィルタリング判定を行う。
+confidence: high

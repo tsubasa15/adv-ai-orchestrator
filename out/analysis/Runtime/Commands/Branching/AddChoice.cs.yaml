@@ -1,0 +1,35 @@
+file: Runtime/Commands/Branching/AddChoice.cs
+symbols:
+  - name: AddChoice
+    kind: class
+    purpose: 選択肢を動的に追加し、プレイヤーの選択に応じてスクリプトの分岐（goto/gosub/setまたはネストブロック）を実行するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - IChoiceHandlerManager
+      - IScriptManager
+      - IChoiceHandlerActor
+      - Choice
+      - ExpressionEvaluator
+      - Engine
+      - AsyncToken
+      - ExecutionContext
+      - ScriptPlaylist
+      - PlaybackSpot
+      - ChoiceHandlersConfiguration
+    extension_points:
+      - PreloadResources (virtual): リソースプリロード処理のカスタマイズ
+      - ReleaseResources (virtual): リソース解放処理のカスタマイズ
+      - GetOrAddHandler (virtual): 選択肢ハンドラーの取得・追加ロジックのカスタマイズ
+      - Show (virtual): 選択肢ハンドラーの表示アニメーション処理のカスタマイズ
+      - CreateChoice (virtual): Choiceオブジェクトの生成ロジックのカスタマイズ
+      - CreateDirectiveCallback (virtual): ディレクティブベースのコールバック生成のカスタマイズ
+      - CreateNestedCallback (virtual): ネストブロックベースのコールバック生成のカスタマイズ
+      - ToCanonicalPath (virtual): エンドポイントパスの正規化処理のカスタマイズ
+      - ShouldLock (virtual): 選択肢のロック判定ロジックのカスタマイズ
+      - ShouldShow (virtual): 選択肢ハンドラーの表示判定ロジックのカスタマイズ
+      - Handlers (protected virtual property): IChoiceHandlerManagerサービスへのアクセスポイント
+      - Scripts (protected virtual property): IScriptManagerサービスへのアクセスポイント
+      - INavigator, IPreloadable, ILocalizable, INestedHost: インターフェース実装による動作拡張
+notes: ネストされたコマンドブロック内ではgoto/gosub/setパラメータが無視され、代わりにブロック内のスクリプトがコールバックとして実行される。DynamicValueを持つパラメータは実行時にロードされる。
+confidence: high

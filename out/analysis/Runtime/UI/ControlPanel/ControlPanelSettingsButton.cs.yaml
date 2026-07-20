@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanelSettingsButton.cs
+symbols:
+  - name: ControlPanelSettingsButton
+    kind: class
+    purpose: 設定ボタンクリック時に一時停止UIを非表示にし、設定UIを表示する
+    stateful: false
+    dependencies: [ScriptableButton, Engine, IUIManager, IPauseUI, ISettingsUI]
+    extension_points: [OnButtonClickメソッドのオーバーライド]
+notes: Engine.GetServiceOrErrによりIUIManagerの取得を試みるため、サービス登録漏れ時は実行時エラーとなる。?.演算子でUIのnull安全な表示/非表示制御を行っている。
+confidence: high

@@ -1,0 +1,21 @@
+file: Editor/Editors/Drawers/ResourceLoaderConfigurationDrawer.cs
+symbols:
+  - name: ResourceLoaderConfigurationDrawer
+    kind: class
+    purpose: ResourceLoaderConfigurationのInspector表示をカスタマイズし、プロバイダーリストの順序変更・追加・削除・選択状態を管理するPropertyDrawer
+    stateful: true
+    dependencies:
+      - UnityEditor.PropertyDrawer
+      - UnityEditor.SerializedProperty
+      - UnityEditorInternal.ReorderableList
+      - UnityEngine.GUIContent
+      - Naninovel.Engine
+      - Naninovel.ResourceLoaderConfiguration
+      - Naninovel.ResourceProviderConfiguration
+      - Naninovel.EditorResourceProvider
+    extension_points:
+      - OnGUI (virtualメソッドのオーバーライド)
+      - GetPropertyHeight (virtualメソッドのオーバーライド)
+      - クラス自体の継承によるカスタマイズ
+notes: DrawerState内部クラスでプロパティごとの状態をキャッシュし、PropertyDrawerのインスタンス共有問題に対応している。マルチセレクト時の配列サイズ変更は独自実装で回避している。
+confidence: high

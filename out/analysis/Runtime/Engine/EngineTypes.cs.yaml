@@ -1,0 +1,25 @@
+file: Runtime/Engine/EngineTypes.cs
+symbols:
+  - name: EngineTypes
+    kind: class
+    purpose: エンジンが使用する設定、コマンド、アクター、リソースプロバイダなどの型をシリアライズ・キャッシュ・解決するためのコンテナ
+    stateful: true
+    dependencies:
+      - Command
+      - Configuration
+      - IResourceProvider
+      - IActor
+      - CustomMetadata
+      - InitializeAtRuntimeAttribute
+      - Commands.Goto.DontResetAttribute
+      - ExpressionFunctionAttribute
+      - ConsoleCommandAttribute
+      - ManagedTextAttribute
+      - TypeResolver
+      - TypeCache
+      - Engine
+    extension_points:
+      - Command, Configuration, IResourceProvider, IActor, CustomMetadata などの基底型への派生
+      - InitializeAtRuntimeAttribute, DontResetAttribute, ExpressionFunctionAttribute, ConsoleCommandAttribute, ManagedTextAttribute などの属性付与
+    notes: TypeResolver によってドメインリロード時に解決され、TypeCache によってランタイムリソースとしてシリアライズ・キャッシュされる。GetOrConstruct メソッドで型名文字列から Type オブジェクトへの変換とキャッシュを行う。ビルド時にテスト用アセンブリの型が存在しない場合を考慮し null チェックが含まれる。
+    confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ChoiceHandler/ChoiceCallbackType.cs
+symbols:
+  - name: ChoiceCallbackType
+    kind: enum
+    purpose: Choiceのコールバック実行方法を定義する列挙体
+    stateful: false
+    dependencies: [Choice]
+    extension_points: []
+notes: 静的ディレクティブ、一時的なシナリオテキスト、ネストされた再生スポットの3つの実行モードを区別する単純な列挙体であり、外部からの差し替えや拡張機能は提供されていない。
+confidence: high

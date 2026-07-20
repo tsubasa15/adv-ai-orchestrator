@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/DisableAwaitInput.cs
+symbols:
+  - name: DisableAwaitInput
+    kind: class
+    purpose: テキスト表示完了後の入力待機（CTC）を無効化するコマンド
+    stateful: false
+    dependencies: [Command]
+    extension_points: []
+notes: 属性（Alias, InlineOnly, PlaybackGroup, Icon, Doc）によりエディタ統合と動作が定義されており、本体は空のクラス。[< skip!]のショートカットとして機能する。
+confidence: high

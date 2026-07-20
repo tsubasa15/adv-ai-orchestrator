@@ -1,0 +1,10 @@
+file: Runtime/Spawn/SpawnManagerExtensions.cs
+symbols:
+  - name: SpawnManagerExtensions
+    kind: class
+    purpose: ISpawnManager用の拡張メソッドを提供する
+    stateful: false
+    dependencies: [ISpawnManager, SpawnedObject, Error, ListPool<T>, IDisposable, List<T>]
+    extension_points: []
+notes: ListPoolとErrorは外部のユーティリティ型に依存している。拡張メソッドとして定義されており、ISpawnManagerの実装に依存して動作する。RentSpawnedはリストのリースと解放をIDisposableで管理している。
+confidence: high

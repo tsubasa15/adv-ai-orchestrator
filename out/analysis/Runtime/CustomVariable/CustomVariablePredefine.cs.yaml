@@ -1,0 +1,10 @@
+file: Runtime/CustomVariable/CustomVariablePredefine.cs
+symbols:
+  - name: CustomVariablePredefine
+    kind: struct
+    purpose: カスタムスクリプト変数の事前定義値を保持するシリアライズ可能な値型
+    stateful: false
+    dependencies: [System, UnityEngine, IEquatable<CustomVariablePredefine>]
+    extension_points: []
+notes: シリアライズ対応のためフィールドに[SerializeField]を付与し、プロパティから公開している。値型として等値比較とハッシュコードを明示的に実装している。
+confidence: high

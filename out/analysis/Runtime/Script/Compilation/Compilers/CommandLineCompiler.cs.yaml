@@ -1,0 +1,20 @@
+file: Runtime/Script/Compilation/Compilers/CommandLineCompiler.cs
+symbols:
+  - name: CommandLineCompiler
+    kind: class
+    purpose: Syntax.CommandLine構文をCommandLine実行コマンドオブジェクトにコンパイルする
+    stateful: false
+    dependencies:
+      - ScriptLineCompiler
+      - CommandCompiler
+      - ITextIdentifier
+      - IErrorHandler
+      - PlaybackSpot
+      - CommandLine
+      - Syntax.CommandLine
+    extension_points:
+      - CommandCompilerプロパティ（virtual）
+      - Compileメソッド（override）
+      - 基底クラスScriptLineCompilerのvirtual/protectedメンバー
+notes: コンストラクタ内でCommandCompilerを直接newしているため、外部依存の差し替えにはコンストラクタ引数またはプロパティ設定が必要。PlaybackSpot生成時にZ座標が固定0でハードコードされている。
+confidence: high

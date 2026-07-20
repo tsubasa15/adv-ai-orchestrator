@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/ICommandParameter.cs
+symbols:
+  - name: ICommandParameter
+    kind: interface
+    purpose: コマンドのパラメータを表すインターフェース。値の有無、動的評価の必要性、生スクリプト値および再生位置の管理、値の割り当て・解析を提供する。
+    stateful: false
+    dependencies: [RawValue, PlaybackSpot]
+    extension_points: [AssignRawメソッドによる値解析・割り当て処理のカスタム実装, ICommandParameterインターフェースの実装による独自パラメータ型の追加]
+notes: インターフェースのみ定義されており、具体的な状態保持や解析ロジックは実装クラスに委ねられている。RawValueおよびPlaybackSpotはnull許容型として定義され、未割り当て状態を表現する。
+confidence: high

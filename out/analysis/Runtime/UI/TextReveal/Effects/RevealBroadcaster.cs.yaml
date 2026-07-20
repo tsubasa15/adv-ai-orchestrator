@@ -1,0 +1,17 @@
+file: Runtime/UI/TextReveal/Effects/RevealBroadcaster.cs
+symbols:
+  - name: RevealBroadcaster
+    kind: class
+    purpose: テキスト露出中に埋め込みイベントタグ(<@...>)を検知し、イベントコールバックを発火またはコマンドとして実行する
+    stateful: true
+    dependencies:
+      - TextRevealEffect
+      - StringUnityEvent
+      - IScriptPlayer
+      - Engine
+      - ListPool
+    extension_points:
+      - Unity Inspector経由のonEvent(StringUnityEvent)およびplayCommand(bool)設定
+      - TextRevealEffectクラス継承による動作のカスタマイズ
+notes: ListPoolを使用してイベントボディのリストをヒープ割り当てなしで再利用。Info.OnChangeで露出位置を追跡し、LastRevealedCharIndexで重複実行を回避。ExecuteTransientCommandは非同期コマンド実行を想定。
+confidence: high

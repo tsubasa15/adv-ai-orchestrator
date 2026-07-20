@@ -1,0 +1,10 @@
+file: Runtime/Input/InputInterceptRequest.cs
+symbols:
+  - name: InputInterceptRequest
+    kind: struct
+    purpose: IInputHandle.InterceptNextに関連するデータを保持する不変の値オブジェクト
+    stateful: false
+    dependencies: ["CancellationTokenSource", "CancellationToken", "IInputHandle"]
+    extension_points: []
+notes: readonly structとして定義されており、フィールドもreadonlyのためイミュータブル。CTSは入力開始時にキャンセルされ、HandlerTokenはハンドラ側のキャンセル状態を判定するために使用される。
+confidence: high

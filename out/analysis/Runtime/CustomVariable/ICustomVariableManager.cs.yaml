@@ -1,0 +1,19 @@
+file: Runtime/CustomVariable/ICustomVariableManager.cs
+symbols:
+  - name: ICustomVariableManager
+    kind: interface
+    purpose: カスタムスクリプト変数の作成・取得・更新・リセットを管理する
+    stateful: false
+    dependencies:
+      - IEngineService<CustomVariablesConfiguration>
+      - CustomVariableUpdatedArgs
+      - CustomVariable
+      - CustomVariableValue
+      - CustomVariableScope
+    extension_points:
+      - IEngineService<CustomVariablesConfiguration>経由のエンジンサービス統合
+      - OnVariableUpdatedイベントによる変数変更通知の購読
+      - Variablesプロパティによる変数一覧の参照
+      - SetVariableValue/ResetVariable/ResetAllVariablesメソッドによる変数操作ロジックの実装
+notes: 変数名は大文字小文字を区別しない。SetVariableValueは存在しない変数名で呼ぶと自動生成され、Compiler.GlobalVariablePrefixで始まる場合はグローバルスコープになる。ResetAllVariablesはスコープを指定して範囲を限定可能。
+confidence: high

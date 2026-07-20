@@ -1,0 +1,21 @@
+file: Runtime/Actor/Common/ChoiceHandler/ChoiceHandlersConfiguration.cs
+symbols:
+  - name: ChoiceHandlersConfiguration
+    kind: class
+    purpose: 選択肢ハンドラーのメタデータとリソースローダー設定を管理するプロジェクト設定用構成クラス
+    stateful: true
+    dependencies:
+      - ActorManagerConfiguration<ChoiceHandlerMetadata>
+      - ChoiceHandlerMetadata
+      - ResourceLoaderConfiguration
+      - UIChoiceHandler
+      - ActorPose<TState>
+    extension_points:
+      - DefaultActorMetadata プロパティのオーバーライド
+      - ActorMetadataMap プロパティのオーバーライド
+      - GetSharedPose<TState> メソッドのオーバーライド
+      - Metadata ディクショナリによるカスタムハンドラーIDとメタデータの登録
+      - ChoiceButtonLoader によるカスタムボタンのリソースローダー設定
+      - DefaultHandlerId によるデフォルトハンドラーIDの変更
+notes: コンストラクタでAutoShowOnModifyがfalseに固定されている。ビルトインハンドラーのメタデータはCreateBuiltinMetaでUIChoiceHandlerの実装型を指定して生成される。
+confidence: high

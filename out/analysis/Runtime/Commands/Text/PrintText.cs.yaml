@@ -1,0 +1,28 @@
+file: Runtime/Commands/Text/PrintText.cs
+symbols:
+  - name: PrintText
+    kind: class
+    purpose: テキストメッセージをテキストプリンターアクターを使用して表示・再生するコマンド
+    stateful: true
+    dependencies:
+      - PrinterCommand
+      - ITextPrinterActor
+      - TextPrinterMetadata
+      - IScriptPlayer
+      - IAudioManager
+      - ITextLocalizer
+      - IStateManager
+      - IUIManager
+      - IBacklogUI
+      - CharacterMetadata
+      - Engine
+      - ExecutionContext
+      - AutoVoiceResolver
+      - Printers
+      - Characters
+      - Audio
+      - Configuration
+    extension_points:
+      - 仮想メソッド: Print, ShouldResetText, ResetText, BuildAutoVoicePath, ShowPrinter, SetDefaultPrinter, ShouldPlayAutoVoice, PlayAutoVoice, ShouldWaitForInput, ShouldAllowRollbackWhenInputNotAwaited, WaitInput, AddBacklog, WaitAutoVoice, WaitAutoPlayDelay, WaitSkipDelay, IsPlayingAutoVoice, GetAssignedAuthorId
+      - オーバーライド可能プロパティ: AssignedPrinterId, AssignedAuthorId, AssignedRevealSpeed, AutoVoicePath, Player, Audio, Localizer, AuthorMeta
+      - 設定拡張: Printers.Configuration, Characters.Configuration, Audio.Configuration, Configuration (AutoReset, AutoDefault, AutoWait, BaseAuto

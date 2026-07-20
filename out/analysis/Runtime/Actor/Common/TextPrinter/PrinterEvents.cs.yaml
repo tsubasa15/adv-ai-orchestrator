@@ -1,0 +1,20 @@
+file: Runtime/Actor/Common/TextPrinter/PrinterEvents.cs
+symbols:
+  - name: PrinterEvents
+    kind: class
+    purpose: ITextPrinterManagerのAPIとイベントをUnityEvent経由でインスペクタやビジュアルスクリプティングにルーティングする
+    stateful: true
+    dependencies:
+      - ITextPrinterManager
+      - Engine
+      - PrintMessageArgs
+      - UnityEvents
+      - BoolUnityEvent
+      - StringUnityEvent
+    extension_points:
+      - HandlePrintStarted (virtual): 印刷開始イベントのフィルタリングと発火をオーバーライド可能
+      - HandlePrintFinished (virtual): 印刷完了イベントのフィルタリングと発火をオーバーライド可能
+      - PrinterId: インスペクタからプリンターアクターIDを設定可能
+      - ServiceAvailable, PrintStarted, PrintFinished: UnityEventフィールドとしてインスペクタからイベントを登録可能
+notes: Engine.TryGetServiceによるサービス取得とデフォルトプリンターIDのフォールバック処理を行う。RentActorsを用いたリソース管理を採用。ベースクラスはコード上UnityEventsと定義されている。
+confidence: high

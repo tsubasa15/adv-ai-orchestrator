@@ -1,0 +1,19 @@
+file: Runtime/Commands/Branching/ModifyChoiceHandler.cs
+symbols:
+  - name: ModifyChoiceHandler
+    kind: class
+    purpose: 選択ハンドラ（Choice Handler）の設定を変更するコマンド
+    stateful: false
+    dependencies:
+      - ModifyActor
+      - IChoiceHandlerActor
+      - IChoiceHandlerManager
+      - ChoiceHandlersConfiguration
+      - StringParameter
+      - BooleanParameter
+      - ExecutionContext
+    extension_points:
+      - ModifyActor基底クラスのModify, AssignedId, AllowPreloadメソッドのオーバーライド
+      - ActorContext属性による設定ファイル（DefaultPathPrefix）との連携
+notes: HandlerIdが未指定または静的な場合のみプリロードを許可する。MakeDefaultがtrueの場合、ActorManager.DefaultHandlerIdを更新してデフォルトハンドラを変更する。非同期ベース処理を呼び出した後、条件分岐でデフォルト設定を適用する。
+confidence: high

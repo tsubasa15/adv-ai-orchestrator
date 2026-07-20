@@ -1,0 +1,10 @@
+file: Runtime/Input/InputEvents.cs
+symbols:
+  - name: InputEvents
+    kind: class
+    purpose: IInputManagerのAPIとイベントをUnityEvent経由で外部公開するコンポーネント
+    stateful: true
+    dependencies: [IInputManager, Engine, UnityEvents, InputMode, BoolUnityEvent, IntUnityEvent]
+    extension_points: [HandleInputModeChanged (virtual), 公開UnityEventフィールドへの外部購読]
+notes: HandleEngineInitializedでIInputManagerのイベントを購読するが、HandleEngineDestroyedでは明示的な解除処理が実装されていない。ベースクラス名がUnityEventsとなっている。
+confidence: high

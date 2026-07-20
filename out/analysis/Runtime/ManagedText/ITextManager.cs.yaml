@@ -1,0 +1,10 @@
+file: Runtime/ManagedText/ITextManager.cs
+symbols:
+  - name: ITextManager
+    kind: interface
+    purpose: ManagedTextレコードの提供とManagedTextAttribute属性付きフィールドの管理
+    stateful: false
+    dependencies: [IEngineService<ManagedTextConfiguration>, IResourceLoader, ManagedTextDocument]
+    extension_points: [IEngineService<ManagedTextConfiguration>によるエンジンサービス統合, DocumentLoaderプロパティによるリソースローダーの注入, GetDocumentメソッドによるドキュメント取得ロジックの実装]
+notes: XMLドキュメントコメントでManagedTextAttributeの管理が言及されているが、インターフェース本体には該当メソッドが含まれていない。実装側で属性スキャンやフィールド操作を行う必要がある。また、DocumentLoader経由でドキュメントをプリロードする必要がある。
+confidence: high

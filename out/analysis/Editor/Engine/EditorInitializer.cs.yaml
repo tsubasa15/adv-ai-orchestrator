@@ -1,0 +1,10 @@
+file: Editor/Engine/EditorInitializer.cs
+symbols:
+  - name: EditorInitializer
+    kind: class
+    purpose: エディタ環境におけるNaninovelエンジンのコアマネージャーとサービス初期化を実行する
+    stateful: false
+    dependencies: [Engine, ProjectConfigurationProvider, IEngineService, ResourceProviderManager, LocalizationManager, CommunityLocalization, ScriptManager, TextManager, CustomVariableManager, TextLocalizer, EditorBehaviour, UnityTime]
+    extension_points: [IEngineServiceインターフェースによるサービスリストの差し替え, ProjectConfigurationProvider.GetConfiguration<T>()による各設定クラスの外部定義, Engine.Initialize()への構成オブジェクト渡却による初期化パラメータのカスタマイズ]
+notes: Engine.Initializedによるガード節で二重初期化を防止。ローカルスコープでマネージャーを生成しIEngineServiceリストに集約後、Engine.Initializeに渡す構成。
+confidence: high

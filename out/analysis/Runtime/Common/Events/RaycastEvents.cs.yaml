@@ -1,0 +1,19 @@
+file: Runtime/Common/Events/RaycastEvents.cs
+symbols:
+  - name: RaycastEvents
+    kind: class
+    purpose: 指定位置からのレイキャスト実行とトリガーコライダーの進入/退出イベントをUnityEventで通知する
+    stateful: true
+    dependencies:
+      - UnityEngine.EventSystems.BaseRaycaster
+      - UnityEngine.EventSystems.PointerEventData
+      - UnityEngine.EventSystems.EventSystem
+      - UnityEngine.Physics
+      - Naninovel.TriggerEvents
+      - UnityEngine.Events.UnityEvent
+    extension_points:
+      - Raycasterフィールド（外部からRaycasterコンポーネントを割り当て可能）
+      - Position/Distanceフィールド（レイキャスト位置と距離をInspectorから設定可能）
+      - RaycastTriggerEntered/RaycastTriggerExited（外部からUnityEventを購読可能）
+notes: Updateループ内で毎フレームレイキャストを実行するため、パフォーマンスに注意が必要。PHYSICS_AVAILABLEマクロによりPhysics.OverlapSphereNonAllocが使用される。TriggerEventsコンポーネントがアタッチされたコライダーのみを処理対象とする。
+confidence: high

@@ -1,0 +1,32 @@
+file: Runtime/UI/SceneTransition/SceneTransitionUI.cs
+symbols:
+  - name: SceneTransitionUI
+    kind: class
+    purpose: ゲームカメラのキャプチャとTransitionalMaterialを用いたシーン遷移エフェクトの制御
+    stateful: true
+    dependencies:
+      - CustomUI
+      - ISceneTransitionUI
+      - ICameraManager
+      - TransitionalMaterial
+      - RenderUtils
+      - Tweener<FloatTween>
+      - FloatTween
+      - Transition
+      - Tween
+      - Engine
+      - ObjectUtils
+      - RawImage
+      - Camera
+      - RenderTexture
+    extension_points:
+      - Camera プロパティ (virtual)
+      - Image プロパティ (virtual)
+      - Material プロパティ (virtual)
+      - SourceTexture / TargetTexture プロパティ (virtual)
+      - CaptureScene() メソッド (virtual)
+      - Transition() メソッド (virtual)
+      - ISceneTransitionUI インターフェース実装による差し替え
+      - CustomUI 継承による拡張
+notes: 一時RenderTextureの貸出/解放を適切に管理しており、OnDestroyで解放漏れを防ぐ処理が実装されている。Tweenerを用いた非同期のトランジション進行制御が中心。
+confidence: high

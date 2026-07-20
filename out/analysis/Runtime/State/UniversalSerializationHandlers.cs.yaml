@@ -1,0 +1,22 @@
+file: Runtime/State/UniversalSerializationHandlers.cs
+symbols:
+  - name: UniversalGameStateSerializer
+    kind: class
+    purpose: プラットフォームに応じたゲーム状態のシリアライズと保存管理
+    stateful: true
+    dependencies: [StateConfiguration, IOGameStateSlotManager, PlayerPrefsGameStateSlotManager]
+    extension_points: [IO_SERIALIZER_SUPPORTED プリプロセッサによる継承先切替, StateConfiguration による設定注入]
+  - name: UniversalGlobalStateSerializer
+    kind: class
+    purpose: プラットフォームに応じたグローバル状態のシリアライズと保存管理
+    stateful: true
+    dependencies: [StateConfiguration, IOGlobalStateSlotManager, PlayerPrefsGlobalStateSlotManager]
+    extension_points: [IO_SERIALIZER_SUPPORTED プリプロセッサによる継承先切替, StateConfiguration による設定注入]
+  - name: UniversalSettingsStateSerializer
+    kind: class
+    purpose: プラットフォームに応じた設定状態のシリアライズと保存管理
+    stateful: true
+    dependencies: [StateConfiguration, IOSettingsSlotManager, PlayerPrefsSettingsSlotManager]
+    extension_points: [IO_SERIALIZER_SUPPORTED プリプロセッサによる継承先切替, StateConfiguration による設定注入]
+notes: 対象プラットフォーム（Switch/PS4/PS5/XboxOne/GameCore）以外では IO シリアライザを使用し、それらでは PlayerPrefs にフォールバックする。コンストラクタ引数で StateConfiguration と保存フォルダパスを受け取り基底クラスへ渡すのみで、独自ロジックは実装されていない。
+confidence: high

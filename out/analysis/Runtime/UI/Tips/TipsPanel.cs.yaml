@@ -1,0 +1,14 @@
+file: Runtime/UI/Tips/TipsPanel.cs
+symbols:
+  - name: TipsPanel
+    kind: class
+    purpose: Tips一覧の表示・選択・状態管理を行うUIパネル
+    stateful: true
+    dependencies: [CustomUI, ITipsUI, TipsListItem, IUnlockableManager, ILocalizationManager, ITextManager, IStateManager, ManagedTextRecord, ScrollRect, StringUnityEvent]
+    extension_points:
+      - virtualプロパティ (UnlockableIdPrefix, ItemsContainer, ItemPrefab, SeparatorLiteral, SelectedPrefix, ListItems, SelectedItemId)
+      - virtualメソッド (SelectTipRecord, FillListItems, FillListItem, SelectItem, HandleLocaleChanged, HandleNavigationInput, 各Setメソッド, 検索/移動メソッド)
+      - Serializedフィールドによるインスペクタ設定 (prefix, separator, events)
+      - ITipsUIインターフェースの実装
+notes: ManagedTextのレコード値を^区切りでタイトル/カテゴリ/説明文にパースする。選択済み状態はIUnlockableManagerの接頭辞付きIDで管理。ロケール変更時にリストを全破棄して再構築する。ChangeVisibilityで非表示時にIStateManager.SaveGlobalを呼び出す。
+confidence: high

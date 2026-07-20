@@ -1,0 +1,10 @@
+file: Runtime/UI/ContinueInput/IContinueInputUI.cs
+symbols:
+  - name: IContinueInputUI
+    kind: interface
+    purpose: continue inputトリガーを有効化するためのUIインターフェース
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: [IManagedUIを継承した実装クラスへの差し替え]
+notes: 具体的な実装や状態を保持しないマーカーインターフェースであり、NaninovelのUI管理システムに準拠したcontinue input機能のUIコンポーネントを定義する。
+confidence: high

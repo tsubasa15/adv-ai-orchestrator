@@ -1,0 +1,10 @@
+file: Runtime/UI/CGGallery/CGGalleryGrid.cs
+symbols:
+  - name: CGGalleryGrid
+    kind: class
+    purpose: CGギャラリーのグリッド表示を管理し、スロットの初期化とデータバインディングを処理する
+    stateful: true
+    dependencies: [ScriptableGrid<CGGalleryGridSlot>, CGGalleryGridSlot, CGViewerPanel, CGSlotData, Awaitable]
+    extension_points: [InitializeSlot(CGGalleryGridSlot)メソッドのオーバーライド, BindSlot(CGGalleryGridSlot, int)メソッドのオーバーライド, SlotDataプロパティの保護仮想アクセス, Initialize(int)メソッドの保護定義]
+    notes: ScriptableGridのジェネリック派生クラスとして実装。InitializeSlotとBindSlotでスロットの表示状態とデータ連携を制御。viewerPanel.Showをスロットの初期化時に渡すことで、スロットクリック時のCG表示を委譲。
+confidence: high

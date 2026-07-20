@@ -1,0 +1,10 @@
+file: Runtime/Engine/TransientRootResolver.cs
+symbols:
+  - name: TransientRootResolver
+    kind: class
+    purpose: エディタ環境でのみ利用可能な一時データディレクトリのパス解決を行う静的ヘルパークラス
+    stateful: false
+    dependencies: ["System.Func<string>", "UnityEngine.Application", "Naninovel.Error"]
+    extension_points: ["Resolver プロパティへの Func<string> デリゲート代入によるパス解決ロジックの差し替え"]
+notes: Resolve() はビルド環境（エディタ以外）で実行すると例外をスローするためランタイムでの使用は想定されていない。Resolver が未設定の場合も例外をスローする。
+confidence: high

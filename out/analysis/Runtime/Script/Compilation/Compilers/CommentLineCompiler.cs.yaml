@@ -1,0 +1,14 @@
+file: Runtime/Script/Compilation/Compilers/CommentLineCompiler.cs
+symbols:
+  - name: CommentLineCompiler
+    kind: class
+    purpose: CommentLine構文をCommentLine実行時オブジェクトにコンパイルする
+    stateful: false
+    dependencies:
+      - ScriptLineCompiler<CommentLine, Syntax.CommentLine>
+      - CommentLine
+      - Syntax.CommentLine
+    extension_points:
+      - protected override Compileメソッド
+notes: LineIndexとLineHashは基底クラスから継承されたプロパティを使用。Syntax.CommentLineからTextとIndentを取得してCommentLineのコンストラクタに渡す。
+confidence: high

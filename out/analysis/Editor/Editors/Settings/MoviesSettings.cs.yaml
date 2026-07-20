@@ -1,0 +1,21 @@
+file: Editor/Editors/Settings/MoviesSettings.cs
+symbols:
+  - name: MoviesSettings
+    kind: class
+    purpose: エディタ上で映画（VideoClip）リソースの設定と管理を行うための設定エディタクラス
+    stateful: false
+    dependencies:
+      - ResourcefulSettings<MoviesConfiguration>
+      - MoviesConfiguration
+      - UnityEngine.Video.VideoClip
+      - SerializedProperty
+      - Configuration
+      - MenuPath
+    extension_points:
+      - HelpUri プロパティのオーバーライド
+      - ResourcesTypeConstraint プロパティのオーバーライド
+      - ResourcesPrefix プロパティのオーバーライド
+      - ResourcesSelectionTooltip プロパティのオーバーライド
+      - OverrideConfigurationDrawers メソッドのオーバーライド（カスタムプロパティドローアの追加）
+notes: Configuration オブジェクトを参照してリソースプレフィックスやIntroMovieNameの表示条件を制御している。Unity EditorのMenuItem属性によりエディタメニューから直接リソースウィンドウを開く機能を提供する。
+confidence: high

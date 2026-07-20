@@ -1,0 +1,14 @@
+file: Runtime/Script/Compilation/Compilers/LabelLineCompiler.cs
+symbols:
+  - name: LabelLineCompiler
+    kind: class
+    purpose: ラベル行の構文解析結果を実行時データに変換するコンパイラ
+    stateful: false
+    dependencies:
+      - ScriptLineCompiler<LabelLine, Syntax.LabelLine>
+      - LabelLine
+      - Syntax.LabelLine
+    extension_points:
+      - protected override Compile メソッド
+notes: 親クラスから継承した LineIndex と LineHash を使用して LabelLine インスタンスを生成するのみ。状態を保持しないステートレスなコンパイラ。
+confidence: high

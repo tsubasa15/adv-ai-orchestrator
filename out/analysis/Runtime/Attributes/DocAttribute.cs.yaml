@@ -1,0 +1,16 @@
+file: Runtime/Attributes/DocAttribute.cs
+symbols:
+  - name: DocAttribute
+    kind: class
+    purpose: エディタ向けメタデータ（コマンドや式関数）のドキュメント解決用属性
+    stateful: false
+    dependencies: [System, System.Diagnostics]
+    extension_points: []
+  - name: SharedDocs
+    kind: class
+    purpose: コマンドパラメータ用の共通ドキュメント定数を提供する静的クラス
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: DocAttributeは[Conditional("UNITY_EDITOR")]によりエディタビルド時のみ有効化され、ランタイムには含まれない。SharedDocsは再利用可能なドキュメント文字列定数を保持する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/Tips/TipsListItem.cs
+symbols:
+  - name: TipsListItem
+    kind: class
+    purpose: Tipsリストの個々項目を表すUIコンポーネント。状態管理、ラベルフォーマット、ボタン操作を処理する
+    stateful: true
+    dependencies: [UnityEngine.UI.Button, UnityEngine.GameObject, Naninovel.Engine, Naninovel.Awaitable, UnityEngine.Events.UnityEvent<string>]
+    extension_points: [virtual UnlockableId, virtual Number, virtual Button, virtual SelectedIndicator, virtual SetSelected, virtual SetUnlocked, virtual Awake, virtual OnEnable, virtual OnDisable, virtual SetLabel, virtual HandleButtonClicked, virtual BuildLabel, シリアライズ済みテンプレートフィールド(template, normalTemplate, selectedTemplate, unseenTemplate, lockedTitle)]
+notes: Engine.Instantiateでインスタンス化され、Naninovelのオブジェクト管理システムと連携する。ラベルは{N},{T},{I}プレースホルダーを用いた文字列置換で動的生成され、選択/ロック/未確認の状態に応じて表示スタイルが切り替わる。AwakeでButtonの存在をAssertRequiredObjectsで検証し、OnEnable/OnDisableでリスナーの登録/解除を行う。
+confidence: high

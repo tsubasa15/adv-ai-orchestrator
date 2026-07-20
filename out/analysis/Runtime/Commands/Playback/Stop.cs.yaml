@@ -1,0 +1,17 @@
+file: Runtime/Commands/Playback/Stop.cs
+symbols:
+  - name: Stop
+    kind: class
+    purpose: シナリオスクリプトの再生を停止する（非同期トラックの指定・破棄も可能）
+    stateful: false
+    dependencies:
+      - Command
+      - StringParameter
+      - Awaitable
+      - ExecutionContext
+      - Engine
+      - IScriptPlayer
+    extension_points:
+      - protected virtual void DisposeAsyncTrack(string trackId)
+notes: TrackIdが指定されるとIScriptPlayerから該当トラックを取得して停止・削除し、未指定の場合はExecutionContextのメイントラックを停止する。Executeは同期的に完了しAsync.Completedを返す。
+confidence: high

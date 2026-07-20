@@ -1,0 +1,21 @@
+file: Runtime/Commands/Actors/ArrangeCharacters.cs
+symbols:
+  - name: ArrangeCharacters
+    kind: class
+    purpose: キャラクターのX軸位置を指定または自動配置し、Z軸順序を調整するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - ICharacterManager
+      - Engine
+      - CameraConfiguration
+      - ActorManagerConfiguration
+      - Awaitable
+      - ExecutionContext
+      - Tween
+      - NamedDecimalListParameter
+    extension_points:
+      - Characters プロパティ (protected virtual)
+      - Arrange メソッド (protected virtual)
+notes: 位置パラメータ未指定時は自動配置、指定時は個別のX軸移動とZ軸ソートを実行。Tweenアニメーションで滑らかに移動し、宣言順にZ軸を調整する。
+confidence: high

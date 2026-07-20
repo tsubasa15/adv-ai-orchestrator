@@ -1,0 +1,10 @@
+file: Runtime/UI/SaveLoad/ISaveLoadUI.cs
+symbols:
+  - name: ISaveLoadUI
+    kind: interface
+    purpose: GameStateMapスロットの表示・操作を定義するUIインターフェース
+    stateful: false
+    dependencies: [IManagedUI, GameStateMap]
+    extension_points: [ShowLoadメソッドの実装, ShowSaveメソッドの実装, IManagedUIインターフェースの継承]
+notes: 実装クラスはIManagedUIの契約を継承する必要がある。メソッドはUIの表示モード（ロード/セーブ）を切り替える役割を持つ。
+confidence: high

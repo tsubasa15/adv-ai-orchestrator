@@ -1,0 +1,22 @@
+file: Runtime/Actor/Spine/SpineBackground.cs
+symbols:
+  - name: SpineBackground
+    kind: class
+    purpose: SpineControllerを使用して背景を管理・表示するアクター
+    stateful: true
+    dependencies:
+      - SpineController
+      - BackgroundMetadata
+      - IBackgroundActor
+      - SpineActor<T>
+      - BackgroundMatcher
+      - EmbeddedAppearanceLoader<T>
+      - Awaitable
+      - GameObject
+    extension_points:
+      - Initialize (virtual/override)
+      - Dispose (virtual/override)
+      - ActorResources属性によるリソース設定
+      - IBackgroundActorインターフェース実装
+notes: NANINOVEL_ENABLE_SPINEマクロで条件コンパイルされる。InitializeでBackgroundMatcherを生成し、Disposeで停止させる。基底クラスのInitializeとDisposeを呼び出す。
+confidence: high

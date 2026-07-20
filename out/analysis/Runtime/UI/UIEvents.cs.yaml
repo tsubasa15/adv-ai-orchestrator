@@ -1,0 +1,18 @@
+file: Runtime/UI/UIEvents.cs
+symbols:
+  - name: UIEvents
+    kind: class
+    purpose: IUIManagerのAPIをUnityEventにルーティングし、UIの状態変化や操作をUnityインスペクタから実行・購読可能にするブリッジコンポーネント
+    stateful: true
+    dependencies:
+      - UnityEngine.Events.UnityEvent
+      - Naninovel.Engine
+      - Naninovel.UI.IUIManager
+      - Naninovel.UI.IUI
+      - Naninovel.Configuration.UIConfiguration
+    extension_points:
+      - HandleVisibilityChanged(bool visible)メソッド（virtual）
+      - UnityEventフィールド群（インスペクタ経由でリスナー登録・設定可能）
+      - UINameフィールド（インスペクタ経由で対象UI名を設定可能）
+notes: Engineの初期化/破棄ライフサイクルに合わせてIUIManagerおよび対象UIのイベントを購読・解除する。SafeInvokeは拡張メソッドとして定義されていると推測される。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Video/VideoCharacter.cs
+symbols:
+  - name: VideoCharacter
+    kind: class
+    purpose: VideoClipを用いてキャラクターを表現するICharacterActorの実装
+    stateful: true
+    dependencies: [ICharacterActor, VideoActor<CharacterMetadata>, CharacterMetadata, VideoClip, CharacterLookDirection, TransitionalRenderer, Configuration, AudioConfiguration, StandaloneAppearanceLoader<VideoClip>, Awaitable, Tween, AsyncToken]
+    extension_points: [MixerGroupプロパティのオーバーライド, OnLookDirectionChangedイベントの購読, ICharacterActorインターフェースの実装, VideoActor<CharacterMetadata>ベースクラスの利用]
+    notes: TransitionalRendererを介して視線方向の制御とアニメーションを行う。AudioConfigurationから音声ミキサーグループを取得する。
+    confidence: high

@@ -1,0 +1,22 @@
+file: Runtime/State/TransientSerializationHandlers.cs
+symbols:
+  - name: TransientGameStateSerializer
+    kind: class
+    purpose: ゲーム状態のトランジェントセーブデータを管理・シリアライズする
+    stateful: true
+    dependencies: [TransientSaveSlotManager<T>, GameStateMap, StateConfiguration]
+    extension_points: []
+  - name: TransientGlobalStateSerializer
+    kind: class
+    purpose: グローバル状態のトランジェントセーブデータを管理・シリアライズする
+    stateful: true
+    dependencies: [TransientSaveSlotManager<T>, GlobalStateMap, StateConfiguration]
+    extension_points: []
+  - name: TransientSettingsStateSerializer
+    kind: class
+    purpose: 設定状態のトランジェントセーブデータを管理・シリアライズする
+    stateful: true
+    dependencies: [TransientSaveSlotManager<T>, SettingsStateMap, StateConfiguration]
+    extension_points: []
+notes: 明示的なvirtualメソッド、インターフェース、または設定による拡張ポイントは定義されていない。外部からの機能拡張は親クラスTransientSaveSlotManager<T>の継承による。
+confidence: high

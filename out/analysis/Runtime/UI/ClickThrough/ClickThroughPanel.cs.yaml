@@ -1,0 +1,21 @@
+file: Runtime/UI/ClickThrough/ClickThroughPanel.cs
+symbols:
+  - name: ClickThroughPanel
+    kind: class
+    purpose: クリック操作を受け取り、登録されたコールバックを実行し、オプションで自身を非表示にする透過UIパネル
+    stateful: true
+    dependencies:
+      - CustomUI
+      - IClickThroughPanel
+      - IPointerClickHandler
+      - IInputManager
+      - Engine
+      - PointerEventData
+      - Action
+    extension_points:
+      - Show: virtualメソッドとして公開され、表示ロジックとミュート設定をカスタマイズ可能
+      - OnPointerClick: virtualメソッドとして公開され、クリック時の動作を拡張可能
+      - Hide: overrideメソッドで親クラスの非表示処理をフック
+      - Awake: overrideメソッドでIInputManagerの初期化をフック
+notes: ShowメソッドはAwake後に呼び出す前提でIInputManagerを使用するため、インスタンス生成直後の呼び出しはNullReferenceExceptionを引き起こす可能性がある。hideOnClickとonClickはインスタンス状態として保持され、Hide時にonClickはnullにリセットされる。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/ManagedText/ManagedTextAttribute.cs
+symbols:
+  - name: ManagedTextAttribute
+    kind: class
+    purpose: 静的文字列フィールドに適用し、ITextManagerによって管理テキストから値を自動割り当てするための属性
+    stateful: false
+    dependencies: [ITextManager, ManagedTextPaths, Attribute]
+    extension_points: []
+notes: 属性はフィールドのみ対象。デフォルト引数でManagedTextPaths.Defaultを使用。ITextManagerがフィールドに値を注入する仕組みを定義するメタデータ用クラス。
+confidence: high

@@ -1,0 +1,25 @@
+file: Runtime/Commands/Visuals/DestroySpawned.cs
+symbols:
+  - name: DestroySpawned
+    kind: class
+    purpose: [@spawn]で生成されたオブジェクトを破棄するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - ISpawnManager
+      - SpawnedObject
+      - StringParameter
+      - StringListParameter
+      - BooleanParameter
+      - ExecutionContext
+      - Awaitable
+      - ObjectUtils
+      - Engine
+    extension_points:
+      - IParameterized: 破棄前にパラメータを受け取るためのインターフェース
+      - IAwaitable: 非同期での破棄処理を制御するためのインターフェース
+      - virtual ISpawnManager Spawns: 内部のスポーンマネージャーへのアクセスをオーバーライド可能
+      - virtual Awaitable AwaitDestroy: 破棄処理の待機ロジックをカスタマイズ可能
+      - virtual IReadOnlyList<string> ResolveParameters: パラメータ解決ロジックをカスタマイズ可能
+notes: 生成済みオブジェクトが見つからない場合は警告を出力し即時完了する。IAwaitableを実装している場合、Waitパラメータに応じて非同期処理の完了を待機してからGameObjectを破棄する。
+confidence: high

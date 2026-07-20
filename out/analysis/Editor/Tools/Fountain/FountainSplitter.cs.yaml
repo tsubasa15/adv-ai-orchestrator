@@ -1,0 +1,16 @@
+file: Editor/Tools/Fountain/FountainSplitter.cs
+symbols:
+  - name: FountainSplitter
+    kind: class
+    purpose: Fountain形式のテキストを階層構造のセクションに分割する
+    stateful: true
+    dependencies: [System.IO.Path, System.Text.StringBuilder, System.Collections.Generic.List<T>, System.Collections.Generic.Stack<T>, System.Linq.Enumerable]
+    extension_points: []
+  - name: Section
+    kind: class
+    purpose: 分割されたセクションのパスとテキスト内容を保持するデータ構造
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 外部の拡張メソッド(IterateLines, TrimFull, StartsWithOrdinal)に依存している。セクションのネスト階層をStackで管理し、Split実行前にResetで内部状態を破棄する。
+confidence: high

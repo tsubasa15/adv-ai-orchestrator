@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/ScriptTextMap.cs
+symbols:
+  - name: ScriptTextMap
+    kind: class
+    purpose: スクリプトアセットのテキスト識別子と対応するテキスト文字列のマッピングを保持するシリアライズ可能なデータモデル
+    stateful: true
+    dependencies: [System.Collections.Generic.IReadOnlyDictionary, Naninovel.SerializableMap, Naninovel.ScriptTextIdentifier, Naninovel.Script]
+    extension_points: []
+notes: 内部にUnityのシリアライズ対応ラッパークラス(SerializableTextMap)を保持。GetTextOrNullメソッドで識別子に参照プレフィックスが含まれる場合の自動除去と辞書検索を行う。virtual/abstract/インターフェースによる拡張ポイントは定義されていない。
+confidence: high

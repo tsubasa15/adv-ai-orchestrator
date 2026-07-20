@@ -1,0 +1,27 @@
+file: Editor/Tools/Spreadsheet/Processor/ScriptExporter.cs
+symbols:
+  - name: ScriptExporter
+    kind: class
+    purpose: スクリプトファイルを解析し、キー・注釈・原文・各ローカライズ言語のテキストを列として持つスプレッドシート（CSV）形式で出力する
+    stateful: true
+    dependencies:
+      - Script
+      - ManagedTextDocument
+      - ManagedTextRecord
+      - Sheet
+      - SheetColumn
+      - SheetWriter
+      - MultilineManagedTextParser
+      - ScriptLocalizer
+      - Configuration
+      - Compiler
+      - Engine
+      - AssetDatabase
+      - PathUtils
+    extension_points:
+      - 全プロパティ（ScriptFolder, L10nFolder, OutputFolder, SourceLocale, Annotate, TextParser, Columns, KeyToIndex, Cells, SheetWriter）がprotected virtual
+      - Exportメソッドがpublic virtual
+      - Reset, LoadScript, CreateDocument, BuildSheet, WriteSheet, 各列追加メソッド, AssignCell, TryLoadL10nDocument, GetAnnotation, GetLocalizedTextがすべてprotected virtual
+      - LocalizationConfigurationによるレコード区切り文字などの動作設定の読み取り
+notes: Export実行時にReset()で内部状態（Columns, KeyToIndex, Cells）を明示的にクリアする必要がある。注釈と原文の抽出はManagedTextRecord.Comment内の改行位置に依存しており、コメント形式が変更されると解析が破綻する可能性がある。
+confidence: high

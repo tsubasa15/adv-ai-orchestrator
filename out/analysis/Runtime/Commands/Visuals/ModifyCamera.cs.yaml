@@ -1,0 +1,30 @@
+file: Runtime/Commands/Visuals/ModifyCamera.cs
+symbols:
+  - name: ModifyCamera
+    kind: class
+    purpose: メインカメラの位置オフセット、回転、ズーム、投影モードの変更およびカメラオブジェクトにアタッチされたコンポーネントの切り替え・有効化を行うコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - ICameraManager
+      - Tween
+      - Async
+      - ParseUtils
+      - ArrayUtils
+      - SharedDocs
+      - EasingType
+      - ExecutionContext
+      - DecimalListParameter
+      - DecimalParameter
+      - BooleanParameter
+      - StringListParameter
+      - NamedBooleanListParameter
+      - StringParameter
+    extension_points:
+      - virtual async Awaitable Modify(ExecutionContext ctx) メソッドによる実行ロジックのオーバーライド
+      - protected virtual List<MonoBehaviour> ComponentsCache プロパティによるコンポーネントキャッシュの差し替え
+      - EasingTypeName パラメータによるイージングタイプの外部指定
+      - Duration パラメータによるアニメーション時間の外部指定（未指定時は ICameraManager.Configuration.DefaultDuration を使用）
+      - Orthographic パラメータによる投影モードの外部指定
+notes: コンポーネントの検索・操作には ComponentsCache を再利用し GC アロケーションを抑制している。Roll パラメータは Rotation が指定されている場合無視される。Zoom の値が 0.0〜1.0 の範囲外の場合、警告ログを出力するが実行は継続する。toggle および set パラメータはカメラの GameObject にアタッチされた MonoBehaviour コンポーネントを型名で操作する。Async.Rent を使用してタスクリストをプールし、Async.All で並列実行・待機する。
+confidence: high

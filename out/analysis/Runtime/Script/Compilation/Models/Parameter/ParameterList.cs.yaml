@@ -1,0 +1,17 @@
+file: Runtime/Script/Compilation/Models/Parameter/ParameterList.cs
+symbols:
+  - name: ParameterList<TItem>
+    kind: class
+    purpose: コマンド引数として使用されるnull許容アイテムのコレクションを管理・解析する抽象クラス
+    stateful: true
+    dependencies:
+      - CommandParameter<List<TItem>>
+      - RawValue
+      - Compiler
+      - INullableValue
+      - IEnumerable<TItem>
+    extension_points:
+      - ParseItemValueText: 派生クラスで必須実装されるアイテムごとの値解析メソッド
+      - ItemToString: 派生クラスでオーバーライド可能なアイテムの文字列化メソッド
+notes: 基底のCommandParameterからValueとHasValueを継承し、コレクションのインデックスアクセスやLINQによる文字列結合をサポートする。INullableValueインターフェースを実装する型を考慮したnull判定ロジックが含まれる。
+confidence: high

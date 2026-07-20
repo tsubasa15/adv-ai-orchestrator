@@ -1,0 +1,10 @@
+file: Runtime/UI/TextPrinter/TypingIndicator.cs
+symbols:
+  - name: TypingIndicator
+    kind: class
+    purpose: 入力待ち状態のテキスト末尾に点滅するインジケーター（記号）を管理・表示する
+    stateful: true
+    dependencies: ["TMP_Text", "Engine"]
+    extension_points: []
+notes: AssertRequiredObjectsはNaninovel独自の検証拡張メソッド。Engine.Time.UnscaledTimeを使用しているため、タイムスケール変更の影響を受けない一定間隔で動作する。Update内で直接TMP_Textのtextプロパティを操作しており、他のテキスト出力コンポーネントと干渉しないよう排他制御が必要。
+confidence: high

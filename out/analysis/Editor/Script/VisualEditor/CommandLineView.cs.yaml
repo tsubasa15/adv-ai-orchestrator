@@ -1,0 +1,25 @@
+file: Editor/Script/VisualEditor/CommandLineView.cs
+symbols:
+  - name: CommandLineView
+    kind: class
+    purpose: コマンドラインスクリプトのビジュアルエディタ用UIコンポーネント。パラメータフィールドの生成・表示制御・テキスト生成を担う
+    stateful: true
+    dependencies:
+      - ScriptLineView
+      - Compiler
+      - MetadataGenerator
+      - Syntax.CommandLine
+      - ErrorCollector
+      - VisualElement
+      - LineTextField
+      - DragManipulator
+      - Metadata.Command
+    extension_points:
+      - GenerateLineText (protected override)
+      - ApplyFocusedStyle (protected override)
+      - ApplyNotFocusedStyle (protected override)
+      - ApplyHoveredStyle (protected override)
+      - ApplyNotHoveredStyle (protected override)
+      - hideParameters フィールドによる初期表示制御
+notes: hideParametersがtrueの場合、パラメータフィールドの追加をdelayedAddFieldsで遅延させ、フォーカス/ホバー時にShowUnAssignedNamedFieldsで再表示する。パラメータの値生成はCompiler.SyntaxFormatterに依存。
+confidence: high

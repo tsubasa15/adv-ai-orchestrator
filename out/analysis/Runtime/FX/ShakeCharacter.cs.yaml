@@ -1,0 +1,21 @@
+file: Runtime/FX/ShakeCharacter.cs
+symbols:
+  - name: ShakeCharacter
+    kind: class
+    purpose: 指定されたキャラクターアクターまたはランダムな表示中アクターを揺らすエフェクトクラス
+    stateful: true
+    dependencies:
+      - ShakeTransform
+      - ICharacterManager
+      - MonoBehaviourActor
+      - CharacterMetadata
+      - AsyncToken
+      - Engine
+      - Error
+    extension_points:
+      - preventPositiveYOffset シリアライズフィールドによるY軸正方向オフセット制御の切り替え
+      - ObjectName プロパティによる対象キャラクター名の指定（親クラス由来）
+      - GetShakenTransform メソッドのオーバーライドによる揺らすTransformの取得ロジックのカスタマイズ
+      - ShakeSequence メソッドのオーバーライドによる揺らしのアニメーションシーケンスのカスタマイズ
+notes: 親クラスのShakeTransformが持つInitialPos, DeltaPos, AmplitudeVariation, DurationVariation, ShakeDurationなどのプロパティに依存している。キャラクターが見つからない場合はEngine.Errorをスローする。preventPositiveYOffsetがtrueの場合、Y軸正方向への移動を避けるために2段階のMove処理で揺らしている。
+confidence: high

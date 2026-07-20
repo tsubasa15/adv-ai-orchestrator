@@ -1,0 +1,10 @@
+file: Samples~/DialogueSystem/Runtime/Spinner.cs
+symbols:
+  - name: Spinner
+    kind: class
+    purpose: 指定された速度ベクトルに基づいてTransformを回転させるサンプル用コンポーネント
+    stateful: true
+    dependencies: [Vector3, Transform, Quaternion, Time, MonoBehaviour]
+    extension_points: []
+notes: OnDisable時に回転をリセットする処理が含まれているが、Updateで毎フレーム回転を適用するため、非アクティブ化時にtransform.localRotationが初期化される。サンプル用であり拡張性は意図されていない。
+confidence: high

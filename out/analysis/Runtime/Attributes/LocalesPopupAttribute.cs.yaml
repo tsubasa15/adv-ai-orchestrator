@@ -1,0 +1,10 @@
+file: Runtime/Attributes/LocalesPopupAttribute.cs
+symbols:
+  - name: LocalesPopupAttribute
+    kind: class
+    purpose: Unityエディタ上で利用可能な言語（ロケール）の一覧ドロップダウンを描画するためのPropertyAttribute
+    stateful: false
+    dependencies: [PropertyAttribute]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイル属性が付与されており、エディタ環境でのみ有効な属性クラス。XMLドキュメントコメントからLanguagesサービスと連携する旨が示されているが、コード上は直接参照していない。
+confidence: high

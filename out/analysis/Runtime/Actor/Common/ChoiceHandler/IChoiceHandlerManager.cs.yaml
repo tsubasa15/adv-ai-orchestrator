@@ -1,0 +1,21 @@
+file: Runtime/Actor/Common/ChoiceHandler/IChoiceHandlerManager.cs
+symbols:
+  - name: IChoiceHandlerManager
+    kind: interface
+    purpose: IChoiceHandlerActorアクターの管理、デフォルトハンドラのID設定、選択ボタンのプリファブ読み込み、および選択時の再生スポットの記憶・取得を行う
+    stateful: true
+    dependencies:
+      - IActorManager<IChoiceHandlerActor, ChoiceHandlerState, ChoiceHandlerMetadata, ChoiceHandlersConfiguration>
+      - IResourceLoader<GameObject>
+      - GameObject
+      - ChoiceHandlerState
+      - ChoiceHandlerMetadata
+      - ChoiceHandlersConfiguration
+      - PlaybackSpot
+    extension_points:
+      - IActorManagerインターフェースの実装によるアクター管理ロジックの提供
+      - ChoiceButtonLoaderプロパティによるカスタム選択ボタンプリファブの読み込み設定
+      - DefaultHandlerIdプロパティによるデフォルトハンドラのID設定
+      - PushSelectedChoiceおよびPopSelectedChoiceメソッドによる選択スポットの記憶・取得ロジックの実装
+notes: 汎用IActorManagerインターフェースを継承しており、Naninovelのアクター管理パターンに従っている。PushSelectedChoiceとPopSelectedChoiceは一度だけアクセス可能な選択スポットの記憶機構を提供する。
+confidence: high

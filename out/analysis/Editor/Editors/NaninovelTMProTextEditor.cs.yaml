@@ -1,0 +1,10 @@
+file: Editor/Editors/NaninovelTMProTextEditor.cs
+symbols:
+  - name: NaninovelTMProTextEditor
+    kind: class
+    purpose: UI.NaninovelTMProText コンポーネントのインスペクタUIをカスタマイズし、ルビ・ヒント・アラビア語対応・リンク設定を階層表示する
+    stateful: true
+    dependencies: [TMP_EditorPanelUI, UI.NaninovelTMProText, SerializedProperty, TMP_UIStyleManager]
+    extension_points: [protected virtual DrawExtraRubySettings() メソッドによるルビ設定UIの拡張]
+notes: OnEnableでSerializedPropertyをキャッシュし、OnInspectorGUIでGUI.Buttonによるトグル表示とEditorGUI.indentLevelによるインデント制御で設定項目を整理している。DrawExtraRubySettingsはサブクラスでルビ設定UIを拡張するために用意されている。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/ExecutionContext.cs
+symbols:
+  - name: ExecutionContext
+    kind: struct
+    purpose: コマンド再生時の実行コンテキスト（スクリットラックと非同期トークン）を保持する
+    stateful: false
+    dependencies: [IScriptTrack, AsyncToken]
+    extension_points: []
+notes: readonly struct として定義されており、不変のデータキャリア。実行ロジックや状態管理は含まない。
+confidence: high

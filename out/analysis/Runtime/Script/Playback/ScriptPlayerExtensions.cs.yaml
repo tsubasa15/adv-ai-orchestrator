@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/ScriptPlayerExtensions.cs
+symbols:
+  - name: ScriptPlayerExtensions
+    kind: class
+    purpose: IScriptPlayerの拡張メソッドを提供し、トラック管理とランタイム生成スクリプトの一時再生を簡素化する
+    stateful: false
+    dependencies: [IScriptPlayer, IScriptTrack, PlaybackOptions, AsyncToken, IScriptManager, IScriptLoader, CryptoUtils, Engine, ListPool, Error, Async]
+    extension_points: []
+notes: PlayTransientメソッドは非同期で専用トラックを生成し、IScriptManagerに一時スクリプトを登録して再生後、トラックとスクリプト参照を自動的にクリーンアップする。ListPoolを使用してコレクションのメモリ割り当てを最適化している。
+confidence: high

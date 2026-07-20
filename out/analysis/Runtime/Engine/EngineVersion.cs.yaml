@@ -1,0 +1,12 @@
+file: Runtime/Engine/EngineVersion.cs
+symbols:
+  - name: EngineVersion
+    kind: class
+    purpose: エンジンのバージョン情報とビルド番号を保持するデータコンテナ
+    stateful: false
+    dependencies:
+      - UnityEngine.ScriptableObject
+      - Naninovel.Engine
+    extension_points: []
+notes: LoadFromResourcesは静的メソッドとしてリソースから自身をロードする。BuildVersionTagはバージョンとビルド日付を結合したタグを生成する。ReadOnly属性はUnityエディタ上での表示制限に使用されている。
+confidence: high

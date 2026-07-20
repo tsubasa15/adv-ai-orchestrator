@@ -1,0 +1,10 @@
+file: Editor/Tools/Spreadsheet/Constants.cs
+symbols:
+  - name: Constants
+    kind: class
+    purpose: スプレッドシートツールの設定値（カラムヘッダー、ファイル拡張子、パターン、フォルダパス）を定義する
+    stateful: false
+    dependencies: [ManagedTextConfiguration, ManagedTextPaths]
+    extension_points: []
+notes: 定数クラスであり拡張ポイントなし。ManagedTextConfigurationとManagedTextPathsの静的プロパティを参照しているため、それらの値変更が本定数に反映される。
+confidence: high

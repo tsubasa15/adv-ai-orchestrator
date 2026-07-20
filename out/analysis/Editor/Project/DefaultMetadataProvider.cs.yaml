@@ -1,0 +1,10 @@
+file: Editor/Project/DefaultMetadataProvider.cs
+symbols:
+  - name: DefaultMetadataProvider
+    kind: class
+    purpose: プロジェクトのメタデータ（スクリプト、コマンド、リソース、アクター、変数、関数、定数、シンボル）を生成する
+    stateful: false
+    dependencies: [IMetadataProvider, Project, ProjectConfigurationProvider, ScriptsConfiguration, MetadataGenerator, Compiler, EditorUtility]
+    extension_points: [IMetadataProvider インターフェースの実装による差し替え, virtual GetMetadata メソッドのオーバーライド]
+notes: Unity Editor API (EditorUtility) を使用しているためエディタ実行時のみ有効。静的な MetadataGenerator と Compiler に依存してメタデータを収集し、ProjectConfigurationProvider から設定を取得する。
+confidence: high

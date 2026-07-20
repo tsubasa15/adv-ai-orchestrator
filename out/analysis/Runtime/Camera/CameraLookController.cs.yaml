@@ -1,0 +1,18 @@
+file: Runtime/Camera/CameraLookController.cs
+symbols:
+  - name: CameraLookController
+    kind: class
+    purpose: カメラの表示領域内オフセット移動と入力なし時の自動復帰を制御する
+    stateful: true
+    dependencies:
+      - IInputHandle
+      - Tweener<VectorTween>
+      - VectorTween
+      - CameraLookState
+      - Engine
+      - Transform
+      - Vector2
+      - Rect
+    extension_points: []
+notes: Update内でGravityによる自動復帰をデルタタイムベースで手動計算しているが、SetEnabledでコントローラーが無効化された際の復帰アニメーションにはTweenerを使用している。入力Force値は0〜100の範囲を想定して100で除算している。Forget()呼び出しからUniTaskが利用されている可能性がある。
+confidence: high

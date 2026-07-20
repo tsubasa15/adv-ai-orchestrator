@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Line/EmptyLine.cs
+symbols:
+  - name: EmptyLine
+    kind: class
+    purpose: スクリプト内の空行を表すデータモデル
+    stateful: false
+    dependencies: [ScriptLine]
+    extension_points: []
+notes: 独自のフィールドやメソッドを持たず、基底クラスScriptLineの機能のみを使用する。[Serializable]属性によりシリアライズ可能。
+confidence: high

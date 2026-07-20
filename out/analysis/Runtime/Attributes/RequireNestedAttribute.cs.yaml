@@ -1,0 +1,13 @@
+file: Runtime/Attributes/RequireNestedAttribute.cs
+symbols:
+  - name: RequireNestedAttribute
+    kind: class
+    purpose: INestedHostホストにネストコマンド必須を指示するエディタ用属性
+    stateful: false
+    dependencies:
+      - System.Attribute
+      - System.Diagnostics.ConditionalAttribute
+      - System.AttributeTargets
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルによりエディタ環境でのみ有効。外部ツール向けの静的解析用メタデータであり、ランタイム動作には影響しない。
+confidence: high

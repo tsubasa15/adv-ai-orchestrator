@@ -1,0 +1,10 @@
+file: Editor/Editors/LayeredActorBehaviourEditor.cs
+symbols:
+  - name: LayeredActorBehaviourEditor
+    kind: class
+    purpose: LayeredActorBehaviourのInspectorエディタ拡張。Prefabモードでのコンポジションプレビューと貼り付け機能を提供
+    stateful: false
+    dependencies: [Editor, LayeredActorBehaviour, SerializedProperty, GenericMenu, EditorApplication, ObjectUtils, EditorUtility, GUIContent]
+    extension_points: []
+notes: プロパティパスの文字列操作でインデックスを抽出しているため、内部構造変更には脆弱。Prefabモード以外ではメニュー項目が無効化される。
+confidence: high

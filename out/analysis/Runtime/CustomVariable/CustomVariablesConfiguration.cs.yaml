@@ -1,0 +1,10 @@
+file: Runtime/CustomVariable/CustomVariablesConfiguration.cs
+symbols:
+  - name: CustomVariablesConfiguration
+    kind: class
+    purpose: カスタム変数のデフォルトスコープと事前定義変数を管理する設定クラス
+    stateful: false
+    dependencies: [Configuration, CustomVariableScope, CustomVariablePredefine, Compiler]
+    extension_points: []
+notes: DefaultScopeをGlobalに設定するとg_プレフィックスの有無に関わらず全ての変数がグローバル扱いとなり、ゲーム開始時のリセット対象外になる。静的メソッドHasGlobalPrefixでプレフィックス判定を提供している。
+confidence: high

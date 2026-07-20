@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compilers/CompileErrorLogger.cs
+symbols:
+  - name: CompileErrorLogger
+    kind: class
+    purpose: ICollection<CompileError>を実装し、Add呼び出し時に即座にEngine.Errでエラーをログ出力するダミーコレクション（オブジェクトプーリング対応）
+    stateful: true
+    dependencies: ["ICollection<CompileError>", "CompileError", "Engine", "Stack<CompileErrorLogger>"]
+    extension_points: []
+notes: コレクションとしての状態管理（Count, Contains, GetEnumerator等）は実質的に機能せず、Add時のログ出力が唯一の動作。Enumeratorは初期化後に更新されないため常に空を返す。オブジェクトプーリングによりインスタンス生成コストを削減している。
+confidence: high

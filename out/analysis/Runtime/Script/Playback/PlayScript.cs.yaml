@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/PlayScript.cs
+symbols:
+  - name: PlayScript
+    kind: class
+    purpose: Unityコンポーネントとしてシナリオスクリプトの実行またはコマンド再生を制御する
+    stateful: true
+    dependencies: [IScriptPlayer, Dialogue, ScriptAssets, PlaybackOptions, Engine, DefaultSwitch, Awaitable]
+    extension_points: [virtualプロパティ(ScriptText, GotoScript, GotoLabel, PlayOnAwake, CompleteOnContinue, DisableAwaitInput, DisableAutoPlay, DisableSkip), virtualメソッド(Play, PlayDialogue, Awake, DoPlayScript, CreateOptions), Unityインスペクタでのシリアライズフィールド編集]
+notes: DoPlayScriptはasync voidでForget()を使用しており、エラーハンドリングには注意が必要。{arg}プレースホルダーによる引数注入機能を持つ。PlayDialogueはDialogue.Activeチェックで再生競合を防ぐ。CompleteOnContinueとDisableAwaitInputはフィールド初期値とXMLコメントの記述が一部異なる可能性がある。
+confidence: high

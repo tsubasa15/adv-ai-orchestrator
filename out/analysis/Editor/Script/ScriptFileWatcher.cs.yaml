@@ -1,0 +1,10 @@
+file: Editor/Script/ScriptFileWatcher.cs
+symbols:
+  - name: ScriptFileWatcher
+    kind: class
+    purpose: .naniスクリプトファイルの変更をFileSystemWatcherで監視し、デバウンス後にAssetDatabaseをインポートしてOnModifiedイベントを発火させる
+    stateful: true
+    dependencies: [Configuration, ScriptsConfiguration, PathUtils, PackagePath, SetPool, InternalEditorUtility, AssetDatabase, EditorApplication, FileSystemWatcher]
+    extension_points: [OnModifiedイベント, ScriptsConfiguration.WatchScripts設定, AddWatchedDirectoriesメソッド]
+notes: EditorApplication.updateイベントをタイマー代わりに使用して変更イベントをデバウンス処理している。エディタウィンドウが非アクティブ状態でもスクリプト再ビルドが確実に実行されるよう、EditorApplication.delayCallを条件付きで呼び出す処理が含まれている。
+confidence: high

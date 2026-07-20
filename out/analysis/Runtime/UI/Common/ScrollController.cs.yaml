@@ -1,0 +1,10 @@
+file: Runtime/UI/Common/ScrollController.cs
+symbols:
+  - name: ScrollController
+    kind: class
+    purpose: ScrollRectのスクロール操作をNaninovelのInputシステムに連携させる
+    stateful: true
+    dependencies: [ScrollRect, IInputHandle, IInputManager, Engine]
+    extension_points: []
+notes: Updateメソッド内で直接anchoredPositionを操作しているため、ScrollRectの標準スクロール挙動（ドラッグ・ホイール）と干渉する可能性がある。Engine.GetServiceOrErrはNaninovel固有のサービスロケーター。
+confidence: high

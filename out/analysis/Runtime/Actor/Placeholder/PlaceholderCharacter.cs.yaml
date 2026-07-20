@@ -1,0 +1,29 @@
+file: Runtime/Actor/Placeholder/PlaceholderCharacter.cs
+symbols:
+  - name: PlaceholderCharacter
+    kind: class
+    purpose: キャラクターアクターのプレースホルダー実装。ルックディレクションの制御、名前表示、変数連動による名前更新、およびデフォルトメタデータ設定を管理する
+    stateful: true
+    dependencies:
+      - PlaceholderActor<PlaceholderCharacterBehaviour, CharacterMetadata>
+      - ICharacterActor
+      - ICharacterManager
+      - ICustomVariableManager
+      - CharacterLookDirection
+      - CharacterMetadata
+      - PlaceholderCharacterBehaviour
+      - TransitionalRenderer
+      - Engine
+      - Awaitable
+      - Tween
+      - AsyncToken
+    extension_points:
+      - LookDirection プロパティ (virtual)
+      - ChangeLookDirection メソッド (virtual)
+      - GetLookDirection メソッド (virtual, protected)
+      - SetLookDirection メソッド (virtual, protected)
+      - HandleVariableUpdated メソッド (virtual, protected)
+      - ResourcePath プロパティ (override)
+      - ICharacterActor インターフェース実装
+notes: コンストラクタ内でメタデータ（ポーズ、ハイライト設定、ピボット等）のデフォルト値を直接設定している。variableName は DisplayName から中括弧内の文字列を抽出し、外部変数の更新時にキャラクター名を再取得する仕様。
+confidence: high

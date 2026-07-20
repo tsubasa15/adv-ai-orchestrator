@@ -1,0 +1,10 @@
+file: Runtime/UI/TextPrinter/AuthorNamePanel.cs
+symbols:
+  - name: AuthorNamePanel
+    kind: class
+    purpose: 現在のテキストメッセージの著者（キャラクター）名を表示するパネルの抽象基底クラス
+    stateful: true
+    dependencies: [UnityEngine.MonoBehaviour, UnityEngine.Color]
+    extension_points: [Textプロパティ（抽象）、TextColorプロパティ（抽象）、抽象クラス継承]
+notes: MonoBehaviourを継承しているためUnityのライフサイクルに依存する。具体的なUI表示ロジックは派生クラスに委ねられている。
+confidence: high

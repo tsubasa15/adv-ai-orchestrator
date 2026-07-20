@@ -1,0 +1,10 @@
+file: Runtime/Camera/AspectMatcher.cs
+symbols:
+  - name: AspectMatcher
+    kind: class
+    purpose: ホストとコンテンツのサイズ比に基づいてスケーリング係数を計算するユーティリティクラス
+    stateful: false
+    dependencies: [Vector2, Mathf, AspectMatchMode, Error]
+    extension_points: []
+notes: 純粋な数学計算のみを行う静的ユーティリティクラス。Customモードでは対数空間での線形補間を用いて比率を計算する。サポート外のモードではError例外をスローする。
+confidence: high

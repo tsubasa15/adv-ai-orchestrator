@@ -1,0 +1,24 @@
+file: Runtime/FX/ShakeTransform.cs
+symbols:
+  - name: ShakeTransform
+    kind: abstract class
+    purpose: 指定したTransformに対して揺れ（シェイク）エフェクトを適用する抽象ベースクラス
+    stateful: true
+    dependencies:
+      - UnityEngine.MonoBehaviour
+      - UnityEngine.Transform
+      - UnityEngine.Vector3
+      - Naninovel.Engine
+      - Naninovel.FX.ISpawnManager
+      - Naninovel.FX.Tweener<VectorTween>
+      - Naninovel.FX.VectorTween
+      - Naninovel.FX.Spawn.IParameterized
+      - Naninovel.FX.Spawn.IAwaitable
+      - System.Threading.CancellationTokenSource
+    extension_points:
+      - virtualプロパティによるシェイクパラメータ（回数、時間、振幅、方向など）のオーバーライド
+      - abstract/virtualメソッドによる動作ロジックの差し替え（GetShakenTransform, GetShakeDelta, ShakeSequence, Move, SetPositionSafe）
+      - シリアライズフィールドによるインスペクタでのデフォルト値設定
+      - Spawn.IParameterizedおよびSpawn.IAwaitableインターフェースの実装によるSpawnシステムとの連携
+notes: 揺れ処理はTweenerを用いた補間で行われ、SetPositionSafeで外部からの位置変更（早送り時など）を安全に無視する。LoopモードはCancellationTokenSourceで制御され、破棄時またはキャンセル時に終了する。抽象クラスのため具体的な揺れ対象の取得は派生クラスに委ねられている。
+confidence: high

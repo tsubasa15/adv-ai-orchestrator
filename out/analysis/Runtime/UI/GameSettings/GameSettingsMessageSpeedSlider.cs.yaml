@@ -1,0 +1,19 @@
+file: Runtime/UI/GameSettings/GameSettingsMessageSpeedSlider.cs
+symbols:
+  - name: GameSettingsMessageSpeedSlider
+    kind: class
+    purpose: 設定画面のメッセージ表示速度スライダーを制御し、プレビュープリンターと連動させる
+    stateful: true
+    dependencies:
+      - ScriptableSlider
+      - GameSettingsPreviewPrinter
+      - ITextPrinterManager
+      - Engine
+      - ObjectUtils
+    extension_points:
+      - PreviewPrinterAvailable (protected virtual)
+      - PreviewPrinter (protected)
+      - Awake, OnEnable, OnDisable, OnValueChanged (override)
+      - ITextPrinterManager (Engine経由のサービスインターフェース)
+notes: AwakeでEngine.GetServiceOrErr<ITextPrinterManager>()を呼び出しているため、実行時に該当サービスが登録されていないとエラーになる。OnValueChangedでスライダー値の変更をBaseRevealSpeedに即座に反映し、プレビューを再起動する。
+confidence: high

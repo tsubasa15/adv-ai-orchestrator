@@ -1,0 +1,23 @@
+file: Runtime/Actor/Live2D/Live2DController.cs
+symbols:
+  - name: Live2DController
+    kind: class
+    purpose: Live2Dキャラクターの外見、視線、口パクアニメーションを制御するコンポーネント
+    stateful: true
+    dependencies:
+      - UnityEngine.MonoBehaviour
+      - UnityEngine.Animator
+      - Live2D.Cubism.Core.CubismModel
+      - Live2D.Cubism.Rendering.CubismRenderController
+      - Live2D.Cubism.Framework.LookAt.CubismLookController
+      - Live2D.Cubism.Framework.LookAt.CubismLookTargetBehaviour
+      - Live2D.Cubism.Framework.MouthMovement.CubismMouthController
+      - Naninovel.CharacterLookDirection
+      - Naninovel.Engine
+    extension_points:
+      - SetRenderCamera, SetAppearance, SetLookDirection, SetIsSpeaking メソッド (virtual)
+      - Awake, Update メソッド (protected virtual)
+      - CubismModel, RenderController プロパティ (virtual)
+      - controlLook, controlMouth, mouthAnimationSpeed, mouthAnimationLimit フィールド (インスペクター設定による拡張)
+notes: 外見変更はAnimator.SetTriggerに依存。視線制御はAwake時にLookTarget GameObjectを動的生成。口パクはEngine.Timeに基づく単純なサイン波。RequireComponentで必須コンポーネントを強制。
+confidence: high

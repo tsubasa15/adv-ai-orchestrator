@@ -1,0 +1,16 @@
+file: Runtime/Common/Tween/Tweener.cs
+symbols:
+  - name: ITweener<TTweenValue>
+    kind: interface
+    purpose: TTweenValue(ITweenValue実装構造体)の補間アニメーションを定義するインターフェース
+    stateful: false
+    dependencies: [ITweenValue, Awaitable, AsyncToken, UnityEngine.Object]
+    extension_points: [インターフェース自体によるDI実装の差し替え]
+  - name: Tweener<TTweenValue>
+    kind: class
+    purpose: ITweenValueの値を時間経過に合わせて補間し、非同期でアニメーションを実行する
+    stateful: true
+    dependencies: [ITweenValue, Awaitable, AsyncToken, UnityEngine.Object, Engine.Time, Mathf]
+    extension_points: [protected TweenAsync メソッドのオーバーライド, TTweenValue.Props による動作設定]
+notes: Engine.Time.DeltaTime/UnscaledDeltaTime に依存して経過時間を計算。AsyncToken でキャンセル/完了を制御。lastRunGuid で多重実行や即時停止を安全に管理。Tween.Props.Instant で即時完了、Tween.Props.Scale でスケール有無を判定。
+confidence: high

@@ -1,0 +1,36 @@
+file: Runtime/Actor/SceneBackground.cs
+symbols:
+  - name: SceneBackground
+    kind: class
+    purpose: シーンアセットをシーンとして追加読み込みし、RenderTextureへレンダリングした結果を背景アクターとして表示・トランジション制御する
+    stateful: true
+    dependencies:
+      - MonoBehaviourActor<BackgroundMetadata>
+      - IBackgroundActor
+      - Blur.IBlurable
+      - TransitionalRenderer
+      - BackgroundMatcher
+      - BackgroundMetadata
+      - CameraConfiguration
+      - Engine
+      - SceneManager
+      - RenderTexture
+      - ObjectUtils
+      - Awaitable
+      - Tween
+      - Transition
+      - AsyncToken
+    extension_points:
+      - TransitionalRenderer プロパティ（virtual getter）
+      - Blur メソッド（virtual）
+      - SetAppearance メソッド（virtual）
+      - SetVisibility メソッド（virtual）
+      - GetOrLoadScene メソッド（virtual）
+      - CreateRenderTexture メソッド（virtual）
+      - LoadScene メソッド（virtual）
+      - UnloadScene メソッド（virtual）
+      - FindCameraInScene メソッド（virtual）
+      - ActorResources 属性（エディタ上でのリソースタイプ指定）
+      - Engine.GetConfiguration<CameraConfiguration>（解像度設定の参照）
+notes: 静的なSemaphoreとDictionaryでシーン読み込みの競合を制御。シーン追加読み込みとRenderTextureへのレンダリングを基本とし、リソースプロバイダーは非対応。プロパティセッターから非同期メソッドをForget()で呼び出しているため、同期的な外観だが内部は非同期。シーンパスはActorMeta.ScenePathRootに依存し、ビルド設定への追加が必須。
+confidence: high

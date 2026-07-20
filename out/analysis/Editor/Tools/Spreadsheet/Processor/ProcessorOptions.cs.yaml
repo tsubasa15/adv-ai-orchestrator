@@ -1,0 +1,10 @@
+file: Editor/Tools/Spreadsheet/Processor/ProcessorOptions.cs
+symbols:
+  - name: ProcessorOptions
+    kind: class
+    purpose: スプレッドシートプロセッサの構成設定と進捗コールバックを保持するデータコンテナ
+    stateful: true
+    dependencies: [ProcessorProgress]
+    extension_points: []
+notes: 設定値を格納する単純なデータクラスであり、バリデーションやデフォルト値の定義は行われていない。OnProgressプロパティにより外部へ進捗通知を委譲する設計。
+confidence: high

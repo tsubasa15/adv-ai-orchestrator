@@ -1,0 +1,10 @@
+file: Runtime/UI/Rollback/IRollbackUI.cs
+symbols:
+  - name: IRollbackUI
+    kind: interface
+    purpose: ステートロールバック機能のアクティブ化を示すマーカー
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: []
+notes: メンバーを一切持たないマーカーインターフェース。IManagedUIを継承しており、依存性注入や型判定でロールバック対象のUIを識別するために使用される。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Camera/CameraComponentState.cs
+symbols:
+  - name: CameraComponentState
+    kind: struct
+    purpose: CameraManager.Cameraにアタッチされたコンポーネントのシリアライズ可能な状態を表現する
+    stateful: true
+    dependencies: ["MonoBehaviour", "IEquatable<CameraComponentState>"]
+    extension_points: []
+notes: TypeNameのみで等値性を判定しているため、同じクラス名を持つ異なるコンポーネントインスタンスは同一とみなされる。
+confidence: high

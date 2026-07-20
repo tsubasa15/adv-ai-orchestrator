@@ -1,0 +1,16 @@
+file: Runtime/Localization/ManagedTextLocalizer.cs
+symbols:
+  - name: ManagedTextLocalizer
+    kind: class
+    purpose: 管理対象テキストのローカライズドキュメントを生成する
+    stateful: true
+    dependencies: [ManagedTextRecord, ManagedTextDocument, Action<string>]
+    extension_points: [Options.Annotate (bool), Options.AnnotationPrefix (string), Options.OnUntranslated (Action<string>)]
+  - name: ManagedTextLocalizer.Options
+    kind: class
+    purpose: ローカライズドキュメント生成時のオプション設定
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 既存のローカライズドキュメントを渡すことで翻訳値を保持し、未翻訳キーに対してOnUntranslatedコールバックを呼び出す。virtualメソッドやインターフェースは実装されていないため、拡張はOptionsプロパティ経由の設定に限定される。
+confidence: high

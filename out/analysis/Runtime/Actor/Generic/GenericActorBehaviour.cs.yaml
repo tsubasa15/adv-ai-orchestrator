@@ -1,0 +1,10 @@
+file: Runtime/Actor/Generic/GenericActorBehaviour.cs
+symbols:
+  - name: GenericActorBehaviour
+    kind: abstract class
+    purpose: アクターの外観・表示状態・色調変更イベントを公開・ルーティングする
+    stateful: false
+    dependencies: ["UnityEngine.MonoBehaviour", "UnityEngine.Events.UnityEvent", "UnityEngine.Color", "System.Action"]
+    extension_points: []
+notes: 抽象クラスであり直接インスタンス化できない。イベント発火はInvokeXXXEventメソッド経由で行われ、C#イベントとUnityEventの両方を同時に呼び出す。
+confidence: high

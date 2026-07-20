@@ -1,0 +1,10 @@
+file: Runtime/Actor/UIChoiceHandler.cs
+symbols:
+  - name: UIChoiceHandler
+    kind: class
+    purpose: UIベースの選択肢ハンドラアクター。選択肢の表示・非表示・処理・コールバック実行を管理する。
+    stateful: true
+    dependencies: [MonoBehaviourActor<ChoiceHandlerMetadata>, IChoiceHandlerActor, ChoiceHandlerPanel, IChoiceHandlerManager, IScriptPlayer, IStateManager, IUIManager, IResourceProviderManager, ILocalizationManager, Choice, IBacklogUI, SetCustomVariable, Goto, Gosub, Engine, ObjectUtils]
+    extension_points: ["HandlerPanelプロパティの差し替え", "Choicesコレクションの差し替え", "LoadUIPrefabメソッドのオーバーライド", "AddChoice/RemoveChoiceメソッドのオーバーライド", "HandleChoiceメソッドのオーバーライド", "CollectChoices/FindChoiceメソッドのオーバーライド", "ChangeAppearance/ChangeVisibilityメソッドのオーバーライド", "ExecuteCallback/ExecuteDirectiveCallback/ExecuteTransientCallback/ExecuteNestedCallbackメソッドのオーバーライド", "AddChoiceToBacklog/ClearChoicesメソッドのオーバーライド"]
+notes: HandlerPanelの非表示処理はActorMeta.WaitHideOnChoice設定に応じて同期/非同期で制御される。選択肢処理時にState.PeekRollbackStack()?.AllowPlayerRollback()を呼び出しロールバック許可フラグを設定する。ネストされたコールバック実行時は再生トラックのインデックス移動とHandlers.PushSelectedChoiceによる状態管理を行う。LoadUIPrefabはローカライズ対応のプレハブ読み込みをActorMeta.Loader経由で行う。
+confidence: high

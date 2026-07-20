@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Character/CharacterAvatarChangedArgs.cs
+symbols:
+  - name: CharacterAvatarChangedArgs
+    kind: readonly struct
+    purpose: キャラクターアバター変更イベントの引数データ構造
+    stateful: false
+    dependencies: [System, System.IEquatable<T>, System.HashCode, UnityEngine.Texture2D]
+    extension_points: []
+notes: readonly structとして不変性を保証しており、IEquatable<T>を実装して値ベースの比較とハッシュコード計算を提供している。ファイル内のコメントからICharacterManager.OnCharacterAvatarChangedイベントの引数として使用されることを意図している。
+confidence: high

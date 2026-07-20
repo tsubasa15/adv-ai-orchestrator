@@ -1,0 +1,27 @@
+file: Editor/Editors/ScriptImporterEditor.cs
+symbols:
+  - name: ScriptImporterEditor
+    kind: class
+    purpose: ScriptImporterアセットのUnityエディタインスペクタを制御し、ビジュアルエディタの統合・適用・リジェクト・外部ファイル変更監視を行う
+    stateful: true
+    dependencies:
+      - ScriptedImporterEditor
+      - ScriptImporter
+      - ScriptView
+      - Script
+      - ScriptsConfiguration
+      - ScriptFileWatcher
+      - StoryEditor
+      - ObjectUtils
+      - GUIStyles
+      - AssetDatabase
+      - Editor
+      - File
+      - VisualElement
+    extension_points:
+      - ScriptedImporterEditorのvirtual/overrideメソッド群 (OnEnable, OnDisable, CreateInspectorGUI, HasModified, Apply, OnInspectorGUI, OnHeaderGUI)
+      - ScriptsConfigurationによるビジュアルエディタ/ストーリーエディタの有効無効設定
+      - ScriptFileWatcher.OnModifiedイベントによる外部ファイル変更のフック
+      - [CustomEditor(typeof(ScriptImporter))]属性によるScriptImporterのインスペクタ拡張ポイント
+notes: 既存のApply/Revertボタンを非表示にするためのワークアラウンド(AppliedRevertHackGUI)や、Unity内部エラー回避のためのテキスト差分チェック(ApplyAndImportChecked)が実装されている。静的フィールドdrawHeaderMethodはリフレクションでEditorクラスの非公開メソッドを取得しており、将来のUnityバージョンで破壊される可能性がある。
+confidence: high

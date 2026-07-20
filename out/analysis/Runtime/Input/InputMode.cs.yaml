@@ -1,0 +1,16 @@
+file: Runtime/Input/InputMode.cs
+symbols:
+  - name: InputMode
+    kind: enum
+    purpose: 入力デバイスの種類を定義する列挙体
+    stateful: false
+    dependencies: []
+    extension_points: []
+  - name: InputModeExtensions
+    kind: class
+    purpose: InputModeに対する拡張メソッドを提供する
+    stateful: false
+    dependencies: [InputMode]
+    extension_points: []
+notes: 拡張メソッドはthis修飾子により列挙体の値に対して直接呼び出せるように設計されている。外部からの差し替え・拡張ポイントは明示的に定義されていない。
+confidence: high

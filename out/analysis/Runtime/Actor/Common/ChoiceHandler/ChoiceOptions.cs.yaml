@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ChoiceHandler/ChoiceOptions.cs
+symbols:
+  - name: ChoiceOptions
+    kind: struct
+    purpose: 選択肢（Choice）の表示・動作に関するオプション設定を保持するデータ構造
+    stateful: false
+    dependencies: [LocalizableText, NullableVector2]
+    extension_points: []
+notes: 単純な値型（struct）であり、フィールドはすべてpublicで直接アクセス可能。[CanBeNull]属性でオプションフィールドを示す。内部に状態管理や拡張ポイントを持たない。
+confidence: high

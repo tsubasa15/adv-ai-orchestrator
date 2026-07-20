@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanelHideButton.cs
+symbols:
+  - name: ControlPanelHideButton
+    kind: class
+    purpose: UIパネルを非表示にするためのボタン処理
+    stateful: false
+    dependencies: [ScriptableLabeledButton, Engine, IUIManager]
+    extension_points: [OnButtonClickメソッドのオーバーライド]
+notes: 状態を保持せず、クリック時にEngineのサービスロケータ経由でIUIManagerを取得し、UIの表示状態をトグルでfalseに設定するのみ。
+confidence: high

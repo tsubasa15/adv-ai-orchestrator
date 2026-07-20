@@ -1,0 +1,26 @@
+file: Runtime/Spawn/SpawnManager.cs
+symbols:
+  - name: SpawnManager
+    kind: class
+    purpose: 生成済みGameObjectのライフサイクル管理、リソースの保持・解放、およびセーブデータの保存・復元
+    stateful: true
+    dependencies:
+      - ISpawnManager
+      - IStatefulService<GameStateMap>
+      - SpawnConfiguration
+      - SpawnedObject
+      - SpawnedObjectState
+      - IResourceProviderManager
+      - ResourceLoader<GameObject>
+      - GameStateMap
+      - Engine
+      - ObjectUtils
+      - Async
+      - InstantiateOptions
+    extension_points:
+      - 主要なメソッド(InitializeService, Spawn, DestroySpawned, SaveServiceState, LoadServiceStateなど)がすべてvirtual
+      - Configuration, SpawnedByPath, Providers, Loader, Containerプロパティがvirtual
+      - ISpawnManagerおよびIStatefulService<GameStateMap>インターフェースを実装し、DIコンテナ経由での差し替えが可能
+      - SpawnConfigurationをコンストラクタで受け取り、パス正規化やリソースローダー生成を委譲
+notes: InitializeAtRuntime(int.MaxValue)属性により、他のエンジンサービスより優先度高く初期化される。セーブ/ロード時は既存オブジェクトの更新と不要オブジェクトの破棄を非同期で並列実行する。
+confidence: high

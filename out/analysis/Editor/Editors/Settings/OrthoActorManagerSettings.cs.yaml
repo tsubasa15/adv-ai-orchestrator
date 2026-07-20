@@ -1,0 +1,10 @@
+file: Editor/Editors/Settings/OrthoActorManagerSettings.cs
+symbols:
+  - name: OrthoActorManagerSettings<TConfig, TActor, TMeta>
+    kind: class
+    purpose: オルソカメラ用アクターマネージャーの設定基底クラス
+    stateful: false
+    dependencies: [ActorManagerSettings<TConfig, TActor, TMeta>, OrthoActorManagerConfiguration<TMeta>, IActor, OrthoActorMetadata]
+    extension_points: [abstract class (継承による拡張)]
+notes: 実装メンバを一切持たない抽象クラスであり、ジェネリック制約を通じて設定・アクター・メタデータの型を制限する役割のみを持つ。
+confidence: high

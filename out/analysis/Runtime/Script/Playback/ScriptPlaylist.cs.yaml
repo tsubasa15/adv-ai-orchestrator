@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/ScriptPlaylist.cs
+symbols:
+  - name: ScriptPlaylist
+    kind: class
+    purpose: スクリプトから抽出されたコマンドのリストを管理し、リソースのプリロード/解放、およびネスト構造を考慮した再生インデックスの移動を処理する
+    stateful: true
+    dependencies: [Command, Command.IPreloadable, Command.INestedHost, PlaybackSpot, Error, Engine, Awaitable, Async, List<Command>]
+    extension_points: [ReleaseResources (virtualメソッド), Command.IPreloadable (リソース管理インターフェース), Command.INestedHost (ネストホストインターフェース), Command.GetNextPlaybackIndex (コマンドごとの次インデックス決定ロジック)]
+notes: ネスト構造はコマンドのIndentプロパティに基づいて処理される。ExitNestedAtメソッドは外側のホストのGetNextPlaybackIndexを呼び出すことで、ネストの抜け出し順序を制御する。ReleaseResourcesはvirtualだが、内部ではGetRangeとOfTypeでIPreloadableをフィルタリングしてReleaseResourcesを呼び出す。
+confidence: high

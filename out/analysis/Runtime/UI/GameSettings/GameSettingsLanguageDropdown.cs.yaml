@@ -1,0 +1,10 @@
+file: Runtime/UI/GameSettings/GameSettingsLanguageDropdown.cs
+symbols:
+  - name: GameSettingsLanguageDropdown
+    kind: class
+    purpose: 言語/ロケール選択ドロップダウンUIの制御とローカライゼーション状態の同期
+    stateful: true
+    dependencies: [ScriptableDropdown, ITextManager, ILocalizationManager, ICommunityLocalization, Engine, LocaleChangedArgs, ManagedTextPaths, Languages]
+    extension_points: ["GetAvailableLocales: 利用可能なロケールリストの取得ロジックをオーバーライド可能", "InitializeOptions: ドロップダウンオプションの初期化・更新処理をオーバーライド可能", "UpdateSelectedLocale: 選択状態の反映ロジックをオーバーライド可能", "GetLabelForLocale: ロケールコードから表示ラベルへの変換ロジックをオーバーライド可能", "HandleLocaleChanged: ロケール変更イベントのハンドリングをオーバーライド可能"]
+notes: Awake時にEngineの初期化完了イベントとOnLocaleChangedイベントを購読し、状態を同期する。UIComponentは親クラスが提供するドロップダウンコンポーネントを参照している。コミュニティローカライゼーション有効時は著者名のみを表示し、通常時はITextManagerからラベルを取得する。
+confidence: high

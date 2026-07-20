@@ -1,0 +1,10 @@
+file: Runtime/UI/TextReveal/IRevealableText.cs
+symbols:
+  - name: IRevealableText
+    kind: interface
+    purpose: 文字を段階的に表示（リーベル）するUIコンポーネントの契約を定義する
+    stateful: true
+    dependencies: [UnityEngine.Color, UnityEngine.Vector2, AsyncToken]
+    extension_points: [IRevealableTextインターフェースを実装して独自の文字表示ロジックを提供する]
+notes: RevealNextCharsの戻り値がfalseの場合、ページ切り替え等で既にリーベル済みの文字が隠れる可能性があるため、ユーザー確認処理を挟んでから再呼び出しする必要がある。
+confidence: high

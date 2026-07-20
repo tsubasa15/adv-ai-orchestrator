@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/StringUtils.cs
+symbols:
+  - name: StringUtils
+    kind: class
+    purpose: 文字列の操作・解析・フォーマット・圧縮に関するユーティリティメソッドを提供する
+    stateful: false
+    dependencies: [System.StringComparison, System.IO.StringReader, System.IO.MemoryStream, System.IO.Compression.DeflateStream, System.Text.StringBuilder, System.Text.Encoding, UnityEngine.Application, Awaitable]
+    extension_points: []
+notes: 静的クラスであり、すべてのメソッドは拡張メソッドまたは静的メソッドとして実装されている。非同期メソッドはWebGLプラットフォーム向けに同期パスにフォールバックする。Awaitable型を使用しているため、Naninovel独自の非同期ラッパーに依存している。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Commands/Visuals/SpawnLocalizedEffect.cs
+symbols:
+  - name: SpawnLocalizedEffect
+    kind: abstract class
+    purpose: エフェクトゲームオブジェクトの位置・回転・スケールを指定してスポーンするコマンドの基底クラス
+    stateful: false
+    dependencies: [SpawnEffect, DecimalListParameter]
+    extension_points: [GetScenePositionメソッドのオーバーライド, GetPositionメソッドのオーバーライド, GetRotationメソッドのオーバーライド, GetScaleメソッドのオーバーライド]
+notes: SpawnEffectを継承しており、シーン座標（パーセント基準）とワールド座標の両方をpublicフィールドとして公開する。派生クラスはprotectedメソッドをオーバーライドして対応するフィールドを返す必要がある。
+confidence: high

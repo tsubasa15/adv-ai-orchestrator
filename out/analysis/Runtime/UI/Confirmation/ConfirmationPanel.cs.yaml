@@ -1,0 +1,24 @@
+file: Runtime/UI/Confirmation/ConfirmationPanel.cs
+symbols:
+  - name: ConfirmationPanel
+    kind: class
+    purpose: 確認・通知ダイアログの表示制御、入力バインド、メッセージ設定、結果の非同期待機と返却を担うUIコンポーネント
+    stateful: true
+    dependencies:
+      - CustomUI
+      - IConfirmationUI
+      - ILocalizableUI
+      - Button
+      - UnityEvent<string>
+      - Awaitable
+      - Async
+      - LocaleChangedArgs
+      - Inputs
+    extension_points:
+      - ConfirmButton, CancelButton, CloseButton (virtual property)
+      - Confirmed (virtual property)
+      - Initialize, Awake, OnEnable, OnDisable, HandleLocalizationChanged (override)
+      - Confirm(string), Notify(string), Confirm(), Cancel(), SetMessage (virtual)
+      - onMessageChanged (serialized event)
+    notes: VisibleチェックとConfirmed値のポーリングループで結果を返す。ロケール変更時にメッセージを空文字にリセットしてフォント欠落を回避。
+    confidence: high

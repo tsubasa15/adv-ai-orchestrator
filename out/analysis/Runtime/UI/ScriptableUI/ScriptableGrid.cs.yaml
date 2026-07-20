@@ -1,0 +1,20 @@
+file: Runtime/UI/ScriptableUI/ScriptableGrid.cs
+symbols:
+  - name: OnGridPageChangedEvent
+    kind: class
+    purpose: グリッドページ変更時に発火するUnityEvent
+    stateful: false
+    dependencies: [UnityEngine.Events.UnityEvent]
+    extension_points: []
+  - name: ScriptableGrid<TSlot>
+    kind: abstract class
+    purpose: ページネーション機能付きのグリッドUIコンポーネントを管理する
+    stateful: true
+    dependencies: [ScriptableUIComponent<GridLayoutGroup>, ScriptableGridSlot, Button, GridLayoutGroup, Awaitable, Async, Engine, Error]
+    extension_points:
+      - virtualプロパティ: ItemsCount, ItemsPerPage, CurrentPage, PageCount, Slots
+      - virtualメソッド: Initialize, SelectPage, SelectNextPage, SelectPreviousPage, InitializeSlot, Paginate
+      - abstractメソッド: BindSlot (サブクラスで必須実装)
+      - シリアライズフィールド: slotPrototype, itemsPerPage, paginationPanel, previousPageButton, nextPageButton, onPageChanged
+notes: 表示スロットをItemsPerPage個だけインスタンス化し、ページ切り替え時にSetActiveとBindSlotで再利用するオブジェクトプールパターンを採用。Naninovelの非同期エンジン(Awaitable/Async/Engine)に依存しており、BindSlotの実装が必須。
+confidence: high

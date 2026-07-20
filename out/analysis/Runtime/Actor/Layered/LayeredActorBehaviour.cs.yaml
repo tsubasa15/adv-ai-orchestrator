@@ -1,0 +1,10 @@
+file: Runtime/Actor/Layered/LayeredActorBehaviour.cs
+symbols:
+  - name: LayeredActorBehaviour
+    kind: class
+    purpose: GameObject内の子オブジェクト（レイヤー）をZ座順に合成・テクスチャへ描画し、カメラからの直接描画を制御する抽象基底クラス
+    stateful: true
+    dependencies: ["LayeredDrawer", "LayeredCompositor", "Material", "Camera", "RenderTexture", "StringUnityEvent", "BoolUnityEvent"]
+    extension_points: ["CreateDrawer (protected virtual)", "Awake/OnDestroy/OnValidate/OnDrawGizmos (protected virtual)", "GetComposition/ApplyComposition/Render (public virtual)", "Animated/Reversed/SharedRenderMaterial/RenderCamera/CameraMask/Drawer/ActorId (protected virtual properties)", "onAppearanceChanged/onVisibilityChanged (serialized events)", "compositionMap (serialized field for key-value mapping)"]
+notes: OnValidate内でDrawerがnullの場合にCreateDrawerを呼び出すことで、エディタモードでのPrefab開閉時にAwakeが呼ばれないケースを補完している。描画ロジックはDrawerとCompositorに委譲されており、このクラスは状態管理とイベント通知が主責務。
+confidence: high

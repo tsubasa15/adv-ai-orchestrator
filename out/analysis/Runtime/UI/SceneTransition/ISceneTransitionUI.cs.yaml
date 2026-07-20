@@ -1,0 +1,10 @@
+file: Runtime/UI/SceneTransition/ISceneTransitionUI.cs
+symbols:
+  - name: ISceneTransitionUI
+    kind: interface
+    purpose: シーンの遷移処理（開始・終了コマンドの処理）を担当するUIインターフェース
+    stateful: false
+    dependencies: [IManagedUI, Awaitable, Transition, Tween, AsyncToken, Commands]
+    extension_points: [ISceneTransitionUIインターフェースの実装差し替え, CaptureSceneメソッド, Transitionメソッド]
+notes: Commands.StartSceneTransitionおよびCommands.FinishSceneTransitionコマンドと連携してシーン遷移を制御する。Awaitableは非同期処理を返す。
+confidence: high

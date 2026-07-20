@@ -1,0 +1,10 @@
+file: Runtime/Commands/UI/OpenURL.cs
+symbols:
+  - name: OpenURL
+    kind: class
+    purpose: 指定されたURLをデフォルトブラウザで開くコマンド
+    stateful: false
+    dependencies: [Command, StringParameter, ExecutionContext, WebUtils, Awaitable]
+    extension_points: []
+notes: WebGL環境ではApplication.OpenURLの代わりにwindow.open()が呼ばれる。Targetパラメータでブラウザのタブ動作(_self, _blank等)を制御可能。
+confidence: high

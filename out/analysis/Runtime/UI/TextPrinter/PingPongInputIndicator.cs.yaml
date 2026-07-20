@@ -1,0 +1,25 @@
+file: Runtime/UI/TextPrinter/PingPongInputIndicator.cs
+symbols:
+  - name: PingPongInputIndicator
+    kind: class
+    purpose: 入力待ち状態のUIインジケーターを、2色を交互に点滅（ピングポング）させるアニメーションで表示する
+    stateful: true
+    dependencies:
+      - ScriptableUIComponent<RawImage>
+      - IInputIndicator
+      - Engine
+      - ColorUtils
+      - Mathf
+      - UnityEngine.UI.RawImage
+    extension_points:
+      - TintPingPong (protected virtual)
+      - PingColor (protected virtual)
+      - PongColor (protected virtual)
+      - PingPongTime (protected virtual)
+      - RevealTime (protected virtual)
+      - Show (public override)
+      - Hide (public override)
+      - Update (protected virtual)
+      - Unity Inspectorでのシリアライズフィールド設定
+notes: Engine.Time.UnscaledTimeを使用してフレームレート非依存のアニメーションを実現している。Baseクラスから継承したVisibleプロパティとUIComponent.colorを使用し、ChangeVisibilityでフェードイン処理を行う。
+confidence: high

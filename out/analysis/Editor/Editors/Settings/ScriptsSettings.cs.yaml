@@ -1,0 +1,10 @@
+file: Editor/Editors/Settings/ScriptsSettings.cs
+symbols:
+  - name: ScriptsSettings
+    kind: class
+    purpose: シナリオスクリプトの設定UIとリソースパス管理を行うエディタ設定クラス
+    stateful: true
+    dependencies: [ResourcefulSettings<ScriptsConfiguration>, ScriptsConfiguration, IScriptCompiler, ScriptPathRefresher, ScriptFileWatcher, CompilerLocalization, PathUtils, PackagePath]
+    extension_points: [DrawConfigurationEditor(), OverrideConfigurationDrawers(), ScriptsConfigurationのプロパティ設定, IScriptCompilerの実装選択, ScriptPathRefresher.RefreshAll(), ScriptFileWatcher.Initialize]
+notes: IsLegacy/IsLegacyEditorフラグに基づき新旧StoryEditorのUI表示を条件分岐する。CompilerLocalization未設定時にDefaultCompiler.assetを自動ロードする。Refreshボタンでシナリオルートとアセットパスを再スキャンする。
+confidence: high

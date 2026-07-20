@@ -1,0 +1,10 @@
+file: Editor/Tools/ProjectStatsResolver.cs
+symbols:
+  - name: ProjectStatsResolver
+    kind: class
+    purpose: エディタ上でプロジェクトのシナリオスクリプト数、コマンド数、単語数を解析しProjectStatsアセットとして保存・表示する
+    stateful: false
+    dependencies: [ProjectStats, Script, PackagePath, PathUtils, EditorUtility, AssetDatabase, Resources, ScriptableObject]
+    extension_points: []
+notes: 静的クラスであり、Unity Editor APIに依存してアセットの読み書きと進捗バー表示を行う。外部からの拡張や差し替えは不可能。
+confidence: high

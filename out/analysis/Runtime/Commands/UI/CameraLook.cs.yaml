@@ -1,0 +1,10 @@
+file: Runtime/Commands/UI/CameraLook.cs
+symbols:
+  - name: CameraLook
+    kind: class
+    purpose: プレイヤーの入力デバイス（マウスやゲームパッド）に基づいてメインカメラの視点オフセットモードを有効/無効にするコマンド
+    stateful: false
+    dependencies: [Command, BooleanParameter, DecimalListParameter, ExecutionContext, Awaitable, ICameraManager, Engine, ArrayUtils, Vector2]
+    extension_points: [DefaultZone (protected virtual), DefaultSpeed (protected virtual), Execute (override)]
+notes: 実際のカメラ制御はICameraManagerに委譲し、自身は実行状態を保持しない。デフォルト値はvirtualプロパティで提供され、派生クラスでの上書きによるカスタマイズが可能。
+confidence: high

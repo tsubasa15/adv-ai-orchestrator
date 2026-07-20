@@ -1,0 +1,22 @@
+file: Runtime/Actor/Sprite/SpriteBackground.cs
+symbols:
+  - name: SpriteBackground
+    kind: class
+    purpose: 背景をスプライトとして表現するアクターの実装
+    stateful: true
+    dependencies:
+      - SpriteActor<BackgroundMetadata>
+      - IBackgroundActor
+      - BackgroundMatcher
+      - StandaloneAppearanceLoader<Texture2D>
+      - BackgroundMetadata
+      - Texture2D
+      - Awaitable
+      - TransitionalRenderer
+    extension_points:
+      - Initializeメソッドのオーバーライド
+      - Disposeメソッドのオーバーライド
+      - ActorResources属性によるリソース設定
+      - コンストラクタ引数による依存性注入
+notes: BackgroundMatcherを初期化時に作成し、Dispose時に停止する。AwaitableはNaninovel独自の非同期型。
+confidence: high

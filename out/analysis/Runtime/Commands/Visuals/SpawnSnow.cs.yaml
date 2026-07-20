@@ -1,0 +1,10 @@
+file: Runtime/Commands/Visuals/SpawnSnow.cs
+symbols:
+  - name: SpawnSnow
+    kind: class
+    purpose: 雪のパーティクルエフェクトを生成・制御するコマンド
+    stateful: false
+    dependencies: [SpawnLocalizedEffect, DecimalParameter, StringListParameter]
+    extension_points: [Path プロパティ, DestroyWhen プロパティ, GetSpawnParameters() メソッド, GetDestroyParameters() メソッド]
+notes: Intensityパラメータが0に設定されるとDestroyWhenプロパティ経由でエフェクトの破棄がトリガーされる。FadeDurationは生成時のフェードイン時間と破棄時のフェードアウト時間の両方に使用される。
+confidence: high

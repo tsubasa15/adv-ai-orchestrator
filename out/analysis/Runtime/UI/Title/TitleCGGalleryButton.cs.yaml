@@ -1,0 +1,10 @@
+file: Runtime/UI/Title/TitleCGGalleryButton.cs
+symbols:
+  - name: TitleCGGalleryButton
+    kind: class
+    purpose: CGギャラリーUIを表示するためのボタンコンポーネント
+    stateful: false
+    dependencies: [ScriptableButton, Engine, IUIManager, ICGGalleryUI]
+    extension_points: [DisableIfNoCG (virtualメソッド)]
+notes: AwakeとOnDestroyでEngine.OnInitializationFinishedイベントの購読・解除を行い、初期化完了タイミングでCGギャラリーUIの有無に応じてボタンのアクティブ状態を制御する。DisableIfNoCGはvirtual修飾子により継承クラスでの挙動上書きが可能。
+confidence: high

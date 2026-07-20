@@ -1,0 +1,10 @@
+file: Runtime/Common/Events/UnityEvents.cs
+symbols:
+  - name: UnityEvents
+    kind: class
+    purpose: Naninovelエンジンの初期化・破棄イベントをUnityEvent経由で派生クラスにルーティングする基本クラス
+    stateful: false
+    dependencies: [Engine, MonoBehaviour]
+    extension_points: [HandleEngineInitialized (abstract), HandleEngineDestroyed (abstract), OnEnable (virtual), OnDisable (virtual)]
+notes: OnEnable/OnDisableでEngineの初期化状態をチェックし、既に初期化済みなら即時処理、未初期化なら完了イベントを購読する。これによりエディタ再生時やシーン遷移時の状態不一致を防ぐ。派生クラスは抽象メソッドを必ず実装する必要がある。
+confidence: high

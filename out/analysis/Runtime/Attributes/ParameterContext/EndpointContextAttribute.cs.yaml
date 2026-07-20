@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/EndpointContextAttribute.cs
+symbols:
+  - name: EndpointContextAttribute
+    kind: class
+    purpose: StringParameterや文字列関数パラメータをナビゲーションエンドポイント（スクリプトパスとラベル）に関連付け、外部ツール用のコンテキストを提供するための属性
+    stateful: false
+    dependencies: [ParameterContextAttribute, ValueContextType]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイル属性が適用されており、エディタビルドでは無効化される。sealed属性により継承不可。
+confidence: high

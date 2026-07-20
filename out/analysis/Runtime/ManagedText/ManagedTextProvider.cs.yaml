@@ -1,0 +1,20 @@
+file: Runtime/ManagedText/ManagedTextProvider.cs
+symbols:
+  - name: ManagedTextProvider
+    kind: class
+    purpose: Unityイベントを介してゲームオブジェクトに管理されたテキスト値を提供する
+    stateful: true
+    dependencies:
+      - UnityEngine.MonoBehaviour
+      - UnityEngine.Events.UnityEvent
+      - Naninovel.Engine
+      - Naninovel.ITextManager
+      - Naninovel.ILocalizationManager
+      - Naninovel.LocaleChangedArgs
+      - Naninovel.ManagedTextPaths
+    extension_points:
+      - シリアライズフィールドによるdocument, key, defaultValueの設定
+      - onValueChanged UnityEventによる外部イベント購読
+      - Engine.GetServiceOrErrによるITextManager/ILocalizationManagerのDI差し替え
+notes: 非同期でドキュメントをロードし、ローカライゼーション変更時に自動でテキスト値を更新する。ドキュメント未ロード時はawaitで待機する。
+confidence: high

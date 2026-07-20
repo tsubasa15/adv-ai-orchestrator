@@ -1,0 +1,10 @@
+file: Runtime/Engine/EngineEvents.cs
+symbols:
+  - name: EngineEvents
+    kind: class
+    purpose: エンジンの主要APIをUnityEventにルーティングし、ライフサイクルイベントを外部公開するUnityコンポーネント
+    stateful: true
+    dependencies: [Engine, RuntimeInitializer, UnityEvent, BoolUnityEvent, FloatUnityEvent, UnityEvents]
+    extension_points: ["OnEnable: ライフサイクル開始時のイベント購読を拡張可能", "OnDisable: ライフサイクル終了時のイベント解除を拡張可能", "HandleEngineInitialized: 初期化完了時のイベント発火ロジックを拡張可能", "HandleEngineDestroyed: 破棄時のイベント発火ロジックを拡張可能"]
+notes: Unityコンポーネントとしてシーンに配置可能。OnEnable/OnDisableでEngine.OnInitializationProgressを購読し、HandleEngineInitialized/Destroyedで各UnityEventを発火する。InitializeEngineはForget()により非ブロッキングで非同期初期化を実行。
+confidence: high

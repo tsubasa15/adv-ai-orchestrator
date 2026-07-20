@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Character/CharacterLipSyncer.cs
+symbols:
+  - name: CharacterLipSyncer
+    kind: class
+    purpose: 指定されたキャラクターの音声再生・テキスト表示状態に基づき、発話中フラグを管理する
+    stateful: true
+    dependencies: ["IDisposable", "IAudioManager", "ITextPrinterManager", "Engine", "PrintMessageArgs", "Action<bool>"]
+    extension_points: ["SyncAllowed プロパティ"]
+notes: 音声トラックの再生終了イベントを優先して監視し、音声がない場合にのみテキスト表示終了イベントで発話状態を解除する。Dispose時にイベント購読を解除するが、HandlePrintFinished内でもOnPrintFinishedの解除を行うため、実装上の重複がある。
+confidence: high

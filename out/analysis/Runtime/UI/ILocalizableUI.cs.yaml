@@ -1,0 +1,10 @@
+file: Runtime/UI/ILocalizableUI.cs
+symbols:
+  - name: ILocalizableUI
+    kind: interface
+    purpose: ローカライゼーション変更時にUIに通知するためのインターフェース
+    stateful: false
+    dependencies: [Awaitable, LocaleChangedArgs]
+    extension_points: [HandleLocalizationChangedメソッドの実装によるローカライゼーション変更時のカスタムUI更新処理]
+notes: コメントにIManagedUIへの言及があるが、実際のコードでは継承関係は定義されていない。Awaitableは非同期処理を返すことを示す。
+confidence: high

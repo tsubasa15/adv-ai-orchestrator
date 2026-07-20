@@ -1,0 +1,27 @@
+file: Runtime/UI/GameSettings/GameSettingsMenu.cs
+symbols:
+  - name: GameSettingsMenu
+    kind: class
+    purpose: ゲーム設定メニューのUI表示・タブ切替・入力処理・設定保存を担当する
+    stateful: true
+    dependencies:
+      - CustomUI
+      - ISettingsUI
+      - CanvasGroup
+      - Toggle
+      - IntUnityEvent
+      - IStateManager
+      - ITextManager
+      - TMP_Dropdown
+      - InteractionBlocker
+      - Inputs
+      - EventUtils
+      - Engine
+    extension_points:
+      - Tabs プロパティ (virtual)
+      - SaveSettingsAndHide メソッド (virtual)
+      - HandleCancelInput メソッド (virtual)
+      - HandleTabInput メソッド (virtual)
+      - onTabChanged イベント (Inspector設定可能)
+notes: 設定保存時にInteractionBlockerで入力競合を防止。キャンセル入力時はドロップダウンが開いていないか確認してから保存・非表示を実行。非同期処理はForget()で破棄パターンを採用。
+confidence: high

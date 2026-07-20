@@ -1,0 +1,38 @@
+file: Runtime/Actor/Common/IActorManager.cs
+symbols:
+  - name: IActorManager
+    kind: interface
+    purpose: アクターの生成・破棄・参照・状態・外観リソースローダーの管理を行うサービスインターフェース
+    stateful: false
+    dependencies:
+      - IEngineService
+      - IActor
+      - ActorManagerConfiguration
+      - ActorMetadata
+      - ActorState
+      - IResourceLoader
+      - Awaitable
+    extension_points:
+      - IEngineService実装としてのサービス登録・差し替え
+      - ActorManagerConfigurationプロパティによる設定注入
+      - OnActorAdded/OnActorRemovedイベントによる外部監視
+      - ManageActor/UnmanageActorによる外部インスタンスのライフサイクル管理
+  - name: IActorManager<TActor, TState, TMeta, TConfig>
+    kind: interface
+    purpose: 型安全なアクター管理およびゲーム状態連携を提供するジェネリック版サービスインターフェース
+    stateful: true
+    dependencies:
+      - IActorManager
+      - IEngineService
+      - IStatefulService
+      - GameStateMap
+      - ActorState
+      - ActorMetadata
+      - ActorManagerConfiguration
+      - Awaitable
+    extension_points:
+      - ジェネリック型パラメータによるカスタムアクター/状態/メタデータ/設定への拡張
+      - IStatefulService<GameStateMap>実装による状態管理連携
+      - 基本インターフェースのメソッドオーバーライドによる動作カスタマイズ
+notes: 両インターフェースは抽象定義であり、具体的な実装ロジックは別ファイルに存在する。ジェネリック版は型制約により型安全なAPIと状態管理を提供する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Placeholder/PlaceholderBackgroundMetadata.cs
+symbols:
+  - name: PlaceholderBackgroundMetadata
+    kind: class
+    purpose: PlaceholderBackgroundのメタデータ（設定情報）を保持するデータコンテナ
+    stateful: false
+    dependencies: [CustomMetadata<PlaceholderBackground>, PlaceholderBackground, PlaceholderBackgroundAppearance]
+    extension_points: []
+notes: シリアライズ属性が付与された単純なデータクラスであり、ロジックや拡張ポイントは実装されていない
+confidence: high

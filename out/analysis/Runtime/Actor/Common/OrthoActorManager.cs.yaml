@@ -1,0 +1,24 @@
+file: Runtime/Actor/Common/OrthoActorManager.cs
+symbols:
+  - name: OrthoActorManager<TActor, TState, TMeta, TConfig>
+    kind: class
+    purpose: 正投影カメラ空間におけるアクターの生成・位置管理・Z軸深度制御を行う抽象ベースクラス
+    stateful: true
+    dependencies:
+      - ActorManager
+      - IActor
+      - ActorState
+      - OrthoActorMetadata
+      - OrthoActorManagerConfiguration
+      - CameraConfiguration
+      - Vector2
+      - Awaitable
+    extension_points:
+      - GlobalSceneOrigin (virtual property)
+      - ZOffset (virtual property)
+      - TopmostZPosition (virtual property)
+      - MoveActorToBottom (virtual method)
+      - ConstructActor (override method)
+      - CameraConfiguration (constructor injection)
+notes: Z軸方向のアクター重なり順序は生成順に基づきZStepで制御される。MoveActorToBottomはピボットとスケールを考慮してシーン下端に配置する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/BooleanParameter.cs
+symbols:
+  - name: BooleanParameter
+    kind: class
+    purpose: シリアライズ可能なnull許容bool値を持つコマンドパラメータを表す
+    stateful: true
+    dependencies: [CommandParameter<bool>, RawValue, NullableBoolean]
+    extension_points: [ParseRawメソッドのオーバーライド]
+notes: ParseRaw内でParseBooleanTextとInterpolatePlainTextを呼び出しており、実際のテキストパース処理は外部メソッドに委譲されている。implicit operatorによりboolおよびNullableBooleanとの双方向暗黙変換が定義されている。
+confidence: high

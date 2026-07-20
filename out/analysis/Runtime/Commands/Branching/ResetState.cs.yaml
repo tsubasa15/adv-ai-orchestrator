@@ -1,0 +1,10 @@
+file: Runtime/Commands/Branching/ResetState.cs
+symbols:
+  - name: ResetState
+    kind: class
+    purpose: エンジンサービスとリソースをリセットし、初期状態に戻すコマンド
+    stateful: false
+    dependencies: [IStateManager, Engine, StringListParameter, ExecutionContext, Command]
+    extension_points: [Executeメソッドのオーバーライド, Exclude/Onlyパラメータによるリセット対象の制御]
+notes: ExcludeとOnlyパラメータは排他的に動作する。Only指定時は指定されたサービス以外を除外してリセットする。実際のリセット処理はIStateManagerに委譲される。
+confidence: high

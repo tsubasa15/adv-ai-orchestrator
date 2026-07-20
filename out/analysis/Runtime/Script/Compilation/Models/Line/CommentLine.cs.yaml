@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Line/CommentLine.cs
+symbols:
+  - name: CommentLine
+    kind: class
+    purpose: スクリプト作者によるコメント/解説を表す行データ
+    stateful: true
+    dependencies: [ScriptLine]
+    extension_points: []
+notes: commentTextフィールドは[SerializeField]でシリアライズ対象だが、公開プロパティCommentTextは読み取り専用。基底クラスScriptLineから行インデックス・インデント・ハッシュ値を継承する。
+confidence: high

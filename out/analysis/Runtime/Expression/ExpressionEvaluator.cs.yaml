@@ -1,0 +1,21 @@
+file: Runtime/Expression/ExpressionEvaluator.cs
+symbols:
+  - name: ExpressionEvaluator
+    kind: class
+    purpose: スクリプト式のパースと評価を実行する静的ユーティリティクラス
+    stateful: false
+    dependencies:
+      - IExpression
+      - IOperand
+      - ICommandParameter
+      - Parser
+      - Evaluator
+      - ExpressionFunctions
+      - Compiler
+      - ITextManager
+      - ICustomVariableManager
+      - Engine
+    extension_points:
+      - ExpressionFunctions.Resolve()によるカスタム関数の動的登録
+notes: 静的コンストラクタでParserとEvaluatorを初期化。AsyncLocalを使用して評価中のコンテキストをスレッドセーフに管理。ResolveVariableはScriptConstantPrefix接頭辞で定数と変数を区別し、InvokeMethodはリフレクションで関数を呼び出す。
+confidence: high

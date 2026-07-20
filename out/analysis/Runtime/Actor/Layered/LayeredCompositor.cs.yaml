@@ -1,0 +1,10 @@
+file: Runtime/Actor/Layered/LayeredCompositor.cs
+symbols:
+  - name: LayeredCompositor
+    kind: class
+    purpose: レイヤーのコンポジション式を構築・適用し、指定された文字列形式でレイヤーの有効化・無効化・選択を制御する
+    stateful: true
+    dependencies: [ILayeredRendererLayer, Text, Error, Engine, ListPool<T>, StringBuilder, IReadOnlyCollection<KeyValuePair<string, string>>]
+    extension_points: []
+notes: ReadOnlySpan<char>を活用した効率的な文字列解析。ListPoolによる一時コレクションの再利用。ILayeredRendererLayerのEnabledプロパティを直接変更する副作用あり。エイリアス展開とグループスコープ判定を内部で完結。
+confidence: high

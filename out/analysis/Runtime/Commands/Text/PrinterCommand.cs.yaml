@@ -1,0 +1,26 @@
+file: Runtime/Commands/Text/PrinterCommand.cs
+symbols:
+  - name: PrinterCommand
+    kind: class
+    purpose: テキストプリンターを操作するコマンドの抽象基底クラス。プリンターIDの解決、リソース管理、プリンターアクターの取得を定義する
+    stateful: false
+    dependencies:
+      - Command
+      - ITextPrinterManager
+      - ICharacterManager
+      - TextPrintersConfiguration
+      - ITextPrinterActor
+      - Awaitable
+      - AsyncToken
+      - Engine
+    extension_points:
+      - AssignedPrinterId (抽象プロパティ、派生クラスで必須実装)
+      - AssignedAuthorId (仮想プロパティ、デフォルトはnull)
+      - Printers (仮想プロパティ、ITextPrinterManagerサービスの取得をオーバーライド可能)
+      - Characters (仮想プロパティ、ICharacterManagerサービスの取得をオーバーライド可能)
+      - Configuration (仮想プロパティ、プリンター設定の取得をオーバーライド可能)
+      - PreloadResources (仮想メソッド、リソースプリロード処理の拡張)
+      - ReleaseResources (仮想メソッド、リソース解放処理の拡張)
+      - GetOrAddPrinter (仮想メソッド、プリンターIDの解決ロジックおよびアクター取得処理の拡張)
+notes: プリンターIDの解決はAssignedPrinterIdを優先し、空の場合はAssignedAuthorIdからキャラクターメタデータ内のLinkedPrinterを参照する。非同期処理にはNaninovel独自のAwaitableとAsyncTokenを使用。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/OrthoActorManagerConfiguration.cs
+symbols:
+  - name: OrthoActorManagerConfiguration<TMeta>
+    kind: class
+    purpose: 正投影カメラ用アクターマネージャーの生成設定値を定義する抽象クラス
+    stateful: false
+    dependencies: [ActorManagerConfiguration<TMeta>, ActorMetadata, Vector2]
+    extension_points: [public fields (SceneOrigin, ZOffset, ZStep) for Unity Inspector configuration, abstract class design for inheritance]
+notes: SceneOriginは位置計算には影響しない。ZOffsetとZStepはアクター生成時の深度制御およびz-fighting防止用。
+confidence: high

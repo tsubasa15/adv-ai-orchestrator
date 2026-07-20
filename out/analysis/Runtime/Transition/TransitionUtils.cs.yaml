@@ -1,0 +1,10 @@
+file: Runtime/Transition/TransitionUtils.cs
+symbols:
+  - name: TransitionUtils
+    kind: class
+    purpose: 遷移エフェクトの名前解決、シェーダーキーワードの生成・有効化、デフォルトパラメータの取得、マテリアルの遷移状態管理を行う静的ユーティリティ
+    stateful: false
+    dependencies: [StringParameter, Command, Compiler, TransitionType, Material, Vector4]
+    extension_points: []
+notes: 静的クラスであり継承やオーバーライドによる拡張は不可。遷移名の大文字小文字を区別しない処理が各メソッドに実装されている。Compilerによるローカライズ対応を直接参照している。
+confidence: high

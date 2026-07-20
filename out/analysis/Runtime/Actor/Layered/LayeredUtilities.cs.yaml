@@ -1,0 +1,10 @@
+file: Runtime/Actor/Layered/LayeredUtilities.cs
+symbols:
+  - name: LayeredUtilities
+    kind: class
+    purpose: 階層アクターの共通ユーティリティ（トランスフォーム階層を遡ってグループ名を構築）
+    stateful: false
+    dependencies: [Transform, LayeredActorBehaviour]
+    extension_points: []
+notes: トランスフォームの親を while ループで辿り、LayeredActorBehaviour が付与された親オブジェクトまでの名前パスを構築する。static クラスであり状態を保持しない。
+confidence: high

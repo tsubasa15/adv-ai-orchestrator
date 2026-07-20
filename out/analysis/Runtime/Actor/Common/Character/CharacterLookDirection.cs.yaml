@@ -1,0 +1,17 @@
+file: Runtime/Actor/Common/Character/CharacterLookDirection.cs
+symbols:
+  - name: CharacterLookDirection
+    kind: enum
+    purpose: キャラクターの視線方向を表す列挙体
+    stateful: false
+    dependencies: []
+    extension_points: []
+  - name: CharacterLookDirectionExtensions
+    kind: class
+    purpose: 視線方向列挙体をUnityのVector2型に変換する拡張メソッドを提供
+    stateful: false
+    dependencies:
+      - Vector2
+    extension_points: []
+notes: 拡張メソッドはC#のswitch式を使用して簡潔に実装されている。外部からの拡張や設定変更は想定されていない。
+confidence: high

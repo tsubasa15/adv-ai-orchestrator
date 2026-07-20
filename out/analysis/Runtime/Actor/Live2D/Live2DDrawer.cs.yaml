@@ -1,0 +1,10 @@
+file: Runtime/Actor/Live2D/Live2DDrawer.cs
+symbols:
+  - name: Live2DDrawer
+    kind: class
+    purpose: Live2DコントローラーのメッシュをCommandBufferとRenderTextureを用いてTransitionalRendererへ描画する
+    stateful: true
+    dependencies: [Live2DController, TransitionalRenderer, Live2DDrawable, CommandBuffer, RenderTexture, RenderCanvas, CubismSortingMode]
+    extension_points: []
+notes: 一時的なRenderTextureの生成・解放管理、Cubismモデルのメッシュビルド強制更新、ソートモードに応じた描画順序の制御、CommandBufferによるオフスクリーンレンダリング処理が含まれる。NANINOVEL_ENABLE_LIVE2Dマクロで条件コンパイルされる。
+confidence: high

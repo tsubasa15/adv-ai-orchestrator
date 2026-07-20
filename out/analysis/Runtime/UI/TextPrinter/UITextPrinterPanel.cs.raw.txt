@@ -1,0 +1,40 @@
+file: Runtime/UI/TextPrinter/UITextPrinterPanel.cs
+symbols:
+  - name: UITextPrinterPanel
+    kind: class
+    purpose: 印刷されたテキストメッセージの表示制御、フォーマット、表示進行度管理を行う抽象UIクラス
+    stateful: true
+    dependencies:
+      - CustomUI
+      - IManagedUI
+      - CanvasGroup
+      - RectTransform
+      - Color
+      - MessageTemplate
+      - PrintedMessage
+      - LocalizableText
+      - ICharacterManager
+      - IScriptPlayer
+      - Engine
+      - Awaitable
+      - AsyncToken
+      - ColorUnityEvent
+    extension_points:
+      - RevealProgress (abstract property: 表示進行度を取得・設定)
+      - Appearance (abstract property: 外観設定を取得・設定)
+      - SetMessages (abstract method: 印刷するメッセージを割り当て)
+      - AddMessage (abstract method: メッセージを追加)
+      - AppendText (abstract method: 最後のメッセージにテキストを追加または新規作成)
+      - RevealMessages (abstract method: 文字単位での表示アニメーション制御)
+      - SetAwaitInputIndicatorVisible (abstract method: 入力待機インジケーターの表示制御)
+      - Content (virtual property: 変換に使用するRectTransform)
+      - TintColor (virtual property: 色調設定)
+      - DefaultTemplates (virtual property: デフォルトのフォーマットテンプレート)
+      - AnchoringAllowed (virtual property: 自動配置の許可)
+      - SetTemplates (virtual method: フォーマットテンプレートの設定)
+      - SetTintColor (virtual method: 色調設定の実装とイベント発行)
+      - FormatMessage (virtual method: メッセージのテンプレート適用によるフォーマット処理)
+      - HandleAwaitInput (virtual method: 入力待機状態のイベントハンドラ)
+      - Serialized fields: content, defaultTemplates, onTintChanged (Inspectorでの設定可能)
+notes: @showUI/@hideUIコマンドの使用を明示的に拒否し、プリンター専用コマンドの使用を強制する。Awake時にIScriptPlayerとICharacterManagerをEngineから取得し、待機入力イベントを購読する。FormatMessageは著者ラベルとテンプレートを適用するが、実際のUI描画とアニメーションは具象クラスに委譲されている。
+confidence: high

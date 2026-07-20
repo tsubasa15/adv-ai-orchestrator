@@ -1,0 +1,21 @@
+file: Runtime/Actor/Common/CustomMetadata.cs
+symbols:
+  - name: CustomMetadata<TActor>
+    kind: class
+    purpose: 指定したIActor実装型に対応するシリアライズ可能なカスタムメタデータを定義するための抽象ジェネリッククラス
+    stateful: false
+    dependencies:
+      - IActor
+      - CustomMetadata
+      - ActorMetadata
+    extension_points:
+      - 継承によるカスタムメタデータ型の定義
+  - name: CustomMetadata
+    kind: class
+    purpose: ジェネリック引数なしのカスタムメタデータ用抽象ベースクラス
+    stateful: false
+    dependencies: []
+    extension_points:
+      - 継承によるカスタムメタデータ型の定義
+notes: コメントによると、このクラスを継承してシリアライズ可能なフィールドを追加することで、Naninovelのアクターエディタにカスタムデータが追加され、ActorMetadata.GetCustomData<TData>でランタイムにアクセス可能になる。実際のデータ保持・シリアライズ処理はActorMetadata側で実装されている。
+confidence: high

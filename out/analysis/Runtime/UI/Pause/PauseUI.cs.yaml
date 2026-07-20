@@ -1,0 +1,10 @@
+file: Runtime/UI/Pause/PauseUI.cs
+symbols:
+  - name: PauseUI
+    kind: class
+    purpose: 一時停止時のUI表示・非表示を管理する
+    stateful: false
+    dependencies: [CustomUI, IPauseUI, Awaitable, Inputs, Async]
+    extension_points: [Initialize (virtual/override), IPauseUI (インターフェース実装)]
+notes: BindInputによる入力バインディングとToggleVisibility/Hideによる表示制御をInitializeメソッド内で設定している。親クラスCustomUIから継承されたメソッドを使用しており、IPauseUIのドキュメントは<inheritdoc>で親に委譲している。
+confidence: high

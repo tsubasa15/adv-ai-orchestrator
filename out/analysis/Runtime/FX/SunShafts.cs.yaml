@@ -1,0 +1,24 @@
+file: Runtime/FX/SunShafts.cs
+symbols:
+  - name: SunShafts
+    kind: class
+    purpose: パーティクルシステムを用いた太陽光線エフェクトの生成・破棄・強度フェード管理
+    stateful: true
+    dependencies:
+      - UnityEngine.MonoBehaviour
+      - UnityEngine.ParticleSystem
+      - UnityEngine.ParticleSystemRenderer
+      - Naninovel.Commands.Spawn
+      - Naninovel.Commands.DestroySpawned
+      - Naninovel.Engine
+      - Naninovel.FX.Tweener
+      - Naninovel.FX.FloatTween
+      - Naninovel.FX.Awaitable
+      - Naninovel.FX.AsyncToken
+      - Naninovel.Configuration.BackgroundsConfiguration
+    extension_points:
+      - public virtual SetSpawnParameters (派生クラスでのパラメータ解析処理のオーバーライド)
+      - Spawn.IParameterized / Spawn.IAwaitable / DestroySpawned.IParameterized / DestroySpawned.IAwaitable インターフェース実装による外部コマンドシステムとの統合
+      - シリアライズフィールドによるデフォルト値のカスタマイズ
+notes: Awake時に背景レイヤーのZオフセットを参照して位置を固定し、パーティクルのプレウォーム防止のために即時再生を行う。強度変化はTweenerによる補間処理でMaterialのアルファチャンネルに反映する。
+confidence: high

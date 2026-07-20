@@ -1,0 +1,18 @@
+file: Runtime/Commands/Branching/ClearChoiceHandler.cs
+symbols:
+  - name: ClearChoiceHandler
+    kind: class
+    purpose: 指定された選択肢ハンドラから選択肢を削除し、オプションでハンドラを非表示にするコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - IChoiceHandlerManager
+      - IChoiceHandlerActor
+      - StringParameter
+      - BooleanParameter
+      - ExecutionContext
+      - Engine
+    extension_points:
+      - RemoveAllChoices (protected virtual): 選択肢の削除処理をサブクラスで上書き可能
+notes: RentActors/RentChoicesで安全にコレクションをイテレート。HandlerIdに"*"を指定すると全ハンドラを対象とする。存在しないHandlerIdの場合はWarnを出力してAsync.Completedを返す。文字列比較にはEqualsOrdinalを使用。
+confidence: high

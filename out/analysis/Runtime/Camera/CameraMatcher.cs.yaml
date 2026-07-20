@@ -1,0 +1,18 @@
+file: Runtime/Camera/CameraMatcher.cs
+symbols:
+  - name: CameraMatcher
+    kind: abstract class
+    purpose: カメラのアスペクト比やサイズに合わせて対象オブジェクトのスケールを継続的に調整する
+    stateful: true
+    dependencies: [ICameraManager, AspectMatchMode, AspectMatcher, Async, UnityEngine.Object]
+    extension_points:
+      - TryGetReferenceSize (抽象: 基準サイズの取得を子クラスで実装)
+      - ApplyScale (抽象: 計算されたスケール係数を対象に適用)
+      - IsMatchRequired (virtual: 再マッチング判定のフック)
+      - TryGetCameraSize (virtual: カメラサイズ取得ロジック)
+      - Match (virtual: マッチング処理の本体)
+      - EvaluateScaleFactor (virtual: スケール係数計算ロジック)
+      - Start / Stop (virtual: 処理の開始・停止)
+      - MatchMode / CustomMatchRatio (public property: マッチングモードと比率設定)
+notes: 毎フレーム終了時にカメラと基準サイズの差分を監視し、スケールを適用する非同期ループで動作する。TryGetReferenceSizeとApplyScaleは抽象メソッドのため、具体的な実装クラスで定義する必要がある。IDisposableを実装しCancellationTokenSourceの破棄を行う。
+confidence: high

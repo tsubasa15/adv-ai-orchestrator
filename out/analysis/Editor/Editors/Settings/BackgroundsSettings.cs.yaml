@@ -1,0 +1,10 @@
+file: Editor/Editors/Settings/BackgroundsSettings.cs
+symbols:
+  - name: BackgroundsSettings
+    kind: class
+    purpose: 背景リソースのUnityエディタ設定UIとメタデータ管理を担う設定エディタ
+    stateful: true
+    dependencies: ["OrthoActorManagerSettings", "BackgroundsConfiguration", "IBackgroundActor", "BackgroundMetadata", "BackgroundMetadataEditor", "MetadataEditor", "SerializedProperty", "CharactersConfiguration", "ActorPosesEditor", "MenuPath"]
+    extension_points: ["OverrideConfigurationDrawers (設定ドローアの追加・置換)", "OnGUI (カスタムGUIロジックの挿入)", "OrthoActorManagerSettingsから継承するvirtualメンバ"]
+notes: MainActorの編集リクエストをstaticフィールドで管理し、メニューから開いた際に自動選択する仕組みを持つ。OverrideConfigurationDrawersでキャラクター設定のSharedPosesドローアを背景設定に統合している。
+confidence: high

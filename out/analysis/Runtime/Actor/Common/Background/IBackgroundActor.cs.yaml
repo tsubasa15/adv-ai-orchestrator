@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Background/IBackgroundActor.cs
+symbols:
+  - name: IBackgroundActor
+    kind: interface
+    purpose: シーン上の背景アクターを表すための契約インターフェース
+    stateful: false
+    dependencies: [IActor]
+    extension_points: [実装クラスを作成することでカスタム背景アクターを拡張可能]
+notes: 空のインターフェースであり、IActorの機能を継承して背景アクターであることを示すマーカーとして機能する。
+confidence: high

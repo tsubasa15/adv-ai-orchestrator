@@ -1,0 +1,10 @@
+file: Runtime/UI/Movie/IMovieUI.cs
+symbols:
+  - name: IMovieUI
+    kind: interface
+    purpose: ムービーの表示・レンダリングを定義する
+    stateful: false
+    dependencies: [Texture, IManagedUI]
+    extension_points: [SetMovieTextureメソッドの実装, IManagedUIインターフェースの継承]
+notes: インターフェースのため状態を保持しない。実装クラスがTextureの管理と実際の描画処理を独自に実装する必要がある。XMLコメントよりIMoviePlayerと連携してムービーを提示する役割を持つ。
+confidence: high

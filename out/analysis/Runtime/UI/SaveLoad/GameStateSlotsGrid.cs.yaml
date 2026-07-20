@@ -1,0 +1,10 @@
+file: Runtime/UI/SaveLoad/GameStateSlotsGrid.cs
+symbols:
+  - name: GameStateSlotsGrid
+    kind: class
+    purpose: セーブロード用のゲーム状態スロットグリッドUIを管理・バインドする
+    stateful: true
+    dependencies: [ScriptableGrid<GameStateSlot>, GameStateSlot, GameStateMap, Awaitable]
+    extension_points: [BindSlot (virtual/override), Initialize (new/override)]
+notes: Initializeメソッドで外部からコールバックとデータ取得関数を注入する設計。BindSlotはスロット番号と状態マップを直接バインドするオーバーロードと、インデックスから状態を取得してバインドするオーバーロードの2種類が存在。
+confidence: high

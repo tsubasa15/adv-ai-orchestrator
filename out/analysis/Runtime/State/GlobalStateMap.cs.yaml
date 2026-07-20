@@ -1,0 +1,10 @@
+file: Runtime/State/GlobalStateMap.cs
+symbols:
+  - name: GlobalStateMap
+    kind: class
+    purpose: シリアライズ可能なエンジンサービスのグローバル状態を表す
+    stateful: false
+    dependencies: [StateMap]
+    extension_points: []
+notes: StateMap.Withを呼び出すためのファクトリメソッドを提供するのみ。インスタンス状態を持たない。
+confidence: high

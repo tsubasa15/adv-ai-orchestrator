@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ReadOnlyAttribute.cs
+symbols:
+  - name: ReadOnlyAttribute
+    kind: class
+    purpose: Unityエディタ上でフィールドの編集を不可にする属性
+    stateful: false
+    dependencies: [UnityEngine.PropertyAttribute]
+    extension_points: []
+notes: クラス定義に[Conditional("UNITY_EDITOR")]が直接付与されている。通常Conditionalはメソッド呼び出しのコンパイル時抑制に使用されるため、この属性の適用箇所やビルド動作への影響はコードのみからは特定できない。
+confidence: high

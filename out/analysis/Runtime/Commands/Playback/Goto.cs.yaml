@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/Goto.cs
+symbols:
+  - name: Goto
+    kind: class
+    purpose: シナリオスクリプトの再生位置を指定パスまたはラベルへ移動・切り替えるコマンド
+    stateful: false
+    dependencies: [Command, Command.INavigator, IScriptManager, IScriptPlayer, IScriptLoader, IStateManager, ResourceProviderConfiguration, StateConfiguration, ResourcePolicy, LoadingScreen, Engine, StringParameter, StringListParameter, BooleanParameter, ExecutionContext, IScriptTrack]
+    extension_points: [virtual メソッド (TryGetScriptPathAndLabel, ShouldNavigatePlayedScript, NavigatePlayedScript, ShouldMaskWithLoadingScreen, NavigateOtherScript, ShouldResetAll, ShouldResetSpecific, Scripts, Player, Loader, Policy), DontResetAttribute (サービスリセット除外用), ResetState パラメータ (リセット制御フラグ/サービス名指定), Hold/Release パラメータ (リソース管理連動制御)]
+notes: 同一スクリプト内ラベル移動と他スクリプトロード移動で処理を分岐。リセット動作は設定とパラメータの優先順位で決定。LoadingScreen表示条件はリソースポリシーとHold/Release設定に依存。
+confidence: high

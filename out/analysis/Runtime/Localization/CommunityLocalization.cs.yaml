@@ -1,0 +1,25 @@
+file: Runtime/Localization/CommunityLocalization.cs
+symbols:
+  - name: CommunityLocalization
+    kind: class
+    purpose: コミュニティローカライゼーションのリソース初期化、フォント読み込み、およびエジェクト処理を管理するサービス
+    stateful: true
+    dependencies:
+      - ICommunityLocalization
+      - IResourceProviderManager
+      - IResourceLoader<TextAsset>
+      - ResourceLoader<TextAsset>
+      - LocalResourceProvider
+      - TxtToTextAssetConverter
+      - ManagedTextPaths
+      - LocalizationEjector
+      - ILocalizationManager
+      - Engine
+      - IOUtils
+      - TMP_FontAsset
+    extension_points:
+      - Active, Author, Root, InfoFilePath, TextFolder, ScriptFolder, FontFileName プロパティのオーバーライド
+      - InitializeService, ResetService, DestroyService, CreateTextLoader, LoadFont, IsPlatformSupported, IsEjectionRequested, Eject, ResolveInfo メソッドのオーバーライド
+      - ICommunityLocalization インターフェースの実装差し替え
+notes: InitializeAtRuntime属性によりランタイム初期化対象となる。AwaitableはNaninovel独自の非同期型。ファイルパスはApplication.persistentDataPathを基準に構築され、プラットフォーム依存の分岐とエジェクト機能を含む。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Camera/CameraManagerExtensions.cs
+symbols:
+  - name: CameraManagerExtensions
+    kind: class
+    purpose: ICameraManager用の拡張メソッドを提供する
+    stateful: false
+    dependencies: [ICameraManager]
+    extension_points: []
+notes: クラス本体が空であり、拡張メソッドの定義は現在含まれていない。
+confidence: high

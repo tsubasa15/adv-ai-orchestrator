@@ -1,0 +1,25 @@
+file: Runtime/Script/Manager/ScriptsConfiguration.cs
+symbols:
+  - name: ScriptsConfiguration
+    kind: class
+    purpose: シナリオスクリプトのリソース読み込み、コンパイル、エディタ動作、ホットリロード、コミュニティMODなどの設定を管理するプロジェクト設定クラス
+    stateful: false
+    dependencies:
+      - Configuration
+      - ResourceLoaderConfiguration
+      - CompilerLocalization
+      - StyleSheet
+      - KeyCode
+      - EventModifiers
+      - Vector2
+      - Application
+      - RuntimePlatform
+    extension_points:
+      - ScriptCompilerフィールド: 文字列でIScriptCompilerの実装をAssemblyQualifiedNameで指定可能
+      - Loader/ExternalLoaderフィールド: ResourceLoaderConfigurationによりリソースローダーのプロバイダーとパスプレフィックスを設定可能
+      - CompilerLocalizationフィールド: 言語固有のNaniScriptコンパイラオプションを設定可能
+      - EditorCustomStyleSheet/GraphCustomStyleSheetフィールド: Unity UIElementsのStyleSheetによりVisual EditorおよびScript GraphのUIスタイルをカスタマイズ可能
+      - HotReloadScripts/WachScriptsフィールド: プレイモード中のスクリプト変更検知と自動反映、ファイルシステムウォッチャの有効化を制御可能
+      - EnableStoryEditor/EnableVisualEditorフィールド: 新Story Editorと旧Visual Editorの切り替えを制御可能
+    notes: OnEnableメソッド内でCompilerLocalizationがnullの場合のみCreateInstanceで生成する遅延初期化処理が含まれている。ScriptCompilerの変更にはアセットの再importが必要。EnableStoryEditorはLinuxエディター環境ではデフォルトでfalseに設定される。
+    confidence: high

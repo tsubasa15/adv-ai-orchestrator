@@ -1,0 +1,21 @@
+file: Runtime/Commands/Actors/SlideActor.cs
+symbols:
+  - name: SlideActor
+    kind: class
+    purpose: 指定IDのアクターをスライドアニメーションで移動させ、表示状態や外観をオプションで変更するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - IActorManager
+      - CameraConfiguration
+      - Tween
+      - EasingType
+      - ExecutionContext
+      - Async
+      - ParseUtils
+    extension_points:
+      - protected virtual Slide(ExecutionContext ctx) メソッドのオーバーライド
+      - Engine.FindService<IActorManager, string> による IActorManager の差し替え
+      - Engine.GetConfiguration<CameraConfiguration> によるカメラ設定の変更
+notes: FromPosition未指定時は可視状態に応じて現在位置または画面外ランダム位置を使用。ToPositionは必須。Visible未指定かつ非表示時は自動で可視化。EasingTypeNameはParseUtilsでパースされ失敗時はWarn出力。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Project/ExtensionDefines.cs
+symbols:
+  - name: ExtensionDefines
+    kind: class
+    purpose: Unity EditorメニューからLive2DおよびSpine拡張の有効/無効を切り替えるためのコンパイルシンボル管理ユーティリティ
+    stateful: false
+    dependencies: [EditorUtils, MenuPath]
+    extension_points: []
+notes: 静的クラスであり状態を保持しない。コンパイル時シンボル（NANINOVEL_ENABLE_LIVE2D, NANINOVEL_ENABLE_SPINE）の定義・解除を行うEditorメニューを実装している。
+confidence: high

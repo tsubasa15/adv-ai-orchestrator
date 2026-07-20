@@ -1,0 +1,24 @@
+file: Editor/Project/SamplesImporter.cs
+symbols:
+  - name: SamplesImporter
+    kind: class
+    purpose: UPM Samplesディレクトリのインポートを監視し、ビジュアルノベルまたはダイアログシステムの初期セットアップウィザードを実行する
+    stateful: false
+    dependencies:
+      - AssetPostprocessor
+      - ConfigurationSettings
+      - BackgroundsConfiguration
+      - CharactersConfiguration
+      - StoryEditor
+      - ScriptPathResolver
+      - IOUtils
+      - Assets
+      - ScriptsConfiguration
+      - SetupMinimalMode
+      - PackageInstaller
+      - AssetDatabase
+      - EditorUtility
+      - PlayerSettings
+    extension_points: []
+notes: AssetPostprocessorのOnPreprocessAssetフックでインポートを検知し、EditorApplication.delayCallを使用してエディタのロックを回避している。セットアップ実行時に既存ファイルを上書きするためEditorUtility.DisplayDialogで確認を取得する。BackgroundsConfiguration/CharactersConfigurationの直接書き換え、PlayerSettings.runInBackgroundの変更、StoryEditorの強制再初期化など、プロジェクト設定に広範な影響を与える操作を含む。Dialogue System用セットアップではSetupMinimalModeとPackageInstallerを呼び出す。
+confidence: high

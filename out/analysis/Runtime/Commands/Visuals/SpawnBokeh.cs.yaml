@@ -1,0 +1,10 @@
+file: Runtime/Commands/Visuals/SpawnBokeh.cs
+symbols:
+  - name: SpawnBokeh
+    kind: class
+    purpose: 被写界深度（ボケ）エフェクトの生成とパラメータ制御を行うコマンド
+    stateful: true
+    dependencies: [SpawnEffect, StringParameter, DecimalParameter, StringListParameter, NamelessParameterAlias]
+    extension_points: [Pathプロパティのオーバーライド, DestroyWhenプロパティのオーバーライド, GetSpawnParametersメソッドのオーバーライド, GetDestroyParametersメソッドのオーバーライド, Alias属性によるコマンドエイリアス設定, VisualsGroup属性によるグループ分類]
+notes: Focusが指定された場合、FocusDistanceは無視される。FocalLengthフィールドはエイリアス「power」で指定され、値が0の場合にDestroyWhen条件によりエフェクトが破棄される。SpawnEffectを継承し、生成・破棄時のパラメータリストをカスタマイズしている。
+confidence: high

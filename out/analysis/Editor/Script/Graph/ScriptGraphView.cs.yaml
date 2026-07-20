@@ -1,0 +1,24 @@
+file: Editor/Script/Graph/ScriptGraphView.cs
+symbols:
+  - name: ScriptGraphView
+    kind: class
+    purpose: スクリプトアセットとその依存関係の視覚的グラフ表現を管理するUnityエディタビュー
+    stateful: true
+    dependencies:
+      - UnityEditor.Experimental.GraphView.GraphView
+      - Naninovel.ScriptsConfiguration
+      - Naninovel.ScriptGraphState
+      - Naninovel.Script
+      - Naninovel.ScriptGraphNode
+      - UnityEngine.UIElements.Toolbar
+      - UnityEngine.UIElements.Button
+      - UnityEditor.AssetDatabase
+      - UnityEditor.EditorUtility
+      - Naninovel.PathUtils
+    extension_points:
+      - CustomStyleSheet プロパティ（外部からカスタムUSSスタイルシートを割り当て可能）
+      - ScriptsConfiguration.GraphCustomStyleSheet（設定経由でのスタイルシート拡張）
+      - ScriptsConfiguration.GraphAutoAlignPadding（自動配置の余白設定）
+      - GetCompatiblePorts メソッド（ポート互換性ロジックのオーバーライド可能）
+notes: RebuildGraph内でEditorUtility.DisplayProgressBarを用いた進捗管理を行う。初回実行時はstate.NodesStateが空のためEditorApplication.delayCall経由でAutoAlignが実行される。ScriptGraphNodeは内部で生成・破棄され、外部からの直接ノード操作は提供されていない。
+confidence: high

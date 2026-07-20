@@ -1,0 +1,13 @@
+file: Runtime/Common/Async/CancelOnDestroy.cs
+symbols:
+  - name: CancelOnDestroy
+    kind: class
+    purpose: GameObject破棄時にCancellationTokenを自動的にキャンセルする
+    stateful: true
+    dependencies:
+      - System.Threading.CancellationToken
+      - System.Threading.CancellationTokenSource
+      - UnityEngine.MonoBehaviour
+    extension_points: []
+notes: OnDestroyでCancelとDisposeを呼び出すことで破棄時にトークンを即座に無効化し、リソースリークを防ぐ。MonoBehaviourのライフサイクルに依存するため、非MonoBehaviourクラスから直接使用する場合は注意が必要。
+confidence: high

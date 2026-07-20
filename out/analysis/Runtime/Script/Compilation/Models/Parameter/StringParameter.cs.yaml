@@ -1,0 +1,14 @@
+file: Runtime/Script/Compilation/Models/Parameter/StringParameter.cs
+symbols:
+  - name: StringParameter
+    kind: class
+    purpose: シリアライズ可能な文字列型コマンドパラメータの表現
+    stateful: true
+    dependencies:
+      - CommandParameter<string>
+      - RawValue
+      - NullableString
+    extension_points:
+      - ParseRawメソッドのオーバーライドによる値解析ロジックのカスタマイズ
+notes: ParseRawではInterpolatePlainTextを呼び出すのみで複雑な式評価は行わない。暗黙的変換演算子によりstringおよびNullableStringからの直接代入が可能。
+confidence: high

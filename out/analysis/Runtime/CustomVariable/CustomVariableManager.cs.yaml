@@ -1,0 +1,30 @@
+file: Runtime/CustomVariable/CustomVariableManager.cs
+symbols:
+  - name: CustomVariableManager
+    kind: class
+    purpose: カスタム変数（グローバルおよびローカル）のライフサイクル、状態保存・読み込み、更新通知、および事前定義変数の初期化を管理する
+    stateful: true
+    dependencies:
+      - ICustomVariableManager
+      - IStatefulService<GameStateMap>
+      - IStatefulService<GlobalStateMap>
+      - CustomVariablesConfiguration
+      - ITextManager
+      - CustomVariable
+      - CustomVariableValue
+      - CustomVariableScope
+      - CustomVariableUpdatedArgs
+      - ExpressionEvaluator
+      - Engine
+      - GameStateMap
+      - GlobalStateMap
+    extension_points:
+      - Configuration プロパティ (virtual)
+      - InitializeService / ResetService / DestroyService メソッド (virtual)
+      - SaveServiceState / LoadServiceState メソッド (virtual, スコープ別オーバーロード)
+      - VariableExists / GetVariableValue / SetVariableValue / ResetVariable / ResetAllVariables / GetScope メソッド (virtual)
+      - InitializeLocalVariables / GetVariable / ResetPredefinedVariable / SetLoadedVariable メソッド (protected virtual)
+      - OnVariableUpdated イベント (購読可能)
+      - CustomVariablesConfiguration の注入 (DIコンテナ経由)
+notes: InitializeAtRuntime(int.MinValue + 1) で初期化順序を極端に早め、ExpressionEvaluator などの他サービスが利用可能になる前に準備する。事前定義変数の初期化は Engine.AddPostInitializationTask で遅延実行され、ManagedTextPaths.ScriptConstants のロード完了を待機する。状態保存・読み込みはグローバルとローカルで別々のシリアライズクラス(GlobalState/GameState)を使用し、ResetAllVariables でスコープを指定してリセットする。
+confidence: high

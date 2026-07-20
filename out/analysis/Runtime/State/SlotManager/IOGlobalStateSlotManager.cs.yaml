@@ -1,0 +1,19 @@
+file: Runtime/State/SlotManager/IOGlobalStateSlotManager.cs
+symbols:
+  - name: IOGlobalStateSlotManager
+    kind: class
+    purpose: グローバル状態のセーブデータを管理するスロットマネージャー
+    stateful: true
+    dependencies:
+      - IOSaveSlotManager<GlobalStateMap>
+      - GlobalStateMap
+      - StateConfiguration
+      - PathUtils
+      - Directory
+    extension_points:
+      - SaveDataPath (protected override)
+      - Extension (protected override)
+      - Binary (protected override)
+      - AnySaveExists() (public override)
+notes: GameDataPathは親クラスまたは外部コンテキストから参照されるプロパティ。Binary設定によりファイル形式(nson/json)が動的に切り替わる。AnySaveExistsはデフォルトスロットIDのファイルのみを最上位ディレクトリで検索する。
+confidence: high

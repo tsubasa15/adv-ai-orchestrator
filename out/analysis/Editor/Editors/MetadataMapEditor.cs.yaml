@@ -1,0 +1,21 @@
+file: Editor/Editors/MetadataMapEditor.cs
+symbols:
+  - name: MetadataMapEditor
+    kind: class
+    purpose: アクターメタデータマップのUnityエディタGUIを描画・操作・状態管理を行うエディタ拡張クラス
+    stateful: true
+    dependencies:
+      - SerializedObject
+      - SerializedProperty
+      - ReorderableList
+      - ActorMetadata
+      - HashSet<string>
+      - Action<ElementModifiedArgs>
+      - GUIContent
+      - EditorGUI
+    extension_points:
+      - OnElementModified: 要素の追加・削除・編集イベントを外部から購読可能
+      - SelectedActorId / EditedMetadataProperty: 外部から選択状態と編集対象プロパティを参照可能
+      - 非シークラスのため、継承してDrawGUILayoutやイベントハンドラをオーバーライド可能
+notes: リスト要素追加時にリフレクションを用いて汎用型値を設定する実装。SerializedPropertyの取得をDictionaryでキャッシュし、再取得を回避。IDの一意性チェックとロック済みIDの無効化ロジックを内包。
+confidence: high

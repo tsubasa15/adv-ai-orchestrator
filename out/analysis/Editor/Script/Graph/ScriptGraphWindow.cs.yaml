@@ -1,0 +1,10 @@
+file: Editor/Script/Graph/ScriptGraphWindow.cs
+symbols:
+  - name: ScriptGraphWindow
+    kind: class
+    purpose: スクリプトの依存関係グラフを可視化するビューをホストし、ウィンドウの表示・非表示・状態管理を行う
+    stateful: true
+    dependencies: [ScriptGraphView, Configuration, ScriptsConfiguration, ScriptGraphState, Assets, Script, EditorWindow, AssetDatabase, ObjectUtils]
+    extension_points: []
+notes: OnEnable内でAssetsマネージャーとAssetDatabaseを併用してスクリプトリソースを読み込み、UI ToolkitのrootVisualElementにScriptGraphViewを追加する。OnDisableでgraphViewのSerializeStateを呼び出して状態を永続化する。
+confidence: high

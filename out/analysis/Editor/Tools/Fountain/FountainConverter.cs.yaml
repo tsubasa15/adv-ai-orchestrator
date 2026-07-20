@@ -1,0 +1,25 @@
+file: Editor/Tools/Fountain/FountainConverter.cs
+symbols:
+  - name: FountainConverter
+    kind: class
+    purpose: Fountain形式のテキストファイルをNaninovel独自の.naniスクリプト形式に変換する
+    stateful: true
+    dependencies:
+      - FountainSplitter
+      - Naninovel.Syntax.IScriptLine
+      - Naninovel.Syntax.CommentLine
+      - Naninovel.Syntax.GenericLine
+      - Naninovel.Syntax.MixedValue
+      - Naninovel.Syntax.IValueComponent
+      - Naninovel.Syntax.PlainText
+      - Naninovel.Compiler.SyntaxFormatter
+      - System.Action<string, float>
+    extension_points: []
+  - name: FountainConverter.Script
+    kind: class
+    purpose: 変換後のスクリプトファイルのローカルパスとテキスト内容を保持するデータ構造
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 外部からのオーバーライドや設定による拡張ポイント（virtual/abstract/interface）は定義されていない。進捗報告はコンストラクタ引数でActionを注入する。内部状態（character, lines, scripts）をメソッド間で共有して逐次処理を行う。
+confidence: high

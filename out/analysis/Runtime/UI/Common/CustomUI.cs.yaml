@@ -1,0 +1,10 @@
+file: Runtime/UI/Common/CustomUI.cs
+symbols:
+  - name: CustomUI
+    kind: class
+    purpose: カスタムUIの基底実装およびランタイム管理クラス
+    stateful: true
+    dependencies: [ScriptableUIBehaviour, IManagedUI, IScriptPlayer, IStateManager, IInputManager, IUIManager, FontChanger, GameStateMap, Awaitable, TMP_Text, Selectable]
+    extension_points: [Initialize, SetFont, SetFontSize, HandleLocalizationChanged, SerializeState, DeserializeState, EnsureInitialized, FindFocusObject, InitializeFontChangeConfiguration, HandleInputModeChanged, BindInput, ShouldHandleBoundInput, HandleGameLoadStarted, 各virtualプロパティ, Inspector設定項目(fontChangeConfiguration, modalGroup, buttonControls等)]
+notes: 入力モード切替時のナビゲーション制御、モーダルUIのグループ管理、セーブ/ロード時の可視性状態のシリアライズ、フォント/サイズ変更対応、入力ミュート機能を実装。LazyInitializeにより初期化を初回表示時に遅延可能。HandleLocalizationChangedはデフォルトでシリアライズ/デシリアライズを再実行するため、大規模なUIではオーバーライドして最適化を推奨。
+confidence: high

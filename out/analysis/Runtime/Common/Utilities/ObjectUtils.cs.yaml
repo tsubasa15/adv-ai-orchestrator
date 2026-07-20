@@ -1,0 +1,22 @@
+file: Runtime/Common/Utilities/ObjectUtils.cs
+symbols:
+  - name: ObjectUtils
+    kind: class
+    purpose: Unityオブジェクトの破棄、有効性チェック、階層トラバーサル、およびエディタ固有のPrefab/アセットパス操作を提供する静的ユーティリティクラス
+    stateful: false
+    dependencies:
+      - UnityEngine.Object
+      - UnityEngine.Transform
+      - UnityEngine.GameObject
+      - UnityEngine.Component
+      - UnityEngine.Application
+      - System.Linq.Enumerable
+      - System.Action
+      - UnityEngine.UnityException
+      - UnityEditor.SceneManagement.PrefabStageUtility
+      - UnityEditor.PrefabUtility
+      - UnityEditor.AssetDatabase
+      - Naninovel.StringUtils
+    extension_points: []
+notes: 全メソッドがstaticであり内部状態を保持しない。エディタ専用機能は#if UNITY_EDITORプリプロセッサディレクティブで厳密にガードされている。AssertRequiredObjectsとForEachDescendantはそれぞれComponentとGameObjectの拡張メソッドとして定義されている。BuildAssetLinkはNaninovel.StringUtilsに依存し、ランタイムビルドでは常にnullを返す。
+confidence: high

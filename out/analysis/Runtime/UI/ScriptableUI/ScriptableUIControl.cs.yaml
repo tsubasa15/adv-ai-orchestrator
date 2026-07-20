@@ -1,0 +1,16 @@
+file: Runtime/UI/ScriptableUI/ScriptableUIControl.cs
+symbols:
+  - name: ScriptableUIControl<T>
+    kind: class
+    purpose: UIBehaviourを継承するUIコンポーネントのイベントバインドとアンバインドを管理する抽象基底クラス
+    stateful: false
+    dependencies:
+      - ScriptableUIComponent<T>
+      - UnityEngine.EventSystems.UIBehaviour
+    extension_points:
+      - BindUIEvents: サブクラスで具体的なイベント登録処理を実装する抽象メソッド
+      - UnbindUIEvents: サブクラスで具体的なイベント解除処理を実装する抽象メソッド
+      - OnEnable: 有効化時のイベントバインド呼び出しをフックするオーバーライド可能メソッド
+      - OnDisable: 無効化時のイベントアンバインド呼び出しをフックするオーバーライド可能メソッド
+notes: OnEnable/OnDisableでイベントのバインド/アンバインドを呼び出すが、具体的なイベント登録内容はサブクラスに委譲されている。
+confidence: high

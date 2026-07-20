@@ -1,0 +1,22 @@
+file: Runtime/UI/ScriptNavigator/NavigatorPlayButton.cs
+symbols:
+  - name: NavigatorPlayButton
+    kind: class
+    purpose: スクリプトナビゲーターの再生ボタンを制御し、初期化、UI状態管理、スクリプト再生トリガー、セーブ/ロード時のインタラクト性を管理する
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - NavigatorPanel
+      - IScriptPlayer
+      - IStateManager
+      - IUIManager
+      - ITitleUI
+      - Engine
+    extension_points:
+      - Initialize (virtual)
+      - SetLabel (virtual)
+      - PlayScript (virtual)
+      - Awake/OnEnable/OnDisable/OnButtonClick (override)
+      - onLabelChanged (serialized field)
+notes: セーブ/ロード操作中はUIComponent.interactableをfalseに設定してボタンを無効化。PlayScript実行前にIStateManager.ResetStateで状態をリセットし、非同期でスクリプト再生を開始。外部サービスはEngine経由で解決。
+confidence: high

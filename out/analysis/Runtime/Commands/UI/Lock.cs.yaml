@@ -1,0 +1,20 @@
+file: Runtime/Commands/UI/Lock.cs
+symbols:
+  - name: Lock
+    kind: class
+    purpose: 指定IDのアンロック可能アイテムをロック状態に設定するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - StringParameter
+      - IUnlockableManager
+      - IStateManager
+      - Engine
+      - ExecutionContext
+      - Awaitable
+    extension_points:
+      - Executeメソッド（override）
+      - IUnlockableManager（サービスインターフェース）
+      - IStateManager（サービスインターフェース）
+notes: Docコメントによると、指定IDがグローバルステートマップに未登録の場合、自動的にレコードが追加される。ワイルドカード「*」を指定すると全アイテムをロックする。
+confidence: high

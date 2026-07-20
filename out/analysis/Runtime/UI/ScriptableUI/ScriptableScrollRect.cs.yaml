@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptableUI/ScriptableScrollRect.cs
+symbols:
+  - name: ScriptableScrollRect
+    kind: class
+    purpose: ScrollRectのスクロール位置変更イベントを購読し、外部に公開するUI制御クラス
+    stateful: false
+    dependencies: [ScriptableUIControl<ScrollRect>, ScrollRect, Vector2, Action<Vector2>]
+    extension_points: [BindUIEvents (override), UnbindUIEvents (override), OnScrollPositionChanged (virtual)]
+notes: UIComponentは親クラスから継承されたScrollRectインスタンスを参照する。イベント購読と解除はBindUIEvents/UnbindUIEventsで対称的に処理されており、OnScrollPositionChangedは派生クラスでの追加フック用にvirtualとして定義されている。
+confidence: high

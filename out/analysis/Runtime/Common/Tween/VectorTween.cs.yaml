@@ -1,0 +1,18 @@
+file: Runtime/Common/Tween/VectorTween.cs
+symbols:
+  - name: VectorTween
+    kind: struct
+    purpose: 3Dベクトル（Vector3）の補間（トゥイーン）を実行し、結果をコールバックで外部へ通知する
+    stateful: false
+    dependencies:
+      - ITweenValue
+      - Tween
+      - Vector3
+      - Action<Vector3>
+      - Easing
+    extension_points:
+      - ITweenValueインターフェースによる型ポリモーフィズム
+      - Tween.Props.Easingによる補間アルゴリズムの差し替え
+      - onTweenコールバックによる補間結果の処理関数の外部定義
+notes: readonly structとして不変性を保証。XYZ軸ごとに独立してEasingを適用し、最終結果をAction<Vector3>で呼び出す。
+confidence: high

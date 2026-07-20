@@ -1,0 +1,10 @@
+file: Runtime/ManagedText/ManagedTextPaths.cs
+symbols:
+  - name: ManagedTextPaths
+    kind: class
+    purpose: デフォルトの管理テキストドキュメントのローカルリソースパスを定義する
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 定数クラスであり、外部からの拡張や状態管理は行わない。パス文字列はハードコードされているため、変更にはソースコードの修正が必要。
+confidence: high

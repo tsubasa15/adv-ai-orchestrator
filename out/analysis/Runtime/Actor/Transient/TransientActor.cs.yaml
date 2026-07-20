@@ -1,0 +1,10 @@
+file: Runtime/Actor/Transient/TransientActor.cs
+symbols:
+  - name: TransientActor<TManager, TMeta>
+    kind: class
+    purpose: 外部でライフサイクルを管理するトランジエントアクターの抽象基底クラス。対話モードの出入りに応じてマネージャーへの登録・解除を行い、IActorの基本的な状態変更インターフェースを提供する。
+    stateful: true
+    dependencies: [IActor, IActorManager, ActorMetadata, Engine, Dialogue, Awaitable, Tween, AsyncToken, MonoBehaviour]
+    extension_points: [virtual InitializeTransientActor, virtual DeinitializeTransientActor, virtual Change*メソッド, virtual Set*メソッド, virtual GenerateActorId, virtual OnEnable/OnDisable, virtual イベント(OnAppearanceChanged等), virtual プロパティ(AutoInitialize, ActorId, Metadata)]
+notes: 標準的なNaninovelのアクター管理システムとは独立して動作する。IActor.Initialize()はObsolete化されており、代わりにInitializeTransientActor()を使用する必要がある。Change*メソッドはデフォルトで同期処理だが、サブクラスでTweenや非同期処理を拡張することを想定している。AutoInitializeがtrueの場合、Dialogue.OnEnteredイベントに自動登録される。
+confidence: high

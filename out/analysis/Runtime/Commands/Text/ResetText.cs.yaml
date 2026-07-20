@@ -1,0 +1,10 @@
+file: Runtime/Commands/Text/ResetText.cs
+symbols:
+  - name: ResetText
+    kind: class
+    purpose: テキストプリンタの内容をリセット（クリア）するコマンド
+    stateful: false
+    dependencies: [PrinterCommand, StringParameter, ExecutionContext, TextPrintersConfiguration]
+    extension_points: [Executeメソッドのオーバーライド, AssignedPrinterIdプロパティのオーバーライド]
+notes: GetOrAddPrinterは親クラスから継承されたメソッドであり、実際のプリンタインスタンスを取得する。printer.RevealProgress = 0fとprinter.ClearMessages()で表示状態とメッセージをクリアする。パラメータPrinterIdは省略可能で、省略時はデフォルトプリンタが使用される。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/Rollback/RollbackUI.cs
+symbols:
+  - name: RollbackUI
+    kind: class
+    purpose: ロールバックの開始・終了状態に応じてUIの表示・非表示を制御する
+    stateful: true
+    dependencies: [CustomUI, IRollbackUI, IStateManager, Timer, Engine]
+    extension_points: [HandleRollbackStarted (protected virtual), HandleRollbackFinished (protected virtual), hideTime (SerializeField)]
+notes: IStateManagerのイベント購読によりロールバック状態に連動して表示制御を行う。Timerは非同期の遅延実行に使用され、完了時にHideメソッドを呼び出す。
+confidence: high

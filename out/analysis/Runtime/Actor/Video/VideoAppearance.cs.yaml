@@ -1,0 +1,10 @@
+file: Runtime/Actor/Video/VideoAppearance.cs
+symbols:
+  - name: VideoAppearance
+    kind: struct
+    purpose: VideoPlayerとAudioSourceをラップし、音量のトゥイーンアニメーションを制御する値型
+    stateful: true
+    dependencies: [VideoPlayer, AudioSource, GameObject, Tweener<FloatTween>, FloatTween, Awaitable, AsyncToken]
+    extension_points: []
+notes: readonly structとして定義されているが、内部のTweenerフィールドがTweenVolume呼び出し時に状態を変更するため、値型としての不変性には注意が必要。外部からの拡張ポイント（virtual/override/インターフェース）は存在しない。
+confidence: high

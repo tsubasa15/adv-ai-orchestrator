@@ -1,0 +1,10 @@
+file: Editor/Engine/InitializeOnLoad.cs
+symbols:
+  - name: InitializeOnLoad
+    kind: class
+    purpose: Unityエディタ起動時およびドメインリロード時にNaninovelの編集用サービスと初期化処理を遅延実行する
+    stateful: false
+    dependencies: ["EditorApplication", "TypeCache", "TypesResolver", "TransientRootResolver", "PackagePath", "AssetsAutoSaver", "StandardAssets", "ResourceHeaderEditor", "ScriptFileWatcher", "HotReloadService", "BuildProcessor", "PackageInstaller", "BridgingService", "AboutWindow", "AddressableAssetSettingsDefaultObject"]
+    extension_points: []
+notes: Unityのシリアライズ完了前にシリアライズデータにアクセスするとnull参照や不整合が発生するため、EditorApplication.delayCallを使用して初期化を遅延させている。静的コンストラクタ内ではEngine型などの参照を避けている。
+confidence: high

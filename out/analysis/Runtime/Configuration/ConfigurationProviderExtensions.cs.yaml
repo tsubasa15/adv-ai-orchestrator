@@ -1,0 +1,10 @@
+file: Runtime/Configuration/ConfigurationProviderExtensions.cs
+symbols:
+  - name: ConfigurationProviderExtensions
+    kind: class
+    purpose: IConfigurationProviderに対するジェネリック設定取得の拡張メソッドを提供する
+    stateful: false
+    dependencies: ["IConfigurationProvider", "Configuration"]
+    extension_points: []
+notes: 静的クラスでありインスタンス状態を保持しない。内部で非ジェネリックのGetConfigurationを呼び出しas Tでキャストしているため、指定した型が一致しない場合はnullを返す。
+confidence: high

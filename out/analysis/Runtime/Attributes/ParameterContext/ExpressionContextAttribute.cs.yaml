@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/ExpressionContextAttribute.cs
+symbols:
+  - name: ExpressionContextAttribute
+    kind: class
+    purpose: 中括弧で囲まなくても文字列コマンドパラメータを式として扱うことを示す属性
+    stateful: false
+    dependencies: [ParameterContextAttribute, ValueContextType]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルによりエディタ内でのみ有効。基底コンストラクタにValueContextType.Expressionを渡すことで式コンテキストとして振る舞う。
+confidence: high

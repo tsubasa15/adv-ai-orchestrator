@@ -1,0 +1,14 @@
+file: Runtime/Engine/EngineParams.cs
+symbols:
+  - name: EngineParams
+    kind: class
+    purpose: エンジン初期化に必要な設定・サービス参照を格納するパラメータクラス
+    stateful: true
+    dependencies:
+      - IConfigurationProvider
+      - IEngineBehaviour
+      - ITime
+      - IEngineService
+    extension_points: []
+notes: 初期化順序はServicesプロパティのリスト順序に依存する。外部からDIコンテナや設定ファイル経由で注入されることを想定したデータホルダーであり、ロジックは含まない。
+confidence: high

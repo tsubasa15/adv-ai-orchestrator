@@ -1,0 +1,20 @@
+file: Editor/Editors/Settings/CustomVariablesSettings.cs
+symbols:
+  - name: CustomVariablesSettings
+    kind: class
+    purpose: 定義済みカスタム変数のUnity Editor設定UIと名前検証を提供する設定エディタ
+    stateful: true
+    dependencies:
+      - ConfigurationSettings<CustomVariablesConfiguration>
+      - CustomVariablesConfiguration
+      - ReorderableList
+      - SerializedProperty
+      - SerializedObject
+      - Engine
+      - EditorGUI
+      - EditorGUILayout
+    extension_points:
+      - OverrideConfigurationDrawers: 設定プロパティの描画ドローアをカスタマイズ可能
+      - OnDeactivate: 設定エディタの無効化時に名前検証を実行するオーバーライドポイント
+notes: ReorderableListを使用して変数リストのUIを描画し、OnDeactivate時にValidateNamesを呼び出して空白や数字始まりの名前をEngine.Warnで警告する。SerializedProperty経由でUnityのシリアライゼーションシステムと連携している。
+confidence: high

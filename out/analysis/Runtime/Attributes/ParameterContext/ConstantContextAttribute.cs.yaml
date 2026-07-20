@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/ConstantContextAttribute.cs
+symbols:
+  - name: ConstantContextAttribute
+    kind: class
+    purpose: 外部ツール向けに定数値のコンテキストを提供するための属性クラス
+    stateful: false
+    dependencies: [ParameterContextAttribute, Type, ValueContextType]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルによりエディタ環境でのみ有効化される。Enum型のみサポートし、定数名の表示には特定のプレースホルダ構文による式評価が利用可能。
+confidence: high

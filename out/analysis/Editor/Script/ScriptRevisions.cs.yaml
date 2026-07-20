@@ -1,0 +1,10 @@
+file: Editor/Script/ScriptRevisions.cs
+symbols:
+  - name: ScriptRevisions
+    kind: class
+    purpose: スクリプトアセットごとのリビジョン番号を保存・管理し、テキスト識別子の衝突を防止する
+    stateful: true
+    dependencies: [ScriptableObject, SerializableMap, PathUtils, PackagePath, AssetDatabase, EditorUtility]
+    extension_points: []
+notes: エディタ専用クラスであり、UnityのAssetDatabaseとEditorUtilityに依存してアセットの読み込み・保存を行う。内部でSerializableMapを使用してGUIDとリビジョン番号の対応関係を管理する。LoadOrDefaultメソッドは生成データパスからアセットを取得し、存在しない場合は新規作成して保存する。
+confidence: high

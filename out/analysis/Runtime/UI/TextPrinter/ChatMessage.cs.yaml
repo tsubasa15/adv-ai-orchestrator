@@ -1,0 +1,10 @@
+file: Runtime/UI/TextPrinter/ChatMessage.cs
+symbols:
+  - name: ChatMessage
+    kind: class
+    purpose: チャットメッセージのテキスト・カラー・アバター・アクター名・タイピング状態を管理するUI表示コンポーネント
+    stateful: true
+    dependencies: ["ScriptableUIBehaviour", "AuthorNamePanel", "CanvasGroup", "UnityEvent", "Image", "RawImage"]
+    extension_points: ["`virtual`プロパティによるメッセージ/カラー/アバター/パネル参照の取得と設定", "`virtual`メソッドによるタイピング状態切替(`SetIsTyping`)・テキスト更新(`SetMessageText`)・アバターテクスチャ設定(`SetAvatarTexture`)のオーバーライド", "シリアライズ済みUnityEvent(`onMessageTextChanged`, `onStartTyping`, `onStopTyping`)によるインスペクタでのイベントフック", "`[RequireComponent(typeof(CanvasGroup))]`によるCanvasGroupの自動アタッチ要求"]
+notes: Awake内で必須オブジェクト(actorNamePanel, messageFrameImage, avatarImage)の存在チェックを行う。Typing状態は内部で管理され、状態変更時に対応するUnityEventを発火する。
+confidence: high

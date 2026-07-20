@@ -1,0 +1,10 @@
+file: Runtime/UI/UIConfiguration.cs
+symbols:
+  - name: UIConfiguration
+    kind: class
+    purpose: ゲーム内のUIリソースとフォント設定を管理するプロジェクト設定用構成クラス
+    stateful: true
+    dependencies: [Configuration, ResourceLoaderConfiguration, FontOption]
+    extension_points: [Project Settings 経由でのフィールド値編集, FontOptions リストによるフォントオプションの動的追加, ResourceLoaderConfiguration によるリソース読み込みパスのカスタマイズ]
+    notes: [EditInProjectSettings] 属性により Unity の Project Settings ウィンドウから直接編集可能。GetFontOption は null 安全なフォントオプション検索を提供。
+    confidence: high

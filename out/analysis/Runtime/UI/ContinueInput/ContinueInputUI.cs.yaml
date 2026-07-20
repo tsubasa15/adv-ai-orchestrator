@@ -1,0 +1,10 @@
+file: Runtime/UI/ContinueInput/ContinueInputUI.cs
+symbols:
+  - name: ContinueInputUI
+    kind: class
+    purpose: 継続入力UIのインターフェース実装クラス
+    stateful: false
+    dependencies: [CustomUI, IContinueInputUI]
+    extension_points: []
+notes: ファイル本体は空の実装であり、型宣言のみ。XMLドキュメントでIConfirmationUIの継承情報を参照しているが、コードレベルの依存関係には含まれない。
+confidence: high

@@ -1,0 +1,12 @@
+file: Runtime/Attributes/ExpressionFunctionAttribute.cs
+symbols:
+  - name: ExpressionFunctionAttribute
+    kind: class
+    purpose: 公開静的メソッドを式関数として公開するための属性
+    stateful: false
+    dependencies:
+      - System.Attribute
+      - System.AttributeTargets
+    extension_points: []
+notes: コンストラクタの引数aliasにnullが指定可能。属性はsealedかつreadonlyフィールドのみで構成され、外部からの継承や状態変更は不可。
+confidence: high

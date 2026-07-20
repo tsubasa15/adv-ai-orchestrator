@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compilers/MixedValueCompiler.cs
+symbols:
+  - name: MixedValueCompiler
+    kind: class
+    purpose: MixedValue構文ツリーをRawValueにコンパイルする
+    stateful: true
+    dependencies: [ITextIdentifier, RawValue, RawValuePart, MixedValue, PlainText, IdentifiedText, Syntax.Expression, ScriptTextIdentifier, CryptoUtils]
+    extension_points: []
+notes: Compileメソッド内でpartsリストをClearして再利用する設計。ITextIdentifierインターフェース経由でテキスト識別を委譲。仮想メソッドやオーバーライドポイントは存在しない。
+confidence: high

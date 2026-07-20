@@ -1,0 +1,17 @@
+file: Runtime/UI/GameSettings/GameSettingsResolutionDropdown.cs
+symbols:
+  - name: GameSettingsResolutionDropdown
+    kind: class
+    purpose: 画面解像度を選択・適用するためのUIドロップダウンコンポーネント
+    stateful: true
+    dependencies:
+      - UnityEngine.Screen
+      - UnityEngine.Resolution
+      - Naninovel.UI.ScriptableDropdown
+      - System.Collections.Generic.List
+      - System.Linq.Enumerable
+    extension_points:
+      - Start() メソッドのオーバーライド
+      - OnValueChanged(int) メソッドのオーバーライド
+notes: プラットフォームがスタンドアロンまたはエディタ以外の場合、UIを非表示にする。初期化時に解像度変更が即時反映されないようallowApplySettingsフラグで制御。現在の解像度と最も近い利用可能な解像度を計算してドロップダウンの初期値に設定する。UIComponentは基底クラスScriptableDropdownから継承されたプロパティ。
+confidence: high

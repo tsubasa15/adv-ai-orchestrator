@@ -1,0 +1,10 @@
+file: Runtime/Configuration/ProjectConfigurationProvider.cs
+symbols:
+  - name: ProjectConfigurationProvider
+    kind: class
+    purpose: プロジェクトリソースから設定オブジェクトを読み込み、キャッシュして提供する
+    stateful: true
+    dependencies: [IConfigurationProvider, Configuration, Engine.Types, UnityEngine.Object, Resources, ScriptableObject, Error]
+    extension_points: [IConfigurationProviderインターフェースの実装による差し替え, GetConfigurationメソッドのvirtual修飾子によるオーバーライド, コンストラクタのresourcesPathパラメータによるリソースパスのカスタマイズ]
+notes: 設定アセットはResourcesフォルダから読み込まれ、存在しない場合はScriptableObject.CreateInstanceでデフォルトが生成される。読み込み結果はstaticフィールドでキャッシュされ、RuntimeInitializeOnLoadMethod属性によりSubsystemRegistration時にクリアされる。
+confidence: high

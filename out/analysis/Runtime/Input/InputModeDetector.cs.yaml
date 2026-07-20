@@ -1,0 +1,23 @@
+file: Runtime/Input/InputModeDetector.cs
+symbols:
+  - name: InputModeDetector
+    kind: class
+    purpose: 最後のアクティブな入力デバイスに基づいて入力モードを検出し、IInputManager.InputModeに反映する
+    stateful: true
+    dependencies:
+      - IInputManager
+      - InputMode
+      - UnityEngine.InputSystem.InputSystem
+      - UnityEngine.InputSystem.InputDevice
+      - UnityEngine.InputSystem.Mouse
+      - UnityEngine.InputSystem.Keyboard
+      - UnityEngine.InputSystem.Touchscreen
+      - UnityEngine.InputSystem.Gamepad
+      - IDisposable
+    extension_points:
+      - Manager プロパティ（protected virtual）
+      - Start, Stop, Dispose メソッド（virtual）
+      - HandleInputEvent メソッド（protected virtual）
+      - ShouldChangeToMouse, ShouldChangeToKeyboard, ShouldChangeToTouch, ShouldChangeToGamepad メソッド（protected virtual）
+notes: Unity Input System に依存し、条件付きコンパイルで有効化される。キーボードモードはナビゲーションキーのみで切り替わるよう制限されており、マウスモードのホットキーと干渉しないよう設計されている。
+confidence: high

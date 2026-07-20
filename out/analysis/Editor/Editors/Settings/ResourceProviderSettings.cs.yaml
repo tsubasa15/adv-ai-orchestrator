@@ -1,0 +1,20 @@
+file: Editor/Editors/Settings/ResourceProviderSettings.cs
+symbols:
+  - name: ResourceProviderSettings
+    kind: class
+    purpose: リソースプロバイダー設定のUnity Editor用UI描画をカスタマイズする設定エディタ
+    stateful: false
+    dependencies:
+      - ConfigurationSettings<ResourceProviderConfiguration>
+      - ResourceProviderConfiguration
+      - ResourcePolicy
+      - Addressables
+      - BuildProcessor
+      - SerializedProperty
+      - EditorGUILayout
+      - EditorGUI
+    extension_points:
+      - HelpUri プロパティのオーバーライド
+      - OverrideConfigurationDrawers メソッドのオーバーライド
+    notes: Addressablesパッケージのインストール有無によってUIの表示/無効化と警告メッセージを分岐させる。DrawWhenヘルパーを使用して条件付きプロパティ描画を実現。
+    confidence: high

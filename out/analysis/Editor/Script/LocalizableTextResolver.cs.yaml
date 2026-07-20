@@ -1,0 +1,10 @@
+file: Editor/Script/LocalizableTextResolver.cs
+symbols:
+  - name: LocalizableTextResolver
+    kind: class
+    purpose: エンジン初期化前のエディタ環境などでLocalizableTextParameterのテキスト解決を行う
+    stateful: true
+    dependencies: [LocalizableTextParameter, Command, ParameterValuePartKind, System.Text.StringBuilder]
+    extension_points: [resolveId引数によるローカライズID解決関数の外部注入]
+notes: staticフィールドのStringBuilderを再利用しているためスレッドセーフではない。エンジン初期化前のエディタ環境での使用を想定している。
+confidence: high

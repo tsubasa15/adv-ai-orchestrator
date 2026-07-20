@@ -1,0 +1,10 @@
+file: Samples~/DialogueSystem/Runtime/Tinter.cs
+symbols:
+  - name: Tinter
+    kind: class
+    purpose: Rendererのシェーダープロパティ("_Color")を操作してオブジェクトを着色する
+    stateful: true
+    dependencies: [Renderer, MaterialPropertyBlock, Shader, Color, MonoBehaviour]
+    extension_points: []
+notes: MaterialPropertyBlockを使用しているため、マテリアルインスタンスの生成を回避しメモリ効率が高い。RequireComponentによりRendererを自動付与し、OnValidateとStartで初期色を適用する。
+confidence: high

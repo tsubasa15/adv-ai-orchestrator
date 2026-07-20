@@ -1,0 +1,10 @@
+file: Editor/Editors/DroppedAsset.cs
+symbols:
+  - name: DroppedAsset
+    kind: class
+    purpose: ドロップされたアセットの参照、GUID、相対パスを保持するデータ構造
+    stateful: true
+    dependencies: [UnityEngine.Object]
+    extension_points: []
+notes: プロパティはすべて読み取り専用でイミュータブル。RelativePathがnullの場合はasset.nameをデフォルト値として使用。
+confidence: high

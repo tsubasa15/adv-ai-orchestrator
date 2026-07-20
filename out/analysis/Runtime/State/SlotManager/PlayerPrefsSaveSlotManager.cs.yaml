@@ -1,0 +1,26 @@
+file: Runtime/State/SlotManager/PlayerPrefsSaveSlotManager.cs
+symbols:
+  - name: PlayerPrefsSaveSlotManager
+    kind: abstract class
+    purpose: PlayerPrefsを介したセーブスロットのメタデータ管理とライフサイクルイベント提供
+    stateful: true
+    dependencies:
+      - ISaveSlotManager
+      - UnityEngine.PlayerPrefs
+      - System.Action
+      - System.Collections.Generic.ICollection
+    extension_points:
+      - PrettifyJson (abstract property)
+      - Binary (abstract property)
+      - KeyPrefix (virtual property)
+      - IndexKey (virtual property)
+      - IndexDelimiter (virtual property)
+      - SaveSlotExists (virtual method)
+      - AnySaveExists (virtual method)
+      - CollectSlotIds (virtual method)
+      - DeleteSaveSlot (virtual method)
+      - RenameSaveSlot (virtual method)
+      - SlotIdToKey (virtual method)
+      - KeyToSlotId (virtual method)
+      - AddKeyIndexIfNotExist (virtual method)
+      -

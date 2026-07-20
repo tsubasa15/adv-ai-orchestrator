@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compilers/ScriptLineCompiler.cs
+symbols:
+  - name: ScriptLineCompiler<TResult, TSyntax>
+    kind: class
+    purpose: スクリプト行の構文解析結果をScriptLineインスタンスにコンパイルする抽象基底クラス
+    stateful: true
+    dependencies: [ScriptLine, IScriptLine, LineCompileArgs, CryptoUtils]
+    extension_points: ["protected abstract TResult Compile(TSyntax stx) - 派生クラスでの必須実装", "public virtual TResult Compile(LineCompileArgs<TSyntax> args) - 状態設定と抽象メソッド呼び出しのフック", "protected virtual string ScriptPath / int LineIndex / string LineHash - 状態プロパティ"]
+notes: ジェネリック制約によりTSyntaxはIScriptLine、TResultはScriptLineを継承する必要がある。ハッシュ生成はTrimFull()を介して空白を正規化した上でCryptoUtilsに委譲。
+confidence: high

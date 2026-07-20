@@ -1,0 +1,15 @@
+file: Runtime/Attributes/ParameterContext/AssignmentContextAttribute.cs
+symbols:
+  - name: AssignmentContextAttribute
+    kind: class
+    purpose: コマンドパラメータの値を中括弧で囲まなくても式として扱い、かつ代入式であることを示す属性
+    stateful: false
+    dependencies:
+      - ParameterContextAttribute
+      - ValueContextType
+      - Constants
+      - AttributeTargets
+      - ConditionalAttribute
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルでエディタ環境でのみ有効。外部ツール連携用のブリッジサービスから利用されることを意図している。
+confidence: high

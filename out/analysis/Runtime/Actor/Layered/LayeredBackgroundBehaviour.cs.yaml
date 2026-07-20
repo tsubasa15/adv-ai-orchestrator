@@ -1,0 +1,10 @@
+file: Runtime/Actor/Layered/LayeredBackgroundBehaviour.cs
+symbols:
+  - name: LayeredBackgroundBehaviour
+    kind: class
+    purpose: LayeredBackgroundアクターが使用するプレハブリソースを表す
+    stateful: true
+    dependencies: [LayeredActorBehaviour]
+    extension_points: []
+notes: 本ファイル内ではフィールド・メソッド・プロパティが一切定義されておらず、基底クラスLayeredActorBehaviourを継承するだけの空のクラスとして定義されている。
+confidence: high

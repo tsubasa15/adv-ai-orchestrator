@@ -1,0 +1,13 @@
+file: Runtime/Actor/Common/ActorAnchors.cs
+symbols:
+  - name: ActorAnchors
+    kind: class
+    purpose: ランタイムにおけるIActorAnchorインスタンスの管理（登録・取得・削除）
+    stateful: true
+    dependencies:
+      - IActorAnchor
+      - Dictionary
+      - StringComparer
+    extension_points: []
+notes: staticクラスであり、actorIdとanchorIdの組み合わせでIActorAnchorを辞書で管理している。キー比較には大文字小文字を区別しないStringComparer.OrdinalIgnoreCaseが使用されている。外部からの拡張ポイント（virtual/abstract/インターフェース）は定義されていない。
+confidence: high

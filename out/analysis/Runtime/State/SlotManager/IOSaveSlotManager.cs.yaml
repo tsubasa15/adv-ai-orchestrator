@@ -1,0 +1,18 @@
+file: Runtime/State/SlotManager/IOSaveSlotManager.cs
+symbols:
+  - name: IOSaveSlotManager
+    kind: class
+    purpose: ローカルファイルシステムを用いたセーブスロットのメタデータ管理とファイル操作の基底クラス
+    stateful: true
+    dependencies: [ISaveSlotManager, IOUtils, PathUtils, CryptoUtils, StringUtils, Application, File, Directory, JsonUtility]
+    extension_points: ["protected virtual string GameDataPath", "protected virtual string SaveDataPath", "protected abstract bool PrettifyJson", "protected abstract bool Binary", "protected abstract string Extension", "protected virtual string SlotIdToFilePath", "protected virtual string FilePathToSlotId", "protected virtual string GetGameDataPath", "public event Action<string> OnBeforeSave", "public event Action<string> OnSaved", "public event Action<string> OnBeforeLoad", "public event Action<string> OnLoaded", "public event Action<string> OnBeforeDelete", "public event Action<string> OnDeleted", "public event Action<string, string> OnBeforeRename", "public event Action<string, string> OnRenamed"]
+    notes: プラットフォーム依存のパス取得ロジックを内部に持つ。ファイルの存在確認やID変換は仮想メソッドで定義され、派生クラスで挙動を変更可能。
+    confidence: high
+  - name: IOSaveSlotManager<TData>
+    kind: class
+    purpose: 指定されたデータ型(TData)のシリアライズ・デシリアライズを実装したセーブスロット管理クラス
+    stateful: true
+    dependencies: [IOSaveSlotManager, ISaveSlotManager<TData>, JsonUtility, IOUtils, StringUtils, PathUtils, Awaitable, Async]
+    extension_points: ["protected override bool PrettifyJson", "protected override bool Binary", "protected override string Extension", "protected virtual async Awaitable SerializeData", "protected virtual async Awaitable<TData> DeserializeData"]
+    notes: 非同期でセーブ/ロードを実行し、セーブ中の競合を防ぐためにsaveInProgressフラグとAsync.NextFrame()による待機を行う。Binaryがfalseの場合、JSONをそのままファイルに書き込む。
+    confidence: high

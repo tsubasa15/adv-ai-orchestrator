@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedBooleanListParameter.cs
+symbols:
+  - name: NamedBooleanListParameter
+    kind: class
+    purpose: シリアライズ可能なコマンドパラメータとして、NullableNamedBoolean値のコレクションを表現する
+    stateful: true
+    dependencies: [ParameterList<NullableNamedBoolean>, NullableNamedBoolean, NamedBoolean, List<NullableNamedBoolean>]
+    extension_points: [ParseItemValueText (protected override メソッドによる子クラスでの解析ロジックの差し替え)]
+notes: 基底クラスのParseItemValueTextをオーバーライドして、名前とブール値のテキストを解析しNamedBooleanインスタンスを生成する。暗黙的変換演算子によりList<NullableNamedBoolean>との相互変換がサポートされている。
+confidence: high

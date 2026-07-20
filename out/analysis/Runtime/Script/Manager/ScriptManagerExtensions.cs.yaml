@@ -1,0 +1,10 @@
+file: Runtime/Script/Manager/ScriptManagerExtensions.cs
+symbols:
+  - name: ScriptManagerExtensions
+    kind: class
+    purpose: IScriptManager用のリソース管理およびエンドポイント解決ユーティリティを提供する
+    stateful: false
+    dependencies: [IScriptManager, Endpoint, Error, Script, ScriptLoader, IResourceLoader]
+    extension_points: []
+notes: 拡張メソッドのみの静的クラスであり内部状態を持たない。ScriptLoaderのHold/Releaseをラップしてスクリプト切り替え時のリソース管理を簡素化する。
+confidence: high

@@ -1,0 +1,22 @@
+file: Editor/Tools/CharacterExtractorWindow.cs
+symbols:
+  - name: CharacterExtractorWindow
+    kind: class
+    purpose: 指定フォルダ内のNaninovelスクリプトおよび管理テキストアセットから一意の文字を抽出・表示するエディタウィンドウ
+    stateful: true
+    dependencies:
+      - UnityEditor.EditorWindow
+      - UnityEditor.PlayerPrefs
+      - UnityEditor.AssetDatabase
+      - UnityEditor.EditorUtility
+      - UnityEditor.EditorGUILayout
+      - UnityEditor.EditorStyles
+      - UnityEditor.EditorUtils
+      - Naninovel.PathUtils
+      - Naninovel.Script
+      - Naninovel.ManagedTextUtils
+      - Naninovel.GUIStyles
+      - System.Collections.Generic.HashSet
+    extension_points: []
+notes: PlayerPrefsにフォルダパスを永続化。Script.TextMap.Map.Valuesから直接文字列を走査し、ManagedTextUtils.Parseで管理テキストを解析。進捗表示はEditorUtility.DisplayProgressBarを使用。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/TransformUtils.cs
+symbols:
+  - name: TransformUtils
+    kind: class
+    purpose: Transformコンポーネントの座標操作および再帰検索を行うユーティリティ
+    stateful: false
+    dependencies: [UnityEngine.Transform, UnityEngine.Vector3]
+    extension_points: []
+notes: FindRecursiveはルート自身を探索対象に含めておらず子ノードのみを再帰検索する。すべてのメソッドはstatic拡張メソッドとして定義されており、外部からのオーバーライドや設定による拡張は不可能。
+confidence: high

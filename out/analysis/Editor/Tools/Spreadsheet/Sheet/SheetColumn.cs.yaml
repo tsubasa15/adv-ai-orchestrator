@@ -1,0 +1,10 @@
+file: Editor/Tools/Spreadsheet/Sheet/SheetColumn.cs
+symbols:
+  - name: SheetColumn
+    kind: struct
+    purpose: スプレッドシートの1列のデータ（ヘッダーとセル値のリスト）を表現する不変の値型
+    stateful: false
+    dependencies: [IReadOnlyList<string>, string]
+    extension_points: []
+notes: readonly structであり、Cellsフィールドは読み取り専用で初期化後変更不可。HeaderプロパティはLINQのElementAtOrDefaultにより、Cellsがnullまたは空の場合も安全にnullを返す。
+confidence: high

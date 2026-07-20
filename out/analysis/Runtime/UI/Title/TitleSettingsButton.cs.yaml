@@ -1,0 +1,10 @@
+file: Runtime/UI/Title/TitleSettingsButton.cs
+symbols:
+  - name: TitleSettingsButton
+    kind: class
+    purpose: 設定UIを表示するためのボタン
+    stateful: false
+    dependencies: [ScriptableButton, IUIManager, ISettingsUI, Engine]
+    extension_points: [OnButtonClick]
+notes: Engine.GetServiceOrErrを使用しているため、IUIManagerがサービスコンテナに登録されていない場合、実行時にエラーが発生する。ISettingsUIの取得はnull合体演算子で安全に処理されている。
+confidence: high

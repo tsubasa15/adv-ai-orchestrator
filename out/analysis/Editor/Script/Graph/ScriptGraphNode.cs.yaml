@@ -1,0 +1,29 @@
+file: Editor/Script/Graph/ScriptGraphNode.cs
+symbols:
+  - name: ScriptGraphNode
+    kind: class
+    purpose: スクリプトグラフ内のノードを表現し、スクリプトの構造を解析してポートを生成・管理する
+    stateful: true
+    dependencies:
+      - Naninovel.ScriptsConfiguration
+      - Naninovel.Script
+      - Naninovel.ScriptGraphOutputPort
+      - Naninovel.Compiler.Symbols
+      - Naninovel.EditorEndpointResolver
+      - Naninovel.Commands.Command
+      - Naninovel.Commands.Goto
+      - Naninovel.Commands.Gosub
+      - Naninovel.Commands.AddChoice
+      - Naninovel.ObjectUtils
+      - UnityEditor.Experimental.GraphView.Node
+      - UnityEditor.Experimental.GraphView.Port
+      - UnityEditor.AssetDatabase
+      - UnityEditor.EditorGUIUtility
+      - UnityEditor.EditorApplication
+      - UnityEngine.UIElements
+    extension_points:
+      - ScriptsConfigurationの注入による表示設定の変更
+      - availableScriptsリストの注入による利用可能スクリプト範囲の変更
+      - BuildContextualMenuのオーバーライド（現在空実装）
+notes: AddPortメソッド内でport.edgeConnector.activators.Clear()を呼び出し、ユーザーによるポート間の接続作成を明示的に無効化している。OnPortMouseDownではクリックされたポートに対応するスクリプトとラベルを特定し、プロジェクトウィンドウでの選択・ピン留め、および該当行へのスクロール処理を行う。
+confidence: high

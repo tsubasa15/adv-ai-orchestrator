@@ -1,0 +1,10 @@
+file: Runtime/FX/ShakeBackground.cs
+symbols:
+  - name: ShakeBackground
+    kind: class
+    purpose: 背景アクターまたはメインの背景に対して揺れ（シェイク）エフェクトを適用する
+    stateful: false
+    dependencies: [ShakeTransform, IBackgroundManager, BackgroundsConfiguration, MonoBehaviourActor<BackgroundMetadata>, Error, Engine]
+    extension_points: [GetShakenTransform メソッドのオーバーライドによる揺れ対象Transformの差し替え]
+notes: ObjectNameプロパティは親クラスShakeTransformから継承されており、空の場合はメイン背景を、指定の場合は該当IDの背景を揺らす。フィールドを持たないためステートレス。
+confidence: high

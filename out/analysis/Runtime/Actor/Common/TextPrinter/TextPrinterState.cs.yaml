@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/TextPrinter/TextPrinterState.cs
+symbols:
+  - name: TextPrinterState
+    kind: class
+    purpose: ITextPrinterActorのシリアライズ可能な状態を保持・同期するコンテナ
+    stateful: true
+    dependencies: [ITextPrinterActor, ActorState<ITextPrinterActor>, PrintedMessage, MessageTemplate, Awaitable, Async]
+    extension_points: [OverwriteFromActor, ApplyToActor]
+notes: ActorState<T>を継承し、メッセージ・テンプレート・露出進行度・アンカリング設定をシリアライズフィールドとして保持する。ApplyToActor内でRentパターンを用いた非同期ロードを実行し、パフォーマンス最適化が施されている。
+confidence: high

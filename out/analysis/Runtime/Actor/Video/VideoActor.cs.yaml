@@ -1,0 +1,30 @@
+file: Runtime/Actor/Video/VideoActor.cs
+symbols:
+  - name: VideoActor<TMeta>
+    kind: class
+    purpose: 動画クリップを使用してアクターを表現する抽象基底クラス
+    stateful: true
+    dependencies:
+      - MonoBehaviourActor<TMeta>
+      - OrthoActorMetadata
+      - TransitionalRenderer
+      - VideoAppearance
+      - StandaloneAppearanceLoader<VideoClip>
+      - Engine
+      - IAudioManager
+      - VideoPlayer
+      - RenderTexture
+      - AudioSource
+      - Blur.IBlurable
+    extension_points:
+      - TransitionalRenderer プロパティ（仮想）
+      - Appearances ディクショナリ（仮想）
+      - TextureDepthBuffer / TextureFormat / MixerGroup プロパティ（仮想）
+      - Blur() メソッド（仮想）
+      - SetAppearance() / SetVisibility() メソッド（仮想）
+      - GetAppearance() メソッド（仮想）
+      - ShouldLoopAppearance() メソッド（仮想）
+      - SetupAudioSource() メソッド（仮想）
+      - ReleaseAppearance() / DisposeAppearancePlayer() メソッド（仮想）
+      - HandleAppearanceLocalized() メソッド（仮想）
+notes: WebGL環境ではURLストリーミング、それ以外はVideoClipローダーを使用。RenderTextureを介して動画を描画し、TransitionalRendererでトランジション処理を行う。動画のループ制御は

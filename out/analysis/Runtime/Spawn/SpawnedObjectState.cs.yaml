@@ -1,0 +1,10 @@
+file: Runtime/Spawn/SpawnedObjectState.cs
+symbols:
+  - name: SpawnedObjectState
+    kind: struct
+    purpose: スパwnされたオブジェクトの状態（パス、パラメータ、位置、回転、スケール）を保存・適用するためのデータ構造（スナップショット）
+    stateful: false
+    dependencies: [SpawnedObject, NullableString, Error, Vector3, Quaternion]
+    extension_points: []
+notes: 等値比較はPathのみを基準に行われるため、同一パスの異なるインスタンスは同一とみなされる。ApplyToメソッドは適用先オブジェクトのPathが一致しない場合にErrorをスローする。パラメータはNullableString配列としてシリアライズ対象となっている。
+confidence: high

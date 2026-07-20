@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ActorExtensions.cs
+symbols:
+  - name: ActorExtensions
+    kind: class
+    purpose: IActorの位置・回転・スケールを軸単位で変更する拡張メソッド（同期・非同期）を提供する
+    stateful: false
+    dependencies: [IActor, Tween, Awaitable, AsyncToken, Quaternion]
+    extension_points: []
+notes: 非同期版はTweenとAsyncTokenを受け取りIActorのChangePosition/ChangeRotation/ChangeScaleを呼び出す。同期版はプロパティを直接代入する。軸別操作は残りの軸を現在の値から取得して再構築する。
+confidence: high

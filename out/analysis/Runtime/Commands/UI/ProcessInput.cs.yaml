@@ -1,0 +1,18 @@
+file: Runtime/Commands/UI/ProcessInput.cs
+symbols:
+  - name: ProcessInput
+    kind: class
+    purpose: ユーザー入力の処理を一時停止・再開するコマンド
+    stateful: false
+    dependencies:
+      - IInputManager
+      - Command
+      - BooleanParameter
+      - NamedBooleanListParameter
+      - ExecutionContext
+      - Awaitable
+      - Async
+      - Engine
+    extension_points: []
+notes: InputEnabledパラメータで全入力サンプラーの処理を有効/無効に設定。SetEnabledパラメータで個別サンプラー名と有効/無効を指定して制御。両パラメータが未指定の場合、警告を発して非同期タスクを即座に完了させる。
+confidence: high

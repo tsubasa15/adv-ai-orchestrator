@@ -1,0 +1,24 @@
+file: Runtime/Actor/Spine/SpineController.cs
+symbols:
+  - name: SpineController
+    kind: class
+    purpose: Spineキャラクターのシーン上での表現と状態管理を担うコントローラー
+    stateful: true
+    dependencies:
+      - SkeletonRenderer
+      - RenderCanvas
+      - MeshRenderer
+      - MeshFilter
+      - SkeletonAnimation
+      - StringUnityEvent
+      - BoolUnityEvent
+      - Tween
+      - Transition
+    extension_points:
+      - SkeletonRenderer, MeshRenderer, MeshFilter, RenderCanvas プロパティ (virtual)
+      - ChangeAppearance, ChangeIsSpeaking, SetAnimation メソッド (virtual)
+      - Awake メソッド (virtual)
+      - onAppearanceChanged, onIsSpeakingChanged イベント
+      - 継承によるカスタムコンポーネント実装の許可
+notes: 条件コンパイル(#if NANINOVEL_ENABLE_SPINE)対象。AwakeでUnityコンポーネントを取得しSkeletonRendererを初期化。ChangeAppearanceはカンマ区切りで複数外見の切り替えに対応。SetAnimationは内部でSkeletonAnimation型にキャストしてアニメーションを適用。
+confidence: high

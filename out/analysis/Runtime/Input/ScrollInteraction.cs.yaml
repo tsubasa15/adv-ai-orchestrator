@@ -1,0 +1,20 @@
+file: Runtime/Input/ScrollInteraction.cs
+symbols:
+  - name: ScrollInteraction
+    kind: class
+    purpose: Unity Input Systemのスクロール操作を方向ごとに判定・処理するインタラクション
+    stateful: false
+    dependencies:
+      - IInputInteraction
+      - InputInteractionContext
+    extension_points:
+      - IInputInteractionインターフェースの実装（Process/Reset）
+      - Directionフィールド（Inspector経由での設定可能）
+  - name: ScrollDirection
+    kind: enum
+    purpose: スクロール方向（Up/Down）の定義
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: #if ENABLE_INPUT_SYSTEM && INPUT_SYSTEM_AVAILABLE で条件コンパイルされている。状態を持たない設定クラス。
+confidence: high

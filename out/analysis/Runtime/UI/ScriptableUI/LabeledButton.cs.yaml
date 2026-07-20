@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptableUI/LabeledButton.cs
+symbols:
+  - name: LabeledButton
+    kind: class
+    purpose: Unity Buttonを拡張し、子要素のTMP_Textラベルの選択状態に応じた色変化をTweenerでアニメーション制御する
+    stateful: true
+    dependencies: [UnityEngine.UI.Button, TMPro.TMP_Text, UnityEngine.ColorBlock, Naninovel.Tweener<T>, Naninovel.ColorTween, UnityEngine.EventSystems.Selectable.SelectionState]
+    extension_points: [virtual TMP_Text Label, virtual ColorBlock LabelColorBlock, virtual Color LabelColorMultiplier, protected override void Awake(), protected override void DoStateTransition(SelectionState state, bool instant)]
+notes: 状態遷移時のラベル色変更は、instantフラグに応じて即時適用またはTweenerによる補間アニメーションを行う。LabelColorMultiplierは最終的な色乗算に使用され、変更時にDoStateTransitionを再呼び出しして即座に反映させる。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compilers/CompileLine.cs
+symbols:
+  - name: CompileLine<TSyntax>
+    kind: delegate
+    purpose: スクリプト行をIScriptLine実装型に変換するコンパイル処理のシグネチャ定義
+    stateful: false
+    dependencies: [System.Collections.Generic.IReadOnlyList, Naninovel.Syntax.Token, Naninovel.Syntax.IScriptLine]
+    extension_points: [カスタム行コンパイルロジックの登録・差し替え用デリゲート型]
+notes: ジェネリック制約(where TSyntax : IScriptLine)により返却値の型安全性が保証されている。実装ロジックは含まず、依存性注入やサービス登録用のシグネチャ定義として使用される。
+confidence: high

@@ -1,0 +1,73 @@
+file: Runtime/Common/Utilities/EventUtils.cs
+symbols:
+  - name: EventUtils
+    kind: class
+    purpose: UnityのEventSystemおよびUnityEventの操作・安全呼び出しを支援するユーティリティクラス
+    stateful: false
+    dependencies:
+      - UnityEngine.EventSystems.EventSystem
+      - UnityEngine.EventSystems.RaycastResult
+      - UnityEngine.Events.UnityEvent
+      - UnityEngine.Events.UnityEvent`1
+      - Naninovel.IInputManager
+      - Naninovel.Engine
+      - Naninovel.ListPool`1
+    extension_points: []
+  - name: StringUnityEvent
+    kind: class
+    purpose: string型を引数に取るシリアライズ可能なUnityEventの定義
+    stateful: false
+    dependencies:
+      - UnityEngine.Events.UnityEvent`1
+    extension_points: []
+  - name: FloatUnityEvent
+    kind: class
+    purpose: float型を引数に取るシリアライズ可能なUnityEventの定義
+    stateful: false
+    dependencies:
+      - UnityEngine.Events.UnityEvent`1
+    extension_points: []
+  - name: IntUnityEvent
+    kind: class
+    purpose: int型を引数に取るシリアライズ可能なUnityEventの定義
+    stateful: false
+    dependencies:
+      - UnityEngine.Events.UnityEvent`1
+    extension_points: []
+  - name: BoolUnityEvent
+    kind: class
+    purpose: bool型を引数に取るシリアライズ可能なUnityEventの定義
+    stateful: false
+    dependencies:
+      - UnityEngine.Events.UnityEvent`1
+    extension_points: []
+  - name: Vector3UnityEvent
+    kind: class
+    purpose: Vector3型を引数に取るシリアライズ可能なUnityEventの定義
+    stateful: false
+    dependencies:
+      - UnityEngine.Events.UnityEvent`1
+    extension_points: []
+  - name: Vector2UnityEvent
+    kind: class
+    purpose: Vector2型を引数に取るシリアライズ可能なUnityEventの定義
+    stateful: false
+    dependencies:
+      - UnityEngine.Events.UnityEvent`1
+    extension_points: []
+  - name: QuaternionUnityEvent
+    kind: class
+    purpose: Quaternion型を引数に取るシリアライズ可能なUnityEventの定義
+    stateful: false
+    dependencies:
+      - UnityEngine.Events.UnityEvent`1
+    extension_points: []
+  - name: ColorUnityEvent
+    kind: class
+    purpose: Color型を引数に取るシリアライズ可能なUnityEventの定義
+    stateful: false
+    dependencies:
+      - UnityEngine.Events.UnityEvent`1
+    extension_points: []
+notes: GetHoveredObjectはIInputManagerとListPoolを使用してポインター位置のレイキャスト結果を取得する。SafeInvokeはnullチェックを省略した安全なデリゲート/イベント呼び出しを提供する。外部からの拡張・差し替えポイントは定義されていない。
+confidence: high

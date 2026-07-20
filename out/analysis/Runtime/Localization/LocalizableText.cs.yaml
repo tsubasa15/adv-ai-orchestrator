@@ -1,0 +1,15 @@
+file: Runtime/Localization/LocalizableText.cs
+symbols:
+  - name: LocalizableText
+    kind: struct
+    purpose: 翻訳済み文字列のハンドルおよびリソース管理ラッパー
+    stateful: false
+    dependencies:
+      - ITextLocalizer
+      - LocalizableTextPart
+      - Engine
+    extension_points:
+      - ITextLocalizer (サービスインターフェースとして差し替え可能)
+      - LocalizableTextPart (パート構造体)
+notes: 値型として実装され、暗黙的変換によりstringとの相互変換が可能。ITextLocalizerサービスに依存して翻訳解決とリソースのロード/保持/解放を行う。Juggleメソッドはリソース管理を簡略化するユーティリティ。
+confidence: high

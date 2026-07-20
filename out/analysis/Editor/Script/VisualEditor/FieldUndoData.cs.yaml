@@ -1,0 +1,18 @@
+file: Editor/Script/VisualEditor/FieldUndoData.cs
+symbols:
+  - name: FieldUndoData
+    kind: class
+    purpose: UIテキストフィールドとSerializedObjectの同期およびUndo/Redo操作の管理
+    stateful: true
+    dependencies:
+      - UnityEngine.ScriptableObject
+      - UnityEditor.SerializedObject
+      - UnityEditor.SerializedProperty
+      - UnityEditor.Undo
+      - UnityEditor.EditorApplication
+      - UnityEngine.UIElements.ChangeEvent<T>
+      - Naninovel.LineTextField
+      - Naninovel.ScriptView
+    extension_points: []
+notes: EditorApplication.delayCallを用いてSerializedObjectの更新をバッチ処理し、エディタ起動時のパフォーマンスを最適化している。フィールド値変更時にScriptView.ScriptModifiedを直接trueに設定してスクリプトの未保存状態を管理する。Undo/Redo実行時はSerializedObjectの値を強制的にUIフィールドに反映する。
+confidence: high

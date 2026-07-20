@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/VectorContextAttribute.cs
+symbols:
+  - name: VectorContextAttribute
+    kind: class
+    purpose: コマンドや式関数のパラメータに適用し、固定長の名前付きコンポーネント配列（例：XYZ座標）のコンテキスト情報を提供するための属性
+    stateful: false
+    dependencies: [ParameterContextAttribute, ValueContextType, AttributeTargets, ConditionalAttribute]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルで有効化されるため、ランタイムビルドではコードが生成されない。sealedクラスであり外部からの継承は不可。
+confidence: high

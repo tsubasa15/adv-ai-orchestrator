@@ -1,0 +1,10 @@
+file: Runtime/Console/ConsoleGUI.cs
+symbols:
+  - name: ConsoleGUI
+    kind: class
+    purpose: ランタイムコンソールUIの表示・入力処理・コマンド実行を管理する
+    stateful: true
+    dependencies: [CommandDatabase, InputPreprocessor, CompleteGUI, ObjectUtils, MonoBehaviour, GUI, Event, Regex, Action, Predicate]
+    extension_points: [ToggleKey, ToggleByMultitouch, ScaleByResolution, Font, BackgroundColor, ShowCompleteList, IgnoreCharacter, OnShow, OnHide, Initialize(commands引数)]
+notes: OnGUIプロトコルを使用するレガシーUI実装。内部でOnGUIProxyクラスをラップしてOnGUIコールバックを分離。コマンド引数のパースは正規表現に依存。静的状態を多用するためスレッドセーフではない。
+confidence: high

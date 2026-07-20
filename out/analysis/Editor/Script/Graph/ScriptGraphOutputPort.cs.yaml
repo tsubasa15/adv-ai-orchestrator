@@ -1,0 +1,10 @@
+file: Editor/Script/Graph/ScriptGraphOutputPort.cs
+symbols:
+  - name: ScriptGraphOutputPort
+    kind: class
+    purpose: スクリプトグラフの出力ポート情報を保持するデータホルダー
+    stateful: true
+    dependencies: [UnityEditor.Experimental.GraphView.Port]
+    extension_points: []
+notes: 処理ロジックを持たない単純なデータ構造であり、Unity GraphViewのPortオブジェクトとメタデータ（ScriptName, Label）を紐付けて保持する役割を持つ。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/Common/ImageCrossfader.cs
+symbols:
+  - name: ImageCrossfader
+    kind: class
+    purpose: RawImageのテクスチャをシェーダーとトゥイーンを用いてクロスフェードする
+    stateful: true
+    dependencies: [RawImage, Material, Shader, Texture, Tweener<FloatTween>, FloatTween, Awaitable, ObjectUtils]
+    extension_points: []
+notes: MaterialをRawImageごとに新規生成し、Dispose時に破棄する。既存のトゥイーン実行中に新しいクロスフェードが要求されると、完了させてから処理を切り替える。
+confidence: high

@@ -1,0 +1,18 @@
+file: Runtime/Localization/ILocalizationManager.cs
+symbols:
+  - name: ILocalizationManager
+    kind: interface
+    purpose: ロケール（言語）の切り替え・管理と、ローカライゼーションリソースへのアクセスを定義するサービスインターフェース
+    stateful: false
+    dependencies:
+      - IEngineService<LocalizationConfiguration>
+      - LocalizationConfiguration
+      - LocaleChangedArgs
+      - IResourceProvider
+      - Awaitable
+    extension_points:
+      - カスタムロケール変更ハンドラの登録/解除 (AddChangeLocaleTask/RemoveChangeLocaleTask)
+      - リソースプロバイダの注入 (Providersプロパティ)
+      - ロケール変更イベントの購読 (OnLocaleChangedイベント)
+notes: Awaitable型を使用しており非同期処理に対応。IEngineServiceを継承するためエンジン設定に基づいて動作する。
+confidence: high

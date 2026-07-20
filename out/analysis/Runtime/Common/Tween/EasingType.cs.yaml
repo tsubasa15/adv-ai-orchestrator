@@ -1,0 +1,10 @@
+file: Runtime/Common/Tween/EasingType.cs
+symbols:
+  - name: EasingType
+    kind: enum
+    purpose: アニメーションのイージング関数タイプを表す
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 標準的なイージングカーブを列挙した定数型。状態を持たず、外部からの継承やオーバーライドは不可。
+confidence: high

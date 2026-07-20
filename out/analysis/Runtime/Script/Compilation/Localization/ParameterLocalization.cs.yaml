@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Localization/ParameterLocalization.cs
+symbols:
+  - name: ParameterLocalization
+    kind: struct
+    purpose: コマンドパラメータのロケール固有エイリアスと説明情報を格納するデータ構造体
+    stateful: false
+    dependencies: [System.SerializableAttribute, UnityEngine.TooltipAttribute]
+    extension_points: []
+notes: 純粋なデータコンテナ（DTO）であり、実行時ロジックや状態管理は含まれていない。Unityインスペクタでの表示制御用属性のみ付与。
+confidence: high

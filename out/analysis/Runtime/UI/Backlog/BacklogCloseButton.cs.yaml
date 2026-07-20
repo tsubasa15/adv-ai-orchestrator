@@ -1,0 +1,14 @@
+file: Runtime/UI/Backlog/BacklogCloseButton.cs
+symbols:
+  - name: BacklogCloseButton
+    kind: class
+    purpose: バックログパネルを閉じる（非表示にする）UIボタン
+    stateful: true
+    dependencies:
+      - ScriptableLabeledButton
+      - BacklogPanel
+    extension_points:
+      - Awake (protected override)
+      - OnButtonClick (protected override)
+notes: 親オブジェクトからBacklogPanelをGetComponentInParentで取得しフィールドに保持する。ScriptableLabeledButtonを継承しており、ボタンクリック時に保持したパネルのHide()を呼び出す。
+confidence: high

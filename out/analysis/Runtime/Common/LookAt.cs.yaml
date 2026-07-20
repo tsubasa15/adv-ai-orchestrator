@@ -1,0 +1,10 @@
+file: Runtime/Common/LookAt.cs
+symbols:
+  - name: LookAt
+    kind: class
+    purpose: 指定されたターゲットのゲームオブジェクトへホストトランスフォームを向かせる汎用ヘルパー
+    stateful: true
+    dependencies: [Transform, Quaternion, GameObject, Time, GameObjectTagAttribute]
+    extension_points: []
+notes: ターゲットはOnEnable時にタグで検索し、参照を保持する。ターゲットがシーンから削除されると動作しなくなる。Speedが0の場合、補間なしで即座に回転する。LateUpdateで毎フレーム回転を適用する。
+confidence: high

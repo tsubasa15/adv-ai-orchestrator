@@ -1,0 +1,10 @@
+file: Runtime/Input/IInputHandle.cs
+symbols:
+  - name: IInputHandle
+    kind: interface
+    purpose: プレイヤー入力の状態サンプリングとアクティベーションイベントの購読を定義するコントラクト
+    stateful: false
+    dependencies: [System.Action, System.Threading.CancellationToken, UnityEngine.Vector2]
+    extension_points: [IInputHandleインターフェース自体による実装の差し替え, Mutedプロパティのゲーム状態直列化, InterceptNextによるスタックベースのイベントインターセプト機構]
+notes: Forceは軸ごとに-1.0〜1.0の範囲。Mutedを有効にするとイベント通知が抑制され、その状態はゲームセーブと連動する。InterceptNextはリクエストをスタックで管理し、キャンセル時に次のインターセプトへフォールバックするイベント制御パターンを実装している。
+confidence: high

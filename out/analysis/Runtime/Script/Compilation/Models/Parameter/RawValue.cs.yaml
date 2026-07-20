@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/RawValue.cs
+symbols:
+  - name: RawValue
+    kind: struct
+    purpose: コマンドパラメータの未解析値（生データ）を表現する構造体
+    stateful: true
+    dependencies: [RawValuePart, ParameterValuePartKind, StringBuilder, IReadOnlyList<RawValuePart>, IEquatable<RawValue>, IStructuralEquatable, EqualityComparer<RawValuePart>]
+    extension_points: []
+notes: Partsプロパティはnullの場合Array.Empty<RawValuePart>()を返す。DynamicプロパティはPartsにExpressionKindの要素が含まれるか否かで決定される。EqualsとGetHashCodeはParts配列の内容に基づいて実装されている。
+confidence: high

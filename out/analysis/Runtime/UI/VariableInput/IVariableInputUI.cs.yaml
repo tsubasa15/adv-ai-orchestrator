@@ -1,0 +1,16 @@
+file: Runtime/UI/VariableInput/IVariableInputUI.cs
+symbols:
+  - name: IVariableInputUI
+    kind: interface
+    purpose: カスタムステート変数の値を設定するための入力UIを表示・管理する
+    stateful: false
+    dependencies: [IManagedUI, LocalizableText, CustomVariableValueType]
+    extension_points: [IManagedUI継承によるUIライフサイクル管理, Options構造体による表示設定のカスタマイズ, Showメソッドの実装による入力UIの動作定義]
+  - name: Options
+    kind: struct
+    purpose: 入力UIの表示動作に関するオプション設定を保持する
+    stateful: true
+    dependencies: [LocalizableText, CustomVariableValueType]
+    extension_points: [フィールドの追加・変更による設定項目の拡張]
+notes: コメントにCommands.InputCustomVariableおよびIScriptTrackが言及されているが、コード上の直接の型参照はIManagedUI、LocalizableText、CustomVariableValueTypeのみ。インターフェース定義のため状態を持たず、実装クラスに依存する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptableUI/ScriptableLabeledButton.cs
+symbols:
+  - name: ScriptableLabeledButton
+    kind: class
+    purpose: ラベル付きボタンのScriptableObject版UI制御とクリックイベントの管理
+    stateful: true
+    dependencies: [ScriptableUIControl<LabeledButton>, LabeledButton, CanvasGroup, UIComponent, Action]
+    extension_points: [OnButtonClickメソッド（派生クラスでオーバーライド可能）, BindUIEvents/UnbindUIEventsメソッド（イベント登録/解除の拡張）, InteractableプロパティおよびSetInteractableメソッド（インタラクション状態の制御）]
+notes: CanvasGroupフラグに応じてインタラクション状態の適用先を親クラスまたは直接UIコンポーネントに切り替える。OnButtonClickは派生クラスで挙動を拡張可能。
+confidence: high

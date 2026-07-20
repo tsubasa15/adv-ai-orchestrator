@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/PlaybackOptions.cs
+symbols:
+  - name: PlaybackOptions
+    kind: struct
+    purpose: スクリプトトラックの再生動作に関する設定オプションを格納する構造体
+    stateful: false
+    dependencies: [IScriptTrack, IScriptPlayer, ScriptPlayerConfiguration, DefaultSwitch]
+    extension_points: []
+notes: 設定値を保持するだけの単純なデータ構造体。フィールドはすべてpublicで直接アクセス可能。
+confidence: high

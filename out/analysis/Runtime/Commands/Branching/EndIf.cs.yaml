@@ -1,0 +1,10 @@
+file: Runtime/Commands/Branching/EndIf.cs
+symbols:
+  - name: EndIf
+    kind: class
+    purpose: 条件分岐ブロックの終了を明示するコマンド
+    stateful: false
+    dependencies: [Command, BranchingGroup]
+    extension_points: []
+notes: 属性と基本クラスのみで構成される軽量コマンド。インデントに依存せず[@if]ブロックの終了位置を指定する役割を持つ。
+confidence: high

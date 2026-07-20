@@ -1,0 +1,10 @@
+file: Runtime/Camera/CameraManager.cs
+symbols:
+  - name: CameraManager
+    kind: class
+    purpose: カメラの制御、状態管理、レンダリング設定、およびUI表示の切り替えを担うサービス
+    stateful: true
+    dependencies: [ICameraManager, IStatefulService<GameStateMap>, IStatefulService<SettingsStateMap>, CameraConfiguration, IInputManager, IEngineBehaviour, Engine, CameraLookController, CameraComponentState, Tweener<VectorTween>, Tweener<FloatTween>, Tween, RenderUtils, MaskUtils, ObjectUtils, ListPool, QualitySettings, UnityEngine.Camera, UnityEngine.GameObject, UnityEngine.Transform]
+    extension_points: [すべてのプロパティ(virtual), InitializeService/ResetService/DestroyService(virtual), SaveServiceState/LoadServiceState(virtual), SetLookMode(virtual), CaptureThumbnail(virtual), ChangeOffset/ChangeRotation/ChangeZoom(virtual), InitializeMainCamera/InitializeUICamera/SetupCamerasForURP(protected virtual), SetEnabled/GetComponentState/ApplyComponentState/GetRenderUI/SetRenderUI/SetOffset/SetRotation/SetZoom/SetOrthographic/カメラ位置・回転・ズーム設定メソッド(protected virtual), ICameraManagerインターフェース実装, IStatefulServiceパターン]
+notes: 内部でTweenerを使用してオフセット、回転、ズームの補間アニメーションを処理する。URP環境ではSetupCamerasForURPでカメラスタックとレンダリング設定を自動調整する。カメラの位置はLookContainerで管理され、オフセットはInitialPositionとの相対値として適用される。
+confidence: high

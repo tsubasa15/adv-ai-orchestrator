@@ -1,0 +1,15 @@
+file: Editor/Editors/Drawers/ResourcesPopupPropertyDrawer.cs
+symbols:
+  - name: ResourcesPopupPropertyDrawer
+    kind: class
+    purpose: ResourcePopupAttributeおよびActorPopupAttribute属性付きのシリアライズ済みプロパティを、テキスト入力またはパス選択ポップアップのいずれかで描画するエディタ拡張
+    stateful: true
+    dependencies:
+      - PropertyDrawer
+      - SerializedProperty
+      - ResourcePopupAttribute
+      - ActorPopupAttribute
+      - AssetPathDrawer
+    extension_points: []
+notes: tEnabledフィールドはインスタンスフィールドとして宣言されており、OnGUI呼び出し間で状態が保持される。PropertyDrawerの仕様上、再描画時に予期せぬUI状態の残存を引き起こす可能性があるため、実装上の注意点として記録。
+confidence: high

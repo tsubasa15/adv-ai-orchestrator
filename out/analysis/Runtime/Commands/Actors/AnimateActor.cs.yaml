@@ -1,0 +1,23 @@
+file: Runtime/Commands/Actors/AnimateActor.cs
+symbols:
+  - name: AnimateActor
+    kind: class
+    purpose: 指定されたアクターのIDに対して、キーフレームを用いて位置、スケール、色、外見などのプロパティをアニメーションさせるコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - ISpawnManager
+      - SpawnedObject
+      - Async
+      - Engine
+      - ExecutionContext
+      - AsyncToken
+      - StringListParameter
+      - BooleanParameter
+      - StringParameter
+    extension_points:
+      - Spawn: protected virtualメソッド。カスタムスポーンロジックや追加の初期化処理を差し替え可能
+      - GetParametersForActor: protected virtualメソッド。アクターごとのアニメーションパラメータ配列の生成ロジックを拡張可能
+      - パラメータフィールド: 外部からNaniscript経由で設定可能な公開フィールド群
+notes: コード内に「@animate command is deprecated and will be removed in the next release — use @async instead.」という警告が出力される。非推奨コマンドであり、将来的に削除される予定。並列実行時(`wait` false)に状態が予期せぬ変化をする可能性があるため、注意が必要。
+confidence: high

@@ -1,0 +1,15 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedIntegerListParameter.cs
+symbols:
+  - name: NamedIntegerListParameter
+    kind: class
+    purpose: NullableNamedIntegerのコレクションを保持するシリアライズ可能なコマンドパラメータ
+    stateful: true
+    dependencies:
+      - ParameterList<NullableNamedInteger>
+      - NullableNamedInteger
+      - NamedInteger
+      - List<NullableNamedInteger>
+    extension_points:
+      - ParseItemValueText (protected override)
+notes: 暗黙的変換演算子でList<NullableNamedInteger>との相互変換をサポート。ParseItemValueTextをオーバーライドして名前付き整数値の文字列解析ロジックを定義。
+confidence: high

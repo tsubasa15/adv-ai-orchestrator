@@ -1,0 +1,22 @@
+file: Runtime/Actor/Transient/TransientTextPrinter.cs
+symbols:
+  - name: TransientTextPrinter
+    kind: class
+    purpose: 外部でライフサイクルが管理される一時的なテキスト表示アクターの実装
+    stateful: true
+    dependencies:
+      - TransientActor<ITextPrinterManager, TextPrinterMetadata>
+      - ITextPrinterActor
+      - ITextPrinterManager
+      - TextPrinterMetadata
+      - PrintedMessage
+      - MessageTemplate
+      - LocalizableText
+      - Awaitable
+      - AsyncToken
+    extension_points:
+      - virtualイベント (OnMessagesChanged, OnTemplatesChanged)
+      - virtualプロパティ (RevealProgress, AnchoringAllowed, FinalMessage)
+      - virtualメソッド (AddMessage, AppendText, SetMessages, CollectMessages, FindMessage, SetTemplates, CollectTemplates, FindTemplate, Reveal)
+notes: Revealメソッドは現在Async.Completedを返すのみで、実際の表示アニメーションや進行度制御は実装されていない。ライフサイクルはNaninovelのアクターマネージャーではなく外部で管理される。
+confidence: high

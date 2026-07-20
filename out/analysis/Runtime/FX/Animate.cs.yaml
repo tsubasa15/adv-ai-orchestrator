@@ -1,0 +1,29 @@
+file: Runtime/FX/Animate.cs
+symbols:
+  - name: Animate
+    kind: class
+    purpose: アクターのアニメーション（外観、可視性、位置、回転、スケール、色）をキーフレームベースで実行・管理するMonoBehaviourコンポーネント
+    stateful: true
+    dependencies:
+      - MonoBehaviour
+      - Spawn.IParameterized
+      - Spawn.IAwaitable
+      - Engine
+      - ISpawnManager
+      - ICameraManager
+      - IActorManager
+      - IActor
+      - CameraConfiguration
+      - EasingType
+      - Tween
+      - Transition
+      - AsyncToken
+      - Awaitable
+      - ColorUtility
+    extension_points:
+      - 全プロパティ（ActorId, Loop, Appearance, Transition, Visibility, PositionX/Y/Z, RotationZ, Scale, TintColor, EasingTypeName, Duration, KeyCount, SpawnedPath, DefaultEasing, CTS）はprotected virtual
+      - SetSpawnParameters, AwaitSpawn, AnimateKey, ParseScale, ParseParameter, FillMissingDurations, LoopRoutine, OnDestroy, InitializeCTS はすべてvirtual
+      - DefaultEasing は IActorManagerConfiguration.DefaultEasing から取得され、EasingTypeName でキーフレームごとに上書き可能
+      - CameraConfig.SceneToWorldSpace を使用したパーセント座標からワールド座標への変換ロジック
+    notes: キーフレームごとのアニメーションパラメータを文字列からパースし、TweenとTransitionを用いてIActorに適用する。Durationが省略された場合は直前の値を継承する。Loopモードではループ処理を行い、OnDestroyでCancellationTokenをキャンセルしSpawnManager経由でインスタンスを破棄する。
+    confidence: high

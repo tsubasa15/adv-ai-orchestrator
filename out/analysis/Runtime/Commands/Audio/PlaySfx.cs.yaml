@@ -1,0 +1,25 @@
+file: Runtime/Commands/Audio/PlaySfx.cs
+symbols:
+  - name: PlaySfx
+    kind: class
+    purpose: SFX（効果音）の再生・停止・音量・ループ・フェードなどの再生状態を制御するコマンド
+    stateful: false
+    dependencies:
+      - AudioManager
+      - AudioCommand
+      - Command.IPreloadable
+      - IScriptPlayer
+      - Engine
+      - StringParameter
+      - DecimalParameter
+      - BooleanParameter
+    extension_points:
+      - PreloadResources (virtual)
+      - ReleaseResources (virtual)
+      - Play (protected virtual)
+      - ShouldSkip (protected virtual)
+      - PlayOrModifyTrack (protected virtual)
+      - AudioManager.Configuration.PlaySfxWhileSkipping
+      - AudioManager.Configuration.DefaultFadeDuration
+notes: SfxPathが未指定の場合、現在再生中の全SFXトラックに対してパラメータ変更を適用する。再生中のトラックに対しては再読み込みせず、音量/ループ設定のみ更新する。
+confidence: high

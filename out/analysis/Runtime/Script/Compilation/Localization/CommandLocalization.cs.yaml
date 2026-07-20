@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Localization/CommandLocalization.cs
+symbols:
+  - name: CommandLocalization
+    kind: struct
+    purpose: コマンドのローカライズ用エイリアスおよびドキュメントメタデータを格納するデータ構造
+    stateful: false
+    dependencies: [ParameterLocalization]
+    extension_points: []
+notes: 純粋なデータコンテナであり、ロジックや状態管理は含まない。外部定義のParameterLocalization型に依存している。
+confidence: high

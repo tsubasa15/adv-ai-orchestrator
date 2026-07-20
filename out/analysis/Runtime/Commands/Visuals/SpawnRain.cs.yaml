@@ -1,0 +1,17 @@
+file: Runtime/Commands/Visuals/SpawnRain.cs
+symbols:
+  - name: SpawnRain
+    kind: class
+    purpose: 雨のパーティクルエフェクトを生成・制御するコマンド
+    stateful: false
+    dependencies:
+      - SpawnLocalizedEffect
+      - DecimalParameter
+      - StringListParameter
+    extension_points:
+      - Path (protected override)
+      - DestroyWhen (protected override)
+      - GetSpawnParameters (protected override)
+      - GetDestroyParameters (protected override)
+notes: 強度(Intensity)が0に設定されるとDestroyWhenプロパティがtrueを返し、エフェクトが破棄される。各パラメータはToSpawnParamメソッドで文字列リストに変換され、親クラスの生成・破棄ロジックへ渡される。
+confidence: high

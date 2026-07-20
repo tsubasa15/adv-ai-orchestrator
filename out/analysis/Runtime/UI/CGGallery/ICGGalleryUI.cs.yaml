@@ -1,0 +1,10 @@
+file: Runtime/UI/CGGallery/ICGGalleryUI.cs
+symbols:
+  - name: ICGGalleryUI
+    kind: interface
+    purpose: 解放可能なCGイラストを閲覧するためのUI要素のセット
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: [実装によりカスタムCGギャラリーUIを提供可能, IManagedUIの継承によりNaninovelのUI管理システムに統合]
+notes: メンバーを一切持たない純粋なインターフェース。実際のUI実装はIManagedUIの契約と実装クラスに依存する。
+confidence: high

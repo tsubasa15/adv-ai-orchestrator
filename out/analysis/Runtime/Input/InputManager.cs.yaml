@@ -1,0 +1,18 @@
+file: Runtime/Input/InputManager.cs
+symbols:
+  - name: InputManager
+    kind: class
+    purpose: ゲーム入力（キーボード、マウス、ゲームパッド、タッチ）の管理、ミュート制御、モード切替、状態保存/復元
+    stateful: true
+    dependencies: ["IInputManager", "IStatefulService<GameStateMap>", "InputConfiguration", "InputMuteRegistry", "InputModeDetector", "InputHandle", "InputMode", "Engine", "ObjectUtils", "Async", "GameStateMap"]
+    extension_points: ["InitializeService", "DestroyService", "SaveServiceState", "LoadServiceState", "GetInput", "AddMuter", "RemoveMuter", "IsMuted", "GetPointerPosition", "InitializeInputSystem", "SetMuted", "ChangeInputMode", "GetDefaultInputMode", "Configuration", "OnMutedChanged", "OnInputModeChanged"]
+    notes: Input Systemが有効な場合のみUnity Input Systemを使用し、無効な場合は何もしない。Editor環境ではStoryEditorがフォーカスされている場合強制的にミュートされる。
+    confidence: high
+  - name: GameState
+    kind: class
+    purpose: InputManagerのミュート状態とミュート対象入力をシリアライズするためのデータ構造
+    stateful: false
+    dependencies: []
+    extension_points: []
+    notes: InputManagerの内部クラスとして定義され、SaveServiceState/LoadServiceStateで使用される。
+    confidence: high

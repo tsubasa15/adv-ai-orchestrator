@@ -1,0 +1,26 @@
+file: Runtime/Unlockable/UnlockableManager.cs
+symbols:
+  - name: UnlockableManager
+    kind: class
+    purpose: 解放可能アイテムの状態管理、リソース探索、およびセーブデータ永続化を行うサービス
+    stateful: true
+    dependencies:
+      - IUnlockableManager
+      - IStatefulService<GlobalStateMap>
+      - UnlockablesConfiguration
+      - IResourceProviderManager
+      - ITextManager
+      - UnlockableItemUpdatedArgs
+      - SerializableMap<string, bool>
+    extension_points:
+      - Configuration プロパティ (virtual)
+      - ItemIds プロパティ (virtual)
+      - InitializeService, ResetService, DestroyService, SaveServiceState, LoadServiceState (virtual)
+      - ItemUnlocked, SetItemUnlocked, UnlockItem, LockItem, UnlockAllItems, LockAllItems (virtual)
+      - LocateUnlockableResources メソッド (protected virtual)
+      - GetAllTips メソッド (protected virtual)
+      - OnItemUpdated イベント (外部購読可能)
+      - IUnlockableManager インターフェース実装
+      - IStatefulService<GlobalStateMap> インターフェース実装
+notes: 内部状態はケース insensitive な UnlockablesMap で管理され、GlobalStateMap を介してシリアライズされる。TipsドキュメントとリソースパスからアイテムIDを自動検出・初期化する。
+confidence: high

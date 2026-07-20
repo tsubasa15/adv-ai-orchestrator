@@ -1,0 +1,10 @@
+file: Runtime/FX/ShakePrinter.cs
+symbols:
+  - name: ShakePrinter
+    kind: class
+    purpose: 指定されたIDまたはデフォルトのテキストプリンターアクターをシェイク（振動）させる
+    stateful: true
+    dependencies: [ShakeTransform, ITextPrinterManager, UITextPrinter, TransientUITextPrinter, Canvas, Engine, Error]
+    extension_points: [protected override Transform GetShakenTransform(), protected override Vector3 GetShakeDelta(), 親クラス ShakeTransform の ObjectName プロパティ]
+notes: canvas フィールドは GetShakenTransform で初期化され、GetShakeDelta で画面スケール補正に使用される。UITextPrinter と TransientUITextPrinter の両方の PrinterPanel.Content をシェイク対象としてサポートする。
+confidence: high

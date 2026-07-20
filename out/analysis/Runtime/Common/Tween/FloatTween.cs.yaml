@@ -1,0 +1,10 @@
+file: Runtime/Common/Tween/FloatTween.cs
+symbols:
+  - name: FloatTween
+    kind: struct
+    purpose: float値のトゥイーン（補間）計算と結果のコールバック通知
+    stateful: false
+    dependencies: [ITweenValue, Tween, Action<float>]
+    extension_points: [ITweenValueインターフェースの実装, Tweenプロパティによる補間方式の注入, Action<float>による適用先コールバックの注入]
+notes: readonly structとして不変性を保証しており、内部状態は変更不可。外部からTweenとコールバックを渡すことで、補間アルゴリズムと適用対象を柔軟に切り替え可能。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/IOUtils.cs
+symbols:
+  - name: IOUtils
+    kind: class
+    purpose: ファイルおよびディレクトリのI/O操作をプラットフォーム別に提供するユーティリティクラス
+    stateful: false
+    dependencies: [System.IO.File, System.IO.Directory, System.IO.Path, UnityEngine.Application, Naninovel.WebUtils, Awaitable]
+    extension_points: []
+notes: WebGLプラットフォームでは同期I/Oにフォールバックし、書き込み/削除/移動/作成後にWebGLSyncFs()を呼び出してIndexedDBにキャッシュを反映する。WriteTextAtomicは一時ファイルとFile.Replaceを用いてクラッシュ時の破損を防ぐ。Awaitableは標準のTaskではなくNaninovel独自の非同期ラッパー型。CopyDirectoryは再帰的に実装されているが、標準のDirectory.EnumerateFiles等ではなくGetFiles/GetDirectoriesを逐次呼び出している。
+confidence: high

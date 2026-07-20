@@ -1,0 +1,16 @@
+file: Editor/Editors/Settings/ManagedTextSettings.cs
+symbols:
+  - name: ManagedTextSettings
+    kind: class
+    purpose: Managed Text関連設定のエディタGUI表示と設定ウィンドウへの遷移を管理する
+    stateful: false
+    dependencies:
+      - ConfigurationSettings<ManagedTextConfiguration>
+      - ManagedTextConfiguration
+      - ManagedTextWindow
+      - GUIStyles
+    extension_points:
+      - HelpUri (設定ヘルプURIをオーバーライド可能)
+      - DrawConfigurationEditor (設定エディタの描画ロジックをオーバーライド可能)
+notes: ConfigurationSettings<T>の派生クラスとしてエディタ設定を管理。DrawDefaultEditor()で基本UIを描画した後に独自ボタンを追加する。ManagedTextWindowへの直接参照によりエディタウィンドウ制御と結合している。
+confidence: high

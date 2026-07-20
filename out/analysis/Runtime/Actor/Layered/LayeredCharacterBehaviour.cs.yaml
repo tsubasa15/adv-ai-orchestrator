@@ -1,0 +1,10 @@
+file: Runtime/Actor/Layered/LayeredCharacterBehaviour.cs
+symbols:
+  - name: LayeredCharacterBehaviour
+    kind: class
+    purpose: キャラクターの発話状態および視線方向の変化を通知し、UnityEvent経由でインスペクタ設定に対応するビヘイビア
+    stateful: true
+    dependencies: [LayeredActorBehaviour, CharacterLookDirection, UnityEvent]
+    extension_points: ["NotifyIsSpeakingChanged (virtual)", "NotifyLookDirectionChanged (virtual)", "onStartedSpeaking (SerializedField)", "onFinishedSpeaking (SerializedField)", "onLookDirectionChanged (SerializedField)", "OnIsSpeakingChanged (event)", "OnLookDirectionChanged (event)"]
+notes: 発話開始/終了イベントが同時にトリガーされる設計。virtualメソッドにより派生クラスでの挙動上書きが可能。
+confidence: high

@@ -1,0 +1,19 @@
+file: Runtime/Actor/Common/Background/BackgroundManager.cs
+symbols:
+  - name: BackgroundManager
+    kind: class
+    purpose: 背景アクターの生成・破棄・状態管理を行うマネージャー
+    stateful: true
+    dependencies:
+      - IBackgroundActor
+      - BackgroundState
+      - BackgroundMetadata
+      - BackgroundsConfiguration
+      - OrthoActorManager
+      - IBackgroundManager
+      - CameraConfiguration
+    extension_points:
+      - IBackgroundManagerインターフェースの実装
+      - コンストラクタ引数によるBackgroundsConfigurationとCameraConfigurationの設定注入
+notes: InitializeAtRuntime属性によりランタイム時に初期化される。ジェネリック基底クラスOrthoActorManagerの機能を利用し、背景管理の共通ロジックを継承している。
+confidence: high

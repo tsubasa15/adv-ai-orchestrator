@@ -1,0 +1,10 @@
+file: Runtime/Engine/IEngineBehaviour.cs
+symbols:
+  - name: IEngineBehaviour
+    kind: interface
+    purpose: UnityのMonoBehaviourを抽象化したプロキシの責務を定義
+    stateful: false
+    dependencies: ["Action", "GameObject", "Coroutine", "IEnumerator"]
+    extension_points: ["IEngineBehaviourインターフェースの実装"]
+notes: MonoBehaviourのライフサイクルイベント（Update, LateUpdate, OnDestroy）とコルーチン制御、ルートGameObject取得、破棄処理を抽象化したプロキシインターフェース。実装側が内部でMonoBehaviourを保持し、Unityの機能へアクセスする設計。
+confidence: high

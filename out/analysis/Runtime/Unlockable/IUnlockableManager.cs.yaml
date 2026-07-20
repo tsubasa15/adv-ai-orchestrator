@@ -1,0 +1,10 @@
+file: Runtime/Unlockable/IUnlockableManager.cs
+symbols:
+  - name: IUnlockableManager
+    kind: interface
+    purpose: アンロック可能アイテム（CG、ムービーギャラリー、ヒント等）の管理インターフェース
+    stateful: false
+    dependencies: [IEngineService, UnlockablesConfiguration, UnlockableItemUpdatedArgs]
+    extension_points: [IEngineService<UnlockablesConfiguration>による実装差し替え, OnItemUpdatedイベントによる状態変更通知の購読, ItemIdsプロパティ, ItemUnlocked/SetItemUnlocked/UnlockItem/LockItem/UnlockAllItems/LockAllItemsメソッド]
+notes: アイテムIDが存在しない場合、SetItemUnlocked/UnlockItem/LockItemは自動的にアイテムを内部マップに追加する仕様。インターフェースのみ定義されており、具体的な状態保持と永続化は実装クラスに委ねられている。
+confidence: high

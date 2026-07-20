@@ -1,0 +1,10 @@
+file: Runtime/State/SlotManager/PlayerPrefsGameStateSlotManager.cs
+symbols:
+  - name: PlayerPrefsGameStateSlotManager
+    kind: class
+    purpose: PlayerPrefsを使用してGameStateMapのセーブデータを管理するスロットマネージャー
+    stateful: true
+    dependencies: [PlayerPrefsSaveSlotManager<GameStateMap>, GameStateMap, StateConfiguration, PathUtils]
+    extension_points: [KeyPrefix (protected override), Binary (protected override)]
+notes: PathUtils.FormatPathでセーブフォルダパスを正規化して使用。StateConfigurationからバイナリ保存設定を取得。
+confidence: high

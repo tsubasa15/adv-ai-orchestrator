@@ -1,0 +1,17 @@
+file: Runtime/Commands/Visuals/ControlTimeline.cs
+symbols:
+  - name: ControlTimeline
+    kind: class
+    purpose: UnityのTimelineをPlayableDirector経由で制御するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - StringParameter
+      - BooleanParameter
+      - ExecutionContext
+      - Awaitable
+      - Async
+      - UnityEngine.Playables.PlayableDirector
+    extension_points: []
+notes: TIMELINE_AVAILABLEプリプロセッサディレクティブでUnity Timelineパッケージ未インストール時のエラーハンドリングを行う。WaitWhilePlayingはローカルasync関数として実装され、コンテキストのキャンセル状態とdirectorの再生状態を毎フレームポーリングする。
+confidence: high

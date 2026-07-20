@@ -1,0 +1,22 @@
+file: Runtime/FX/Rain.cs
+symbols:
+  - name: Rain
+    kind: class
+    purpose: 雨パーティクルエフェクトの制御とスポーン/破棄時のフェード処理
+    stateful: true
+    dependencies:
+      - UnityEngine.ParticleSystem
+      - UnityEngine.ParticleSystem.EmissionModule
+      - UnityEngine.ParticleSystem.VelocityOverLifetimeModule
+      - UnityEngine.ParticleSystemRenderer
+      - Naninovel.Commands.Spawn
+      - Naninovel.Commands.DestroySpawned
+      - Naninovel.Engine
+      - Naninovel.FX.Tweener
+      - Naninovel.FX.FloatTween
+    extension_points:
+      - public virtual SetSpawnParameters メソッド
+      - Spawn.IParameterized / Spawn.IAwaitable / DestroySpawned.IParameterized / DestroySpawned.IAwaitable インターフェース
+      - シリアライズフィールドによるインスペクタ設定
+notes: ParticleSystemのモジュールを直接操作して強度と速度を制御。背景のZオフセットを基準に位置を固定。FloatTweenによるフェードイン/アウト処理を実装。
+confidence: high

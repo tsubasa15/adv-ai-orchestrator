@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/PlayedScriptRegister.cs
+symbols:
+  - name: PlayedScriptRegister
+    kind: class
+    purpose: スクリプトコマンドの再生済みインデックスをIntRangeで圧縮管理・追跡する
+    stateful: true
+    dependencies: [IntRange, System.Collections.Generic.List, System.Linq.Enumerable, UnityEngine.SerializeFieldAttribute, JetBrains.Annotations.CanBeNullAttribute, System.Collections.Generic.IReadOnlyDictionary, System.Collections.Generic.IReadOnlyList]
+    extension_points: []
+notes: 連続するインデックスをIntRangeでマージしてメモリ効率を向上。OverwriteFromはリスト参照の直接代入（シャローコピー）。GetOrCreateDataForScriptは初回アクセス時の遅延生成を採用。GetPlayedは読み取り専用ビューを返す。
+confidence: high

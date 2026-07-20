@@ -1,0 +1,10 @@
+file: Runtime/UI/TextPrinter/IInputIndicator.cs
+symbols:
+  - name: IInputIndicator
+    kind: interface
+    purpose: スクリプトプレイヤーの入力待機状態を視覚的に示すインジケーターを定義する
+    stateful: false
+    dependencies: ["RectTransform", "IScriptPlayer"]
+    extension_points: ["IInputIndicatorインターフェースの実装"]
+notes: XMLドキュメントコメントでIScriptPlayer.WaitingForInput状態との関連が明記されている。RectTransformを公開することでUI要素の位置調整や親設定を外部から可能にしている。
+confidence: high

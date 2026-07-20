@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/OrthoActorMetadata.cs
+symbols:
+  - name: OrthoActorMetadata
+    kind: abstract class
+    purpose: 直交座標系空間で管理されるActorの構築・初期化に必要なシリアライズ可能な設定データを保持する
+    stateful: true
+    dependencies: [ActorMetadata, Vector2, FilterMode, Material, RenderTexture, Rect]
+    extension_points: []
+notes: abstractクラスであり具体的な処理ロジックは含まれない。CustomTextureMaterialとCustomSpriteMaterialは特定のシェーダープロパティを前提としており、RenderTexture使用時はRenderRectangleで相対座標による描画領域の切り出しが可能。
+confidence: high

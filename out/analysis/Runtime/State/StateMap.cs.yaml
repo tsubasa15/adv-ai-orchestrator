@@ -1,0 +1,10 @@
+file: Runtime/State/StateMap.cs
+symbols:
+  - name: StateMap
+    kind: class
+    purpose: 型名をキーとしてシリアライズ可能な状態オブジェクトを管理し、Unityのシリアライズコールバックに対応するマップ
+    stateful: true
+    dependencies: [ISerializationCallbackReceiver, SerializableLiteralStringMap, JsonUtility, Dictionary]
+    extension_points: [virtual OnBeforeSerialize, virtual OnAfterDeserialize, new()制約によるサブクラス化]
+notes: JsonUtilityを使用しているため、インターフェースや抽象クラスはシリアライズ対象外となる。キーはAssemblyQualifiedNameにInstanceIDを付加する形式で生成され、OnAfterDeserializeでは型解決失敗時にnullチェックで安全にスキップする。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Commands/Audio/PlayVoice.cs
+symbols:
+  - name: PlayVoice
+    kind: class
+    purpose: 指定された音声クリップのパス、音量、ミキサーグループ、話者IDを指定して音声を再生する
+    stateful: false
+    dependencies: ["AudioManager", "AudioCommand", "Command.IPreloadable", "StringParameter", "DecimalParameter", "ExecutionContext"]
+    extension_points: ["PreloadResources (virtual)", "ReleaseResources (virtual)"]
+notes: AudioManagerのVoiceLoaderとPlayVoiceメソッドに依存して動作する。パラメータはScriptParameter経由で動的に評価されるため、コマンド実行時に値が決定される。
+confidence: high

@@ -1,0 +1,13 @@
+file: Runtime/UI/CGGallery/CGSlotData.cs
+symbols:
+  - name: CGSlotData
+    kind: struct
+    purpose: CGギャラリーの各スロットに紐づく不変のデータ構造
+    stateful: false
+    dependencies:
+      - IResourceLoader<Texture2D>
+      - Texture2D
+      - IEquatable<CGSlotData>
+    extension_points: []
+notes: readonly structとして不変性を保証しており、EqualsとGetHashCodeはIdのみを基準に実装されている。TextureLoaderは外部からリソース読み込みを委譲するために保持されるが、この型内では直接使用されない。
+confidence: high

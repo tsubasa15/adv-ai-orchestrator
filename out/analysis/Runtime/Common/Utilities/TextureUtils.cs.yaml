@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/TextureUtils.cs
+symbols:
+  - name: TextureUtils
+    kind: class
+    purpose: テクスチャの生成・ピクセル操作・レンダーテクスチャ変換のための静的ユーティリティクラス
+    stateful: false
+    dependencies: [Texture2D, RenderTexture, Color, Rect, TextureWrapMode, TextureFormat, GL, Mathf]
+    extension_points: []
+notes: GetPixelsはGetPixels(Rect)を回避し手動ループで境界外処理を実装。ToTexture2DはRenderTexture.activeの保存・復元を行わないため、呼び出し元の状態管理に注意が必要。Clearはactiveテクスチャを保存・復元している。
+confidence: high

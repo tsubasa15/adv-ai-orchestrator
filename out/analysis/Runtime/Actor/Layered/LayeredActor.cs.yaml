@@ -1,0 +1,35 @@
+file: Runtime/Actor/Layered/LayeredActor.cs
+symbols:
+  - name: LayeredActor<TBehaviour, TMeta>
+    kind: abstract class
+    purpose: 階層型アクターの基本実装。外観・可視性のトランジション管理、テクスチャレンダリング、Behaviourコンポーネントのライフサイクルを制御する
+    stateful: true
+    dependencies:
+      - Naninovel.MonoBehaviourActor<TMeta>
+      - Naninovel.LayeredActorBehaviour
+      - Naninovel.OrthoActorMetadata
+      - Naninovel.TransitionalRenderer
+      - Naninovel.EmbeddedAppearanceLoader<GameObject>
+      - Naninovel.Engine
+      - Naninovel.FX.Blur.IBlurable
+      - Naninovel.Awaitable
+      - Naninovel.AsyncToken
+      - Naninovel.Transition
+      - UnityEngine.RenderTexture
+      - Tween
+    extension_points:
+      - virtual TBehaviour Behaviour プロパティ
+      - protected virtual TransitionalRenderer TransitionalRenderer プロパティ
+      - virtual Awaitable Blur メソッド
+      - protected virtual async Awaitable<TBehaviour> InitializeBehaviour メソッド
+      - protected virtual string GetAppearance メソッド
+      - protected virtual void SetAppearance メソッド
+      - protected virtual void SetVisibility メソッド
+      - protected virtual void RenderAppearance メソッド
+      - Blur.IBlurable インターフェース実装
+    notes: |
+      - Engine.Behaviour.OnUpdate イベントを購読し、Animatedなアクターのテクスチャを毎フレーム更新する
+      - RenderTextureはChangeAppearance時に一時確保し、Dispose時に解放する厳格なライフサイクル管理を行う
+      - プロパティ経由でのAppearance/Visibility変更は内部でChangeAppearance/ChangeVisibilityをForget()で非同期実行する
+      - ジェネリック制約によりTBehaviourはLayeredActorBehaviour、TMetaはOrthoActorMetadataを継承する必要がある
+    confidence: high

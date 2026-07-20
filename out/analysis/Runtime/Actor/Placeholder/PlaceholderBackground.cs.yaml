@@ -1,0 +1,24 @@
+file: Runtime/Actor/Placeholder/PlaceholderBackground.cs
+symbols:
+  - name: PlaceholderBackground
+    kind: class
+    purpose: プレースホルダー背景の表示状態と外観（アピアランス）の管理・切り替えを行うアクター
+    stateful: true
+    dependencies:
+      - PlaceholderActor
+      - IBackgroundActor
+      - PlaceholderBackgroundBehaviour
+      - BackgroundMetadata
+      - PlaceholderBackgroundAppearance
+      - Awaitable
+      - Tween
+      - Transition
+      - AsyncToken
+      - AspectMatchMode
+      - PlaceholderBackgroundMetadata
+    extension_points:
+      - AppearanceByName プロパティ（外部からカスタム外観辞書を設定可能）
+      - DefaultAppearances プロパティ（デフォルト外観リストの上書き可能）
+      - GetPlaceholderAppearance メソッド（外観名の解決ロジックの拡張可能）
+notes: コンストラクタでメタデータのPixelsPerUnitとMatchModeを強制的に設定している。GetDefaultAppearanceはハッシュコードを用いた決定論的なフォールバックを提供する。
+confidence: high

@@ -1,0 +1,12 @@
+file: Runtime/Script/Compilation/Models/Parameter/ParameterInfo.cs
+symbols:
+  - name: ParameterInfo
+    kind: struct
+    purpose: コマンドパラメータのメタデータを保持する不変な値型
+    stateful: false
+    dependencies:
+      - ICommandParameter
+      - Command
+    extension_points: []
+notes: IEquatable<ParameterInfo>を実装しており、EqualsとGetHashCodeはIdのみを基準に比較・ハッシュ化を行う。NamelessプロパティはAliasがCommand.NamelessParameterAliasと一致するかどうかを判定する。
+confidence: high

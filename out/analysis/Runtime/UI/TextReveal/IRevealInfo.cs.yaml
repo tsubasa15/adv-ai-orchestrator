@@ -1,0 +1,10 @@
+file: Runtime/UI/TextReveal/IRevealInfo.cs
+symbols:
+  - name: IRevealInfo
+    kind: interface
+    purpose: テキスト文字の表示状態（インデックス、進捗率、追加時刻）に関する情報を提供する
+    stateful: false
+    dependencies: [System.Action]
+    extension_points: [IRevealInfoインターフェースの実装差し替え]
+notes: OnChangeイベントで状態変更を購読可能。GetRevealRatioのmodifier引数で進捗率の計算範囲を調整可能。
+confidence: high

@@ -1,0 +1,16 @@
+file: Runtime/UI/ScriptableUI/ScriptableDropdown.cs
+symbols:
+  - name: ScriptableDropdown
+    kind: class
+    purpose: ドロップダウンUIコンポーネントの値変更イベントを管理・公開するUI制御クラス
+    stateful: true
+    dependencies:
+      - ScriptableUIControl<TMP_Dropdown>
+      - TMP_Dropdown
+      - Action<int>
+    extension_points:
+      - BindUIEvents (protected override)
+      - UnbindUIEvents (protected override)
+      - OnValueChanged (protected virtual)
+notes: 親クラスの実装を拡張する形でUIイベントの購読・購読解除とイベントの公開のみを行う。独自の状態管理やUI操作ロジックは含まれていない。
+confidence: high

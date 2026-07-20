@@ -1,0 +1,11 @@
+file: Runtime/Common/Time/ITime.cs
+symbols:
+  - name: ITime
+    kind: interface
+    purpose: Naninovelで使用される時間関連APIへのアクセスを提供するインターフェース
+    stateful: false
+    dependencies:
+      - UnityEngine.Time
+    extension_points: []
+notes: UnityEngine.Timeの主要プロパティをラップする。TimeScaleのみgetter/setter、他はgetterのみ。インターフェースとして定義されており、DIコンテナ経由で実装を差し替えることが想定される。
+confidence: high

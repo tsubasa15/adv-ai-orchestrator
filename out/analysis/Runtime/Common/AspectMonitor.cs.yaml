@@ -1,0 +1,10 @@
+file: Runtime/Common/AspectMonitor.cs
+symbols:
+  - name: AspectMonitor
+    kind: class
+    purpose: 画面のアスペクト比を監視し、変更時にイベントを発火する
+    stateful: true
+    dependencies: [Timer, AsyncToken, Screen, Mathf, Object]
+    extension_points: []
+notes: 内部でTimerを使用して定期的な更新を制御している。アスペクト比の比較にはMathf.Approximatelyを使用しており、浮動小数点の誤差を考慮している。
+confidence: high

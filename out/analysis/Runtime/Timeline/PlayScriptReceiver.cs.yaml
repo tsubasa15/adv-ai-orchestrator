@@ -1,0 +1,25 @@
+file: Runtime/Timeline/PlayScriptReceiver.cs
+symbols:
+  - name: PlayScriptReceiver
+    kind: class
+    purpose: タイムラインのPlayScriptMarker通知を受信し、Naninovelスクリプトの実行とダイアログ/タイムラインの再生状態を制御する
+    stateful: true
+    dependencies:
+      - PlayableDirector
+      - PlayScriptMarker
+      - INotificationReceiver
+      - IScriptPlayer
+      - Dialogue
+      - ScriptAssets
+      - Engine
+      - PlaybackOptions
+      - Awaitable
+      - Async
+    extension_points:
+      - OnNotify (virtual)
+      - Awake (virtual)
+      - HandleNotification (virtual)
+      - PlayScript (virtual)
+      - CreateOptions (virtual)
+notes: #if TIMELINE_AVAILABLE で条件コンパイル。Directorは未設定時にAwakeで自動取得。スクリプト実行中にDialogue.Activeがtrueの間はDirectorの再開を待機するループ処理を含む。Engine.GetServiceOrErrでIScriptPlayerを取得。
+confidence: high

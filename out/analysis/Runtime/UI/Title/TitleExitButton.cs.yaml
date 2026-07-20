@@ -1,0 +1,10 @@
+file: Runtime/UI/Title/TitleExitButton.cs
+symbols:
+  - name: TitleExitButton
+    kind: class
+    purpose: タイトル画面の終了ボタン。クリック時にコールバック再生、グローバルセーブ、プラットフォームに応じた終了処理を実行する
+    stateful: true
+    dependencies: [ScriptableButton, IStateManager, Engine, InteractionBlocker, TitleScreen, WebUtils, UnityEditor.EditorApplication, UnityEngine.Application, UnityEngine.RuntimePlatform]
+    extension_points: [Awake (protected override), OnButtonClick (protected override)]
+notes: async voidメソッドとして実装されているため、エラーハンドリングや非同期処理の完了保証に注意が必要。InteractionBlockerでUI入力をブロックしながら処理を実行。プラットフォーム判定はプリプロセッサディレクティブと実行時プラットフォームプロパティの両方を使用。
+confidence: high

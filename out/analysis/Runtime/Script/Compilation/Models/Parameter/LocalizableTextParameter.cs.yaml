@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/LocalizableTextParameter.cs
+symbols:
+  - name: LocalizableTextParameter
+    kind: class
+    purpose: シリアライズ可能なコマンドパラメータとして、ローカライズ可能テキストの値を保持・解析する
+    stateful: true
+    dependencies: [CommandParameter<LocalizableText>, LocalizableText, RawValue, LocalizableTextPart, Command, ParameterValuePartKind]
+    extension_points: [ParseRawメソッドのオーバーライド, クラス継承]
+notes: 暗黙的変換演算子によりstringおよびLocalizableTextとの相互変換をサポート。ParseRaw内でPlaybackSpotが未割り当ての場合エラーを生成する。
+confidence: high

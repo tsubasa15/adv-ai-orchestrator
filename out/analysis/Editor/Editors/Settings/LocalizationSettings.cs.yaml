@@ -1,0 +1,18 @@
+file: Editor/Editors/Settings/LocalizationSettings.cs
+symbols:
+  - name: LocalizationSettings
+    kind: class
+    purpose: Naninovelのローカライゼーション設定をエディタ上で表示・編集するための設定エディタ
+    stateful: false
+    dependencies:
+      - ConfigurationSettings<LocalizationConfiguration>
+      - LocalizationConfiguration
+      - LocalesPopupDrawer
+      - LocalizationWindow
+      - GUIStyles
+    extension_points:
+      - HelpUriプロパティ（ヘルプURIの差し替え）
+      - OverrideConfigurationDrawersメソッド（設定項目の描画ロジックの差し替え）
+      - DrawConfigurationEditorメソッド（設定エディタ全体の描画ロジックの差し替え）
+notes: OverrideConfigurationDrawers内でSourceLocaleとDefaultLocaleの描画をLocalesPopupDrawerに統一している。DrawConfigurationEditorは基本描画の後にスペースとUtilityウィンドウ開閉ボタンを追加する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Engine/EditorBehaviour.cs
+symbols:
+  - name: EditorBehaviour
+    kind: class
+    purpose: Unity Editor環境向けのIEngineBehaviour実装。エディタの更新サイクルとプレイモード状態変化を管理し、ルートGameObjectを保持する。
+    stateful: true
+    dependencies: [IEngineBehaviour, GameObject, EditorApplication, PlayModeStateChange, Coroutine]
+    extension_points: [IEngineBehaviourインターフェースによる実装の差し替え, OnUpdate/OnLateUpdate/OnDestroyイベントによる外部購読]
+notes: Coroutine関連メソッドは未実装（NotImplementedExceptionをスロー）。MonoBehaviourのライフサイクルに依存せずEditorApplicationのコールバックで動作する。DestroyImmediateで即時破棄を行う。
+confidence: high

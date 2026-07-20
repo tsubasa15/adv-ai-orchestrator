@@ -1,0 +1,10 @@
+file: Editor/Tools/Spreadsheet/Processor/ProcessorProgress.cs
+symbols:
+  - name: ProcessorProgress
+    kind: struct
+    purpose: スプレッドシート処理の進捗状況と情報を保持する不変データ構造
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: readonly structとして定義されており、フィールドはすべて読み取り専用。状態変更や拡張ポイントを持たない単純なデータキャリア。
+confidence: high

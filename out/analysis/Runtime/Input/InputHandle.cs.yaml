@@ -1,0 +1,10 @@
+file: Runtime/Input/InputHandle.cs
+symbols:
+  - name: InputHandle
+    kind: class
+    purpose: 入力操作のハンドル・状態管理、イベント通知、および入力インターセプトの制御
+    stateful: true
+    dependencies: [IInputHandle, IInputManager, InputInterceptRequest, Vector2, CancellationToken, CancellationTokenSource]
+    extension_points: ["virtual event OnStart/OnEnd/OnChange", "virtual property Id/Active/Force/Muted", "virtual method GetNext/InterceptNext/Activate", "protected virtual method SetForce/HandleInterceptRequest", "protected virtual Manager/Intercepts/OnNextCTS"]
+notes: SetForce内でInterceptsスタックを用いて入力の上書き・キャンセル処理を行う。OnNextCTSは非同期待機用のトークン管理に使用され、Active状態時に破棄される。Mutedプロパティは直接設定可能だが、実際のミュート判定はManager.IsMuted(Id)と併用される。
+confidence: high

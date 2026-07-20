@@ -1,0 +1,10 @@
+file: Runtime/State/GameStateMap.cs
+symbols:
+  - name: GameStateMap
+    kind: class
+    purpose: ゲームセッションのセーブデータ状態をシリアライズ可能なスナップショットとして保持・管理する
+    stateful: true
+    dependencies: [StateMap, PlaybackSpot, Texture2D, Script, StateConfiguration]
+    extension_points: ["OnBeforeSerializeによるシリアライズ前処理のカスタマイズ", "OnAfterDeserializeによるシリアライズ後処理のカスタマイズ"]
+notes: Unityのシリアライズ機構([SerializeField])を活用し、公開プロパティとシリアライズ用フィールドを分離している。ロールバック機能やリカバリー用のJSON/ハッシュ情報を保持する。
+confidence: high

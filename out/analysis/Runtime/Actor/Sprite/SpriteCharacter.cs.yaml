@@ -1,0 +1,25 @@
+file: Runtime/Actor/Sprite/SpriteCharacter.cs
+symbols:
+  - name: SpriteCharacter
+    kind: class
+    purpose: スプライトを用いてキャラクターアクターを表現し、外見の読み込みと視線方向の変更を管理する
+    stateful: true
+    dependencies:
+      - SpriteActor<CharacterMetadata>
+      - ICharacterActor
+      - CharacterMetadata
+      - CharacterLookDirection
+      - TransitionalRenderer
+      - ActorMeta
+      - StandaloneAppearanceLoader<Texture2D>
+      - Awaitable
+      - Tween
+      - AsyncToken
+      - Texture2D
+    extension_points:
+      - ICharacterActorインターフェースの実装による外部差し替え
+      - 基底クラスSpriteActor<CharacterMetadata>のvirtualメソッドのオーバーライド
+      - コンストラクタ引数StandaloneAppearanceLoader<Texture2D>による依存性注入
+      - OnLookDirectionChangedイベントによる外部購読
+notes: 視線方向の変更ロジックはTransitionalRendererに委譲されており、ActorMeta.BakedLookDirectionを参照する。Naninovelの非同期・トゥイーン基盤(Awaitable, Tween)を使用している。
+confidence: high

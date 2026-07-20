@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/MaskUtils.cs
+symbols:
+  - name: MaskUtils
+    kind: class
+    purpose: Unityのレイヤーマスク（ビット演算）のセット・取得を簡素化する静的ユーティリティ
+    stateful: false
+    dependencies: [UnityEngine.LayerMask]
+    extension_points: []
+notes: 状態を持たないstaticクラスであり、外部からの継承やオーバーライドは不可。LayerMask.NameToLayerを内部で呼び出すため、Unity環境でのみ動作する。
+confidence: high

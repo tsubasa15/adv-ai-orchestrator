@@ -1,0 +1,10 @@
+file: Runtime/Movie/MoviesConfiguration.cs
+symbols:
+  - name: MoviesConfiguration
+    kind: class
+    purpose: ムービー再生に関するプロジェクト設定値を管理する設定クラス
+    stateful: false
+    dependencies: [Configuration, ResourceLoaderConfiguration, Texture2D]
+    extension_points: ["EditInProjectSettings属性によるUnityエディタ上のプロジェクト設定での編集", "LoaderプロパティのResourceLoaderConfiguration設定のカスタマイズ", "CustomFadeTextureプロパティのフェード用テクスチャ差し替え"]
+notes: 設定値はフィールドとして直接公開されており、Unityのシリアライズ対象。Configurationを継承しているためNaninovelエンジン全体の設定システムに統合されている。IntroMovieNameにはResourcePopup属性によりリソース選択UIが提供される。
+confidence: high

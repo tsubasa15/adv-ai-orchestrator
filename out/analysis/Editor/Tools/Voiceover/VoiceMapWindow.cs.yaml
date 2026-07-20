@@ -1,0 +1,35 @@
+file: Editor/Tools/Voiceover/VoiceMapWindow.cs
+symbols:
+  - name: VoiceMapWindow
+    kind: class
+    purpose: エディタウィンドウとして、スクリプト内の@printコマンドと音声クリップのマッピングを視覚的に編集・管理する
+    stateful: true
+    dependencies:
+      - UnityEditor.EditorWindow
+      - Naninovel.Configuration
+      - Naninovel.AudioConfiguration
+      - Naninovel.LocalizationConfiguration
+      - Naninovel.Script
+      - Naninovel.ManagedText.ManagedTextDocument
+      - Naninovel.Commands.PrintText
+      - Naninovel.AutoVoiceResolver
+      - Naninovel.LocalizableTextResolver
+      - Naninovel.Assets
+      - Naninovel.Addressables
+      - Naninovel.AssetDropHandler
+      - Naninovel.PathUtils
+      - UnityEditor.AssetDatabase
+      - UnityEditor.EditorGUI
+      - UnityEditor.EditorGUILayout
+    extension_points: []
+  - name: MapItem
+    kind: class
+    purpose: 1つの音声マッピングエントリ（ラベル、クリップGUID、クリップオブジェクト、著者、コマンド参照）を保持する
+    stateful: true
+    dependencies:
+      - Naninovel.Commands.PrintText
+      - UnityEngine.AudioClip
+      - UnityEngine.GUIContent
+    extension_points: []
+notes: ドラッグ＆ドロップによる自動割り当てロジック、ローカライズドテキストの解決、およびAssets/Addressablesへのマッピング保存処理を実装。MapItemは外部公開されていない内部クラス。
+confidence: high

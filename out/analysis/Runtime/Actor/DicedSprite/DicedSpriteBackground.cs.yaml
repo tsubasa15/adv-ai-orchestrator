@@ -1,0 +1,21 @@
+file: Runtime/Actor/DicedSprite/DicedSpriteBackground.cs
+symbols:
+  - name: DicedSpriteBackground
+    kind: class
+    purpose: SpriteDicing拡張機能を用いた背景アクターの表現
+    stateful: true
+    dependencies:
+      - DicedSpriteActor
+      - IBackgroundActor
+      - BackgroundMetadata
+      - BackgroundMatcher
+      - EmbeddedAppearanceLoader
+      - DicedSpriteAtlas
+      - Awaitable
+      - TransitionalRenderer
+    extension_points:
+      - Initializeメソッドのオーバーライド
+      - Disposeメソッドのオーバーライド
+      - IBackgroundActorインターフェースの実装
+notes: #if SPRITE_DICING_AVAILABLEディレクティブによりSpriteDicing拡張機能の有無でコンパイルが分岐する。BackgroundMatcherを初期化時に生成し、Dispose時に停止するライフサイクル管理を行う。
+confidence: high

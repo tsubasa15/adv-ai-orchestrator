@@ -1,0 +1,18 @@
+file: Runtime/Actor/Common/ChoiceHandler/Choice.cs
+symbols:
+  - name: Choice
+    kind: struct
+    purpose: 選択肢のデータ構造とコールバックの管理
+    stateful: false
+    dependencies:
+      - ChoiceCallbackType
+      - ChoiceOptions
+      - DirectiveChoiceCallback
+      - TransientChoiceCallback
+      - NestedChoiceCallback
+      - LocalizableText
+      - Error
+      - Vector2
+    extension_points: []
+notes: 値型(struct)であり[Serializable]属性でシリアライズ可能。内部で保持するコールバックの種別はResolveCallbackTypeで自動判定され、GetCallbackCheckedで型チェックを行う。IDはoptionsから取得、未設定時はGUIDを自動生成する。
+confidence: high

@@ -1,0 +1,21 @@
+file: Editor/Script/HotReloadService.cs
+symbols:
+  - name: HotReloadService
+    kind: class
+    purpose: エディタ上でシナリオファイルの変更を監視し、ホットリロードを実行する
+    stateful: true
+    dependencies:
+      - Engine
+      - IScriptPlayer
+      - ScriptPathResolver
+      - ScriptFileWatcher
+      - ScriptsConfiguration
+      - RuntimeBehaviour
+      - PackagePath
+    extension_points:
+      - ScriptsConfiguration.HotReloadScripts によるホットリロードの有効/無効設定
+      - Engine.GetServiceOrErr<IScriptPlayer>() によるプレイヤーサービスの注入
+      - ScriptFileWatcher.OnModified イベントフック
+      - player.Reload() インターフェースメソッド
+notes: 静的クラスだがstaticフィールドで状態を保持する。Engine.BehaviourがRuntimeBehaviourの場合のみ動作し、エディタ専用機能であることを明示。非同期リロードはForget()で無視して実行。
+confidence: high

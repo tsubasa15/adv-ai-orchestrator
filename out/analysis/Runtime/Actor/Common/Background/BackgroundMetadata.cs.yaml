@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Background/BackgroundMetadata.cs
+symbols:
+  - name: BackgroundMetadata
+    kind: class
+    purpose: バックグラウンドアクターの構築と初期化に必要なデータを表すメタデータクラス
+    stateful: false
+    dependencies: [OrthoActorMetadata, ActorMetadataMap<BackgroundMetadata>, ActorPose<BackgroundState>, BackgroundState, AspectMatchMode, PlaceholderBackground, BackgroundsConfiguration]
+    extension_points: [GetPose<TState> メソッドの override, 公開フィールドによるエディタ/ランタイム設定, Pose および Map 内部クラスの継承]
+    notes: コンストラクタ内で Implementation, Loader, Pivot のデフォルト値を初期化している。GetPose は Poses リストから名前一致で検索し ActorPose<TState> にキャストして返す。
+    confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanelSaveButton.cs
+symbols:
+  - name: ControlPanelSaveButton
+    kind: class
+    purpose: 一時停止UIを非表示にし、セーブUIを表示するボタン
+    stateful: false
+    dependencies: [ScriptableButton, Engine, IUIManager, IPauseUI, ISaveLoadUI]
+    extension_points: [OnButtonClick メソッドのオーバーライド]
+notes: Engine.GetServiceOrErrを使用しているため、IUIManagerが登録されていない場合は実行時エラーが発生する。IPauseUIおよびISaveLoadUIは存在しない場合を想定しnull条件演算子で安全に呼び出されている。
+confidence: high

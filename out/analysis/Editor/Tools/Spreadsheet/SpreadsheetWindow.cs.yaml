@@ -1,0 +1,21 @@
+file: Editor/Tools/Spreadsheet/SpreadsheetWindow.cs
+symbols:
+  - name: SpreadsheetWindow
+    kind: class
+    purpose: シナリオスクリプト、管理テキスト、ローカライズデータをスプレッドシートへエクスポート/インポートするためのUnity Editorウィンドウ
+    stateful: true
+    dependencies:
+      - UnityEditor.EditorWindow
+      - Naninovel.Spreadsheet.Processor
+      - Naninovel.Spreadsheet.ProcessorOptions
+      - Naninovel.Spreadsheet.ProcessorProgress
+      - Naninovel.Configuration
+      - Naninovel.LocalizationConfiguration
+      - Naninovel.Utils.PathUtils
+      - Naninovel.Spreadsheet.Constants
+      - UnityEditor.EditorUtility
+      - UnityEditor.TypeCache
+    extension_points:
+      - Processorクラスのサブクラスを自動検出し、CreateProcessorメソッドでActivator.CreateInstanceによりインスタンス化して処理を委譲する仕組み
+notes: 設定値はPlayerPrefsに保存され、パスの有効性はValidatePathsで逐次検証される。実際のファイル操作はProcessorクラスに委譲されており、UI層と処理層が明確に分離されている。
+confidence: high

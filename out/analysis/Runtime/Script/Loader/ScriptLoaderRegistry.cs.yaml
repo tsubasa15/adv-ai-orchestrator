@@ -1,0 +1,10 @@
+file: Runtime/Script/Loader/ScriptLoaderRegistry.cs
+symbols:
+  - name: ScriptLoaderRegistry
+    kind: class
+    purpose: スクリプト読み込みに関連するトラックごとのプレイリスト状態を管理・シリアライズ・デルタ計算を行う
+    stateful: true
+    dependencies: [ScriptPlaylist, SetPool<T>, DeferNoop, IDisposable, State, TrackState]
+    extension_points: []
+notes: SetPoolとDeferNoopを使用してコレクションの割り当てを最適化している。シリアライズとGetDeltaにより、セーブロード時のスクリプト読み込み/解放差分を効率的に算出する。
+confidence: high

@@ -1,0 +1,20 @@
+file: Runtime/UI/GameSettings/GameSettingsScreenModeDropdown.cs
+symbols:
+  - name: GameSettingsScreenModeDropdown
+    kind: class
+    purpose: ゲームの表示モード（フルスクリーン/ウィンドウズ等）を選択し、Screen.SetResolutionで適用するUIドロップダウン
+    stateful: true
+    dependencies:
+      - ScriptableDropdown
+      - ILocalizationManager
+      - Engine
+      - FullScreenMode
+      - Screen
+      - Application
+    extension_points:
+      - MapOptions: プラットフォームに応じた表示モードのオプションマッピングをオーバーライド可能
+      - InitializeOptions: ドロップダウンの初期化・UI更新処理をオーバーライド可能
+      - HandleLocaleChanged: 言語変更時の再初期化処理をオーバーライド可能
+      - MapOption: 個別オプションのリスト追加とインデックスマッピング処理をオーバーライド可能
+notes: 初期化時のUI値変更による画面切り替えを防止するためallowApplySettingsフラグでガードしている。WindowsとmacOSで利用可能な表示モードが異なるため、MapOptions内でプラットフォーム判定を行っている。
+confidence: high

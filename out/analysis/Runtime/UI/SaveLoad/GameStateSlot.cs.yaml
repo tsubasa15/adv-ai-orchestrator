@@ -1,0 +1,24 @@
+file: Runtime/UI/SaveLoad/GameStateSlot.cs
+symbols:
+  - name: GameStateSlot
+    kind: class
+    purpose: セーブ/ロードスロットのUI状態・表示・入力処理を管理する
+    stateful: true
+    dependencies:
+      - ScriptableGridSlot
+      - Button
+      - RawImage
+      - Texture2D
+      - ScriptableUIBehaviour
+      - ISaveLoadUI
+      - ILocalizationManager
+      - IUIManager
+      - IInputManager
+      - Engine
+    extension_points:
+      - SlotNumber, State, Empty, LastSelectTime プロパティ (virtual)
+      - DeleteButton, ThumbnailImage, EmptySlotThumbnail, DateFormat, TitleTemplate プロパティ (virtual)
+      - Initialize, Bind, SetEmptyState, SetNonEmptyState, SetTitleText, HandleDeleteButtonClicked, HandleDeleteInputActivated, HandleLocaleChanged メソッド (virtual)
+      - SerializedフィールドによるInspector設定 (dateFormat, titleTemplate, deleteButton, thumbnailImage, emptySlotThumbnail, onTitleTextChanged)
+notes: 外部サービス(ILocalizationManager, IInputManager, IUIManager)に依存し、ロケール変更時に空スロットラベルを再描画する。DeleteButtonにはScriptableUIBehaviourを自動取得してホバー表示を制御する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/DicedSprite/DicedSpriteActor.cs
+symbols:
+  - name: DicedSpriteActor<TMeta>
+    kind: class
+    purpose: スプライトダイシング拡張機能を用いたアクターの描画・状態管理
+    stateful: true
+    dependencies: ["MonoBehaviourActor<TMeta>", "Blur.IBlurable", "OrthoActorMetadata", "TransitionalRenderer", "EmbeddedAppearanceLoader<DicedSpriteAtlas>", "DicedSpriteAtlas", "Sprite", "RenderTexture", "Material", "Mesh", "Tween", "Transition", "AsyncToken", "Awaitable", "Error", "ObjectUtils"]
+    extension_points: ["TransitionalRenderer プロパティ (virtual getter)", "Blur メソッド (virtual)", "SetAppearance / SetVisibility メソッド (protected virtual)", "GetDefaultSprite / GetSprite メソッド (protected virtual)", "GetOrLoadAtlas メソッド (protected virtual)", "RebuildRenderMesh メソッド (protected virtual)", "RenderToTexture メソッド (protected virtual)", "Blur.IBlurable インターフェース実装"]
+notes: Graphics.DrawMeshNowとGL APIを直接呼び出してRenderTextureへのオフスクリーン描画を行っている。TransitionalRendererの初期化はInitialize内で実行され、Dispose時に一時的なRenderTextureとMaterial/Meshを明示的に解放する必要がある。
+confidence: high

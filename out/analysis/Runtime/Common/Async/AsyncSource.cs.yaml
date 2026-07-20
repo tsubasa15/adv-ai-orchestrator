@@ -1,0 +1,18 @@
+file: Runtime/Common/Async/AsyncSource.cs
+symbols:
+  - name: AsyncSource
+    kind: class
+    purpose: 非同期タスクの完了状態を管理し、キャンセルトークンを提供して完了待機を可能にする
+    stateful: true
+    dependencies: ["CancellationToken", "CancellationTokenSource", "AsyncToken", "Awaitable", "Async", "IDisposable"]
+    extension_points: ["Reset (virtual)"]
+    notes: 内部でCancellationTokenSourceのCancelをトリガーに完了状態を遷移させる。WaitCompletion系はAsync.NextFrame/EndOfFrameでループ待機する。Dispose時にCompleteを呼び出してトークンを破棄する。
+    confidence: high
+  - name: AsyncSource<T>
+    kind: class
+    purpose: 非同期タスクの完了状態管理に加え、タスク結果(T)の保持と取得機能を追加するジェネリック版
+    stateful: true
+    dependencies: ["AsyncSource", "AsyncToken", "Awaitable", "Async"]
+    extension_points: ["Reset (override)"]
+    notes: base.Reset()を呼び出す前にResultをdefaultにリセットする。Complete(T)で結果をセットしてから親クラスのCompleteを呼び出す。
+    confidence: high

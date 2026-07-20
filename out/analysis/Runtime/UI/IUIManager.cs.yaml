@@ -1,0 +1,10 @@
+file: Runtime/UI/IUIManager.cs
+symbols:
+  - name: IUIManager
+    kind: interface
+    purpose: UIオブジェクトの生成・破棄・表示制御・モーダル管理・フォント設定を統括する
+    stateful: true
+    dependencies: [IEngineService<UIConfiguration>, UIConfiguration, IManagedUI, GameObject, TMP_FontAsset, Awaitable<T>]
+    extension_points: [インターフェース自体による実装のDI差し替え, IEngineService<UIConfiguration>経由のUIConfiguration設定による動作変更]
+notes: AddUIはprefabのルートにIManagedUIコンポーネントを要求し、破棄時はRemoveUIを呼び出す必要がある。SetUIVisibleWithToggleはIClickThroughPanelを生成して入力をブロックする。GetUIは内部で結果をキャッシュするため頻繁な呼び出しが可能。
+confidence: high

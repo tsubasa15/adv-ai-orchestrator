@@ -1,0 +1,10 @@
+file: Runtime/Commands/Visuals/DestroyAllSpawned.cs
+symbols:
+  - name: DestroyAllSpawned
+    kind: class
+    purpose: 現在スポーンしているすべてのオブジェクトを破棄するコマンド
+    stateful: false
+    dependencies: [Command, BooleanParameter, ISpawnManager, Engine, Awaitable, ExecutionContext, SpawnedObject, AsyncToken, Async, ObjectUtils]
+    extension_points: [protected virtual ISpawnManager Spawns プロパティによるマネージャーの差し替え, protected virtual async Awaitable WaitDestroy メソッドによる破棄待機ロジックのカスタマイズ]
+notes: ISpawnManager.CollectSpawnedで対象を収集し、Waitパラメータに応じて非同期破棄を待機するか即時破棄を行う。Async.Rentでタスクをプールし、AsyncTokenでキャンセルに対応。破棄完了またはキャンセル後にObjectUtils.DestroyOrImmediateで確実に破棄する。
+confidence: high

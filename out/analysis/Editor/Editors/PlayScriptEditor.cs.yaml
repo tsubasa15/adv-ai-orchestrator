@@ -1,0 +1,16 @@
+file: Editor/Editors/PlayScriptEditor.cs
+symbols:
+  - name: PlayScriptEditor
+    kind: class
+    purpose: PlayScriptコンポーネントのインスペクタUIを構築・表示する
+    stateful: false
+    dependencies:
+      - UnityEditor.Editor
+      - Naninovel.PlayScript
+      - UnityEditor.SerializedProperty
+      - UnityEngine.EditorGUILayout
+      - UnityEngine.EditorGUI
+    extension_points:
+      - OnInspectorGUI（Editorクラスから継承されたvirtualメソッド）
+notes: 静的フィールドshowOptionsはインスペクタの折りたたみ状態を保持する。gotoScriptに値がある場合のみgotoLabelフィールドを表示する条件分岐を実装。SerializedProperty経由でPlayScriptのシリアライズ済みプロパティにアクセスし、UI変更をApplyModifiedPropertiesで反映する。
+confidence: high

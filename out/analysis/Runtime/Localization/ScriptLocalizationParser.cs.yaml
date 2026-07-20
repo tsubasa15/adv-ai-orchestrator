@@ -1,0 +1,10 @@
+file: Runtime/Localization/ScriptLocalizationParser.cs
+symbols:
+  - name: ScriptLocalizationParser
+    kind: class
+    purpose: スクリプトローカライゼーション文書のシリアライズテキストを解析し、セパレータで結合された複合レコードを分割する
+    stateful: true
+    dependencies: [MultilineManagedTextParser, ManagedTextRecord, ManagedTextDocument, TextSplitter, Options]
+    extension_points: [Options クラスによるセパレータ文字の設定]
+notes: 内部リスト(records, splitKeys, splitValues, splitComments)を再利用するためParse呼び出し間で状態が保持される。スレッドセーフではない。
+confidence: high

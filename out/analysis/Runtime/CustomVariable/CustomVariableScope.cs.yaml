@@ -1,0 +1,10 @@
+file: Runtime/CustomVariable/CustomVariableScope.cs
+symbols:
+  - name: CustomVariableScope
+    kind: enum
+    purpose: カスタム変数の生存スコープ（ローカルまたはグローバル）を定義する
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 単純な列挙型であり、依存関係や拡張ポイントは存在しない。変数の永続化挙動を分岐するための定数として使用される。
+confidence: high

@@ -1,0 +1,19 @@
+file: Editor/Editors/Drawers/LayerMaskDrawer.cs
+symbols:
+  - name: LayerMaskDrawer
+    kind: class
+    purpose: Unityのレイヤーマスクリストを描画するPropertyDrawer（エディタ拡張）
+    stateful: false
+    dependencies:
+      - PropertyDrawer
+      - LayerMaskAttribute
+      - SerializedProperty
+      - Rect
+      - GUIContent
+      - EditorGUI
+      - InternalEditorUtility
+      - LayerMask
+    extension_points:
+      - OnGUI (virtual override)
+notes: FieldToMaskとMaskToFieldはエディタのレイヤー名とUnityのLayerMaskビットフィールドを相互変換する。-1（All）の特殊ケースを明示的に処理している。
+confidence: high

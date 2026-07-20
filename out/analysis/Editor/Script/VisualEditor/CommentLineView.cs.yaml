@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/CommentLineView.cs
+symbols:
+  - name: CommentLineView
+    kind: class
+    purpose: コメント行のUI表示とテキスト再生成
+    stateful: true
+    dependencies: ["ScriptLineView", "LineTextField", "Syntax.CommentLine", "Compiler.Symbols", "VisualElement"]
+    extension_points: ["GenerateLineTextメソッドのオーバーライド", "ScriptLineView基底クラスの継承"]
+notes: LineTextFieldの初期化時にCompiler.Symbols.CommentLineをプレフィックスとして渡し、GenerateLineTextでインデントとプレフィックスを再付与して元のソースコード形式を復元する。
+confidence: high

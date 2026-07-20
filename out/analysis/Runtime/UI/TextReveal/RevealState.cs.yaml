@@ -1,0 +1,10 @@
+file: Runtime/UI/TextReveal/RevealState.cs
+symbols:
+  - name: RevealState
+    kind: class
+    purpose: テキストの文字表示進行状態と追加時刻を管理し、リーバル比率や時刻情報を取得する
+    stateful: true
+    dependencies: [IRevealInfo, CharRevealInfo, AsyncToken, Engine.Time]
+    extension_points: [IRevealInfoインターフェースによる実装の差し替え, OnChangeイベントによる外部状態監視]
+notes: SetLatAppendIndexメソッド名にTypoが含まれている。Engine.Timeに直接依存しており、テストやモック化が困難な設計。AsyncTokenの完了/キャンセル状態を進行計算に組み込んでいる。
+confidence: high

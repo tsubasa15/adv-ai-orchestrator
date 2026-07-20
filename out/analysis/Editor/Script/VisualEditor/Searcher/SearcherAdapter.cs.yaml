@@ -1,0 +1,25 @@
+file: Editor/Script/VisualEditor/Searcher/SearcherAdapter.cs
+symbols:
+  - name: ItemExpanderState
+    kind: enum
+    purpose: 検索結果アイテムの展開状態を定義する列挙体
+    stateful: false
+    dependencies: []
+    extension_points: []
+    confidence: high
+  - name: ISearcherAdapter
+    kind: interface
+    purpose: 検索結果のUI要素生成・データバインド・詳細パネル管理の契約を定義するインターフェース
+    stateful: false
+    dependencies: [VisualElement, SearcherItem, ItemExpanderState]
+    extension_points: [インターフェース自体によるカスタムアダプタ実装]
+    confidence: high
+  - name: SearcherAdapter
+    kind: class
+    purpose: 検索結果のUI要素を生成・バインドし、詳細パネルの表示を管理する基本アダプタ実装
+    stateful: true
+    dependencies: [VisualTreeAsset, VisualElement, Label, SearcherItem, SearcherHighlighter, ItemExpanderState]
+    extension_points: [Title (virtual property), HasDetailsPanel (virtual property), MakeItem (virtual method), Bind (virtual method), InitDetailsPanel (virtual method), OnSelectionChanged (virtual method), Resources.LoadによるUIテンプレートパス ("Searcher/SearcherItem")]
+    confidence: high
+notes: 検索結果のUIバインド時にクエリ文字列に基づいたハイライト処理(SearcherHighlighter)を呼び出す。詳細パネルはLabelを1つ追加する簡易実装であり、複数選択時は最初のアイテムのHelpのみ表示する。
+confidence: high

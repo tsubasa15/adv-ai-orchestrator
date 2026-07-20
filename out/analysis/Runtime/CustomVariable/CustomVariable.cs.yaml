@@ -1,0 +1,10 @@
+file: Runtime/CustomVariable/CustomVariable.cs
+symbols:
+  - name: CustomVariable
+    kind: struct
+    purpose: カスタムスクリプト変数のデータ構造（名前、スコープ、値を保持）
+    stateful: false
+    dependencies: [CustomVariableScope, CustomVariableValue]
+    extension_points: []
+notes: 値型（struct）であり[SerializeFiled]属性によりUnityのシリアライズ対象。Nameはケースインセンシティブな比較を実装。Equals/GetHashCode/演算子オーバーロードで完全な等値比較をサポート。
+confidence: high

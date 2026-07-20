@@ -1,0 +1,10 @@
+file: Runtime/Actor/Layered/LayeredActorLayer.cs
+symbols:
+  - name: LayeredActorLayer
+    kind: class
+    purpose: レイヤー付きアクタープレハブ内のゲームオブジェクトにアタッチし、カメラレンダラーモードでレイヤーとして扱うべきことを示すシグナル用コンポーネント
+    stateful: true
+    dependencies: [MonoBehaviour, IntUnityEvent]
+    extension_points: []
+notes: IntUnityEventはNaninovel独自のUnityEvent型であり、カメラのCulling Layer番号を渡すために使用される。外部から直接操作するのではなく、内部のカメラレンダラーがNotifyメソッドを呼び出すことを想定している。
+confidence: high

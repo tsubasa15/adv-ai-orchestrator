@@ -1,0 +1,10 @@
+file: Editor/Editors/GUI/GUIStyles.cs
+symbols:
+  - name: GUIStyles
+    kind: class
+    purpose: エディタUI用のGUIStyleプリセットを管理・提供するための静的クラス
+    stateful: false
+    dependencies: ["GUIStyle", "EditorGUIUtility", "EditorSkin", "Error"]
+    extension_points: []
+notes: 静的コンストラクタ内でUnity組み込みのGUIスキンからスタイルを取得・初期化しており、取得失敗時はErrorをスローする。外部からの拡張・差し替え機構は実装されていない。
+confidence: high

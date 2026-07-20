@@ -1,0 +1,10 @@
+file: Runtime/Commands/Actors/ModifyBackground.cs
+symbols:
+  - name: ModifyBackground
+    kind: class
+    purpose: Background actorの表示状態（外観、トランジション、位置、スケール、 tint）を変更するコマンド
+    stateful: false
+    dependencies: [ModifyOrthoActor, IBackgroundActor, BackgroundState, BackgroundMetadata, BackgroundsConfiguration, IBackgroundManager, NamedStringParameter]
+    extension_points: [AllowPreload (protected override), AssignedId (protected override), AlternativeAppearance (protected override), AssignedTransition (protected override), AppearanceAndTransition (public parameter field), ActorContext/ConstantContext属性によるコンテキスト設定]
+notes: AppearanceAndTransitionフィールドで外観とトランジションを1つの文字列パラメータとして受け取り、AlternativeAppearanceとAssignedTransitionプロパティでそれぞれ分離して親クラスに渡す構造。idパラメータ未指定時はBackgroundsConfiguration.MainActorIdを自動適用。トランジション未指定時はデフォルト（クロスフェード）が使用される。
+confidence: high

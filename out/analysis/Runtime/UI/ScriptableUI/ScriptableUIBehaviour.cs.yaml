@@ -1,0 +1,28 @@
+file: Runtime/UI/ScriptableUI/ScriptableUIBehaviour.cs
+symbols:
+  - name: ScriptableUIBehaviour
+    kind: class
+    purpose: UI要素の表示/非表示制御、フェードアニメーション、フォーカス管理、Canvasプロパティ操作を提供するUIBehaviourラッパークラス
+    stateful: true
+    dependencies:
+      - UnityEngine.UIBehaviour
+      - UnityEngine.CanvasGroup
+      - UnityEngine.RectTransform
+      - UnityEngine.Canvas
+      - UnityEngine.Camera
+      - UnityEngine.RenderMode
+      - EventUtils
+      - Naninovel.Engine
+      - Naninovel.IInputManager
+      - Naninovel.IUIManager
+      - Naninovel.Async
+      - Naninovel.Awaitable
+      - Naninovel.FloatTween
+      - Naninovel.Tweener<T>
+    extension_points:
+      - virtualプロパティ: FadeTime, IgnoreTimeScale, VisibleOnAwake, FocusModeType, FocusObject, Visible, Opacity, Interactable, DisableInteraction, RectTransform, TopmostCanvas, SortingOrder, RenderMode, RenderCamera, CanvasGroup, ControlOpacity
+      - virtualメソッド: ChangeVisibility, SetVisibility, ToggleVisibility, Show, Hide, SetOpacity, SetInteractable, ClearFocus, SetFocus, SetVisibilityOnAwake, HandleVisibilityChanged, TryFocusOnNavigation, IsFocusInside
+      - シリアライズフィールド: disableInteraction, visibleOnAwake, controlOpacity, fadeTime, ignoreTimeScale, focusObject, focusMode, onShow, onHide (エディタ設定用)
+      - イベント: OnVisibilityChanged
+notes: CanvasGroupコンポーネントが同一GameObjectにアタッチされていることを前提としており、存在しない場合はOpacityやInteractable、Canvasプロパティ操作が機能しない。フォーカス制御は1フレーム遅延(FocusDelayed)を実装し、表示直後の誤入力送信を防止する。NaninovelのIInputManagerおよびIUIManagerと連携してナビゲーション制御を行う。
+confidence: high

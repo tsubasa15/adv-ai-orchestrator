@@ -1,0 +1,32 @@
+file: Runtime/UI/SaveLoad/SaveLoadMenu.cs
+symbols:
+  - name: SaveLoadMenu
+    kind: class
+    purpose: 保存・読み込み・クイックセーブ・自動セーブのUI管理とスロット操作の実装
+    stateful: true
+    dependencies:
+      - CustomUI
+      - ISaveLoadUI
+      - IStateManager
+      - IConfirmationUI
+      - IUIManager
+      - GameStateSlotsGrid
+      - GameStateMap
+      - StateConfiguration
+      - LoadingScreen
+      - TitleScreen
+      - CanvasGroup
+      - Toggle
+      - IntUnityEvent
+      - StringUnityEvent
+    extension_points:
+      - UIコンポーネントへのアクセス用virtualプロパティ (QuickLoadToggle, SaveGrid等)
+      - 表示切替・最終スロット取得・ロード処理のvirtualメソッド (ShowLoad, ShowSave, GetLastSlotId, LoadLastSave)
+      - スロットクリック・保存・削除処理のvirtualメソッド (HandleLoadSlotClicked, HandleSaveSlotClicked, HandleDeleteSlotClicked等)
+      - セーブ完了後のスロットシフト・スロットデータ読み込みのvirtualメソッド (ShiftSlots, LoadSaveSlot等)
+      - インプット処理・アクティブグリッド取得・フォーカスオブジェクト取得のvirtualメソッド (HandlePageInput, HandleTabInput, GetActiveGrid, FindFocusObject)
+      - UnityEventによる外部イベントバインディング (onTabChanged, onPageChanged, onSlotClicked)
+      - ManagedText属性によるオーバーライトメッセージのローカライズ変更
+      - StateConfigurationによるスロット制限数の外部設定
+notes: Initializeで非同期に全グリッドを初期化し、表示状態に応じてEngineからUIManagerを参照してフォーカスを設定。セーブ/削除処理はIConfirmationUIを介して確認ダイアログを表示し、InteractionBlockerで入力をブロック。クイックセーブ/自動セーブ完了時にShiftSlotsでスロットをずらす実装。FindFocusObjectはポインティングデバイスモードではnullを返し、キーボード/コントローラーモードのみスロットのLastSelectTimeに基づいてフォーカスを取得。GlobalStateはIStateManagerを介してシリアライズ可能なセーブタイプとスロットIDを保持。
+confidence: high

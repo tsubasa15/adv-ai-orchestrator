@@ -1,0 +1,10 @@
+file: Runtime/UI/Backlog/IBacklogUI.cs
+symbols:
+  - name: IBacklogUI
+    kind: interface
+    purpose: バックログメッセージの管理・表示を行うUIのインターフェース
+    stateful: false
+    dependencies: [IManagedUI, BacklogMessage, LocalizableText, BacklogChoice, IReadOnlyList<BacklogChoice>]
+    extension_points: [IManagedUI継承によるUIライフサイクル管理, AddMessage, AppendMessage, AddChoice, Clear]
+notes: バックログへのメッセージ追加、既存メッセージへのテキスト連結、選択肢の記録、およびバックログの全クリア操作を定義する。IManagedUIを継承しているため、実装側ではUIの生成・破棄・アクティブ化などの基本ライフサイクル管理も実装する必要がある。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/GameSettings/GameSettingsGraphicsDropdown.cs
+symbols:
+  - name: GameSettingsGraphicsDropdown
+    kind: class
+    purpose: グラフィック品質設定のドロップダウンUIを管理し、カメラマネージャーと同期・ローカライズ対応を行う
+    stateful: true
+    dependencies: [ScriptableDropdown, ICameraManager, ILocalizationManager, Engine, QualitySettings, ManagedTextAttribute, LocaleChangedArgs]
+    extension_points: [InitializeOptions (protected virtual), HandleLocaleChanged (protected virtual)]
+notes: QualitySettings.namesのインデックス0〜5がManagedText属性で定義された文字列に上書きされる前提。Engineサービスロケーター経由でICameraManagerとILocalizationManagerを取得・購読する。
+confidence: high

@@ -1,0 +1,22 @@
+file: Runtime/Script/Playback/IScriptPlayer.cs
+symbols:
+  - name: IScriptPlayer
+    kind: interface
+    purpose: スクリプト再生の管理とトラックの制御
+    stateful: true
+    dependencies:
+      - IEngineService<ScriptPlayerConfiguration>
+      - IScriptTrack
+      - ScriptPlayerConfiguration
+      - PlaybackOptions
+      - PlayerSkipMode
+      - Awaitable
+    extension_points:
+      - IEngineService<ScriptPlayerConfiguration>経由のScriptPlayerConfiguration設定
+      - AddPreExecutionTask/RemovePreExecutionTaskによるコマンド実行前フック
+      - AddPostExecutionTask/RemovePostExecutionTaskによるコマンド実行後フック
+      - OnPlay/OnStop/OnExecute/OnExecuted/OnAwaitInput/OnAutoPlay/OnSkipイベント
+      - ReloadEnabledプロパティによるホットリロード制御
+      - AddTrack/RemoveTrackによる並列トラックの動的管理
+notes: 実際の状態保持と再生ロジックは実装クラスに委ねられている。MainTrackは常に存在し削除不可であり、追加トラックは@asyncコマンドやPlayScriptコンポーネントなどで並列実行に使用される。PlayedCommandsCountとHasPlayedはスクリプトパスとプレイリストインデックスに基づくグローバルな再生履歴を追跡する。
+confidence: high

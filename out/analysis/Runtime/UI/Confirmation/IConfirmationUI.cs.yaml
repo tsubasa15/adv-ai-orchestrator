@@ -1,0 +1,10 @@
+file: Runtime/UI/Confirmation/IConfirmationUI.cs
+symbols:
+  - name: IConfirmationUI
+    kind: interface
+    purpose: ユーザー入力をブロックし、確認またはキャンセルを待つためのUI要素セットを表す
+    stateful: false
+    dependencies: [IManagedUI, Awaitable]
+    extension_points: [IManagedUI継承によるUI管理機能の統合, Confirmメソッドによる確認ダイアログの実装, Notifyメソッドによる通知ダイアログの実装]
+notes: Awaitableは非同期処理の完了を待つための型であり、ユーザー操作でブロックする設計。IManagedUIを継承しているため、UIの生成・破棄・表示状態の管理は親インターフェースに委譲される。
+confidence: high

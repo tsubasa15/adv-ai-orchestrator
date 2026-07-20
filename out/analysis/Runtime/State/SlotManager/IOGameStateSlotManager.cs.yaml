@@ -1,0 +1,10 @@
+file: Runtime/State/SlotManager/IOGameStateSlotManager.cs
+symbols:
+  - name: IOGameStateSlotManager
+    kind: class
+    purpose: セーブデータ保存ディレクトリのパス管理、ファイル拡張子の決定、および各種セーブファイルの存在確認を行う
+    stateful: true
+    dependencies: [IOSaveSlotManager<GameStateMap>, StateConfiguration, PathUtils, GameStateMap]
+    extension_points: ["SaveDataPath (protected override)", "Binary (protected override)", "AnySaveExists (public override)"]
+    notes: Extensionプロパティはsealed overrideで固定されており派生クラスでの拡張不可。ファイル検索パターンはコンストラクタ時にStateConfigurationのマスク設定から生成され、実行時に変更されない。
+confidence: high

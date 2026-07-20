@@ -1,0 +1,15 @@
+file: Runtime/Script/Compilation/Models/Parameter/NamedDecimalParameter.cs
+symbols:
+  - name: NamedDecimalParameter
+    kind: class
+    purpose: 名前付きの浮動小数点値を保持するシリアライズ可能なコマンドパラメータモデル
+    stateful: false
+    dependencies:
+      - NamedParameter<NamedFloat, NullableFloat>
+      - NamedFloat
+      - NullableFloat
+      - RawValue
+    extension_points:
+      - ParseRaw メソッドのオーバーライド
+notes: 基底クラスから Value および HasValue プロパティを継承し、浮動小数点値のテキスト解析と暗黙的型変換を定義する。ParseRaw 内で InterpolatePlainText および ParseFloatText を呼び出して値を処理する。
+confidence: high

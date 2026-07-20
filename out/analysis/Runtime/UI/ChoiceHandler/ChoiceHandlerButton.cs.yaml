@@ -1,0 +1,23 @@
+file: Runtime/UI/ChoiceHandler/ChoiceHandlerButton.cs
+symbols:
+  - name: ChoiceHandlerButton
+    kind: class
+    purpose: 選択肢ボタンのUIコンポーネント。初期化、ロック状態の管理、クリック時のコールバック実行、およびボタンアセットのプール管理を行う。
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - Button
+      - Choice
+      - IChoiceHandlerManager
+      - Engine
+    extension_points:
+      - virtual Choice Choice プロパティ
+      - protected virtual Action<Choice> Callback プロパティ
+      - protected virtual float InitializeTime プロパティ
+      - protected virtual float DebounceDelay プロパティ
+      - virtual void Initialize(Choice choice, Action<Choice> callback) メソッド
+      - virtual void HandleLockChanged(bool locked) メソッド
+      - SerializedField (onSummaryTextChanged, onLock, debounceDelay)
+      - イベント (OnSummaryTextChanged, OnLock) の外部購読
+notes: 初期化直後の誤クリック防止のためDebounceDelay分の猶予時間を設けている。IChoiceHandlerManager経由でボタンアセットの保持/解放を管理しており、OnDestroyで解放する。HandleLockChangedはプレハブのUnityEventに直接割り当てられているため削除不可。
+confidence: high

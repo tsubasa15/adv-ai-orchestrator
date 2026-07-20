@@ -1,0 +1,10 @@
+file: Runtime/UI/Loading/EngineInitializationUI.cs
+symbols:
+  - name: EngineInitializationUI
+    kind: class
+    purpose: エンジン初期化中の画面を覆うためのフルスクリーンUIを表示する
+    stateful: true
+    dependencies: [ScriptableUIBehaviour, Engine, FloatUnityEvent]
+    extension_points: [NotifyProgressChanged (protected virtual), OnEnable/OnDisable (protected override)]
+notes: Engine APIは初期化完了前に使用しないよう注意が必要。初期化進行状況は0.0〜1.0の範囲でFloatUnityEventを通じて外部に通知される。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Generic/GenericActor.cs
+symbols:
+  - name: GenericActor<TBehaviour, TMeta>
+    kind: class
+    purpose: 汎用アクターの基本抽象クラス。Prefabの生成と、外観・表示状態・tint色の変更をBehaviourコンポーネントのイベント経由でルーティングする
+    stateful: true
+    dependencies: ["MonoBehaviourActor<TMeta>", "GenericActorBehaviour", "ActorMetadata", "EmbeddedAppearanceLoader<GameObject>", "Engine"]
+    extension_points: ["Behaviour プロパティ (virtual)", "SetAppearance メソッド (protected virtual)", "SetVisibility メソッド (protected virtual)", "GetBehaviourTintColor メソッド (protected override)", "SetBehaviourTintColor メソッド (protected override)"]
+    notes: Appearance文字列にカンマが含まれる場合、分割してBehaviourのイベントを個別に呼び出す。Dispose時にprefabLoaderのリソース解放を行う。
+    confidence: high

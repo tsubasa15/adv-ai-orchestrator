@@ -1,0 +1,26 @@
+file: Editor/Engine/TypesResolver.cs
+symbols:
+  - name: TypesResolver
+    kind: class
+    purpose: エンジンの各種型（コマンド、設定、プロバイダ、アクター、メタデータ、属性付きホスト等）をリフレクションで解決し、EngineTypesインスタンスに格納してキャッシュする
+    stateful: false
+    dependencies:
+      - EngineTypes
+      - UnityEditor.TypeCache
+      - PackagePath
+      - JsonUtility
+      - IOUtils
+      - Error
+      - Command
+      - Configuration
+      - IResourceProvider
+      - IActor
+      - CustomMetadata
+      - InitializeAtRuntimeAttribute
+      - Commands.Goto.DontResetAttribute
+      - ExpressionFunctionAttribute
+      - ConsoleCommandAttribute
+      - ManagedTextAttribute
+    extension_points: []
+notes: UnityEditor.TypeCacheを使用しているためエディタ実行時のみ動作する。SetFieldメソッド内でFirstToLower()拡張メソッドとリフレクションを用いてEngineTypesの非公開フィールドに値を設定している。キャッシュ書き出しはTransientAssetPath配下のJSONファイルへ行う。
+confidence: high

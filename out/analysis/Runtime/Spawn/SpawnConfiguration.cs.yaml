@@ -1,0 +1,10 @@
+file: Runtime/Spawn/SpawnConfiguration.cs
+symbols:
+  - name: SpawnConfiguration
+    kind: class
+    purpose: スパwnされるオブジェクトのリソースローダー設定とパス/ID分離ルールを定義する設定クラス
+    stateful: true
+    dependencies: [Configuration, ResourceLoaderConfiguration]
+    extension_points: ["[EditInProjectSettings]属性によるプロジェクト設定エディタでの編集可能化", "LoaderフィールドによるResourceLoaderConfigurationのカスタマイズ"]
+notes: ProcessInputPathは静的メソッドであり、入力文字列からIdDelimiter(#)を基準にパスとIDを分離する。Loaderフィールドは初期化時にDefaultPathPrefix("Spawn")を適用する。Configurationを継承しているため、Naninovelのグローバル設定システムに統合されている。
+confidence: high

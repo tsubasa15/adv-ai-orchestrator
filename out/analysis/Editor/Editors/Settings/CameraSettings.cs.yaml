@@ -1,0 +1,15 @@
+file: Editor/Editors/Settings/CameraSettings.cs
+symbols:
+  - name: CameraSettings
+    kind: class
+    purpose: カメラ関連の設定項目をUnityエディタ上で描画するための設定クラス
+    stateful: false
+    dependencies:
+      - ConfigurationSettings<CameraConfiguration>
+      - CameraConfiguration
+      - SerializedProperty
+      - Dictionary<string, Action<SerializedProperty>>
+    extension_points:
+      - OverrideConfigurationDrawers (protected overrideメソッドにより、Inspector描画ロジックのカスタマイズが可能)
+notes: DrawWhenメソッドを使用して、Configuration内のUseUICameraやCaptureThumbnailsフラグの状態に応じて、Inspector上の特定プロパティの表示を条件付きで制御している。
+confidence: high

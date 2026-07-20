@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptableUI/AlphaThreshold.cs
+symbols:
+  - name: AlphaThreshold
+    kind: class
+    purpose: UI Imageのヒットテスト用アルファ閾値をStart時に設定するMonoBehaviour
+    stateful: true
+    dependencies: [UnityEngine.UI.Image, UnityEngine.MonoBehaviour]
+    extension_points: []
+notes: シリアライズフィールドを介してInspectorから設定されたImageと閾値値をStart時に反映するのみ。外部からの拡張やオーバーライドは実装されていない。
+confidence: high

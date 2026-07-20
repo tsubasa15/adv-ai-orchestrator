@@ -1,0 +1,10 @@
+file: Editor/StoryEditor/Bridging.cs
+symbols:
+  - name: Bridging
+    kind: class
+    purpose: StoryEditorと外部（ネイティブ/他プロセス）間のファイル読み書き・リスト取得・イベント通知を仲介するブリッジサービス
+    stateful: true
+    dependencies: [VirtualFiles, Server, JsonSerializer, UnityLogger, BridgingService, CString, ThreadUtils, ListPool, Native]
+    extension_points: []
+notes: CStringとIntPtrを使用しているため、ネイティブコードとの相互運用を想定している。ファイル変更イベントはThreadUtils.InvokeOnUnityThreadでUnityスレッドにマーシャリングされ、Native.HandleBridgingChangesを通じて外部に通知される。静的フィールドによりエディタセッション全体で状態が保持される。
+confidence: high

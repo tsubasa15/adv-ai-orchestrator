@@ -1,0 +1,10 @@
+file: Runtime/Spawn/SpawnedObject.cs
+symbols:
+  - name: SpawnedObject
+    kind: class
+    purpose: 生成されたゲームオブジェクトのライフサイクル、パラメータ、非同期待機を管理するラッパー
+    stateful: true
+    dependencies: [UnityEngine.GameObject, UnityEngine.Transform, Naninovel.Spawn.IParameterized, Naninovel.Spawn.IAwaitable, Naninovel.DestroySpawned.IParameterized, Naninovel.DestroySpawned.IAwaitable, Naninovel.Awaitable, Naninovel.AsyncToken]
+    extension_points: [Spawn.IParameterized, Spawn.IAwaitable, DestroySpawned.IParameterized, DestroySpawned.IAwaitable]
+notes: コンストラクタで対象GameObjectから4つのインターフェースコンポーネントを取得し、パラメータ設定と非同期待機を委譲する。インターフェースが存在しない場合はnullチェックで安全にスキップする。
+confidence: high

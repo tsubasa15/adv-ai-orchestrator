@@ -1,0 +1,10 @@
+file: Runtime/Engine/InitializeAtRuntimeAttribute.cs
+symbols:
+  - name: InitializeAtRuntimeAttribute
+    kind: class
+    purpose: IEngineService実装に付与し、RuntimeInitializerの初期化リストへの登録と初期化順序・差し替えを指定するためのカスタム属性
+    stateful: false
+    dependencies: [IEngineService, RuntimeInitializer, IEngineBehaviour, Configuration, System.Type]
+    extension_points: [InitializationPriorityによる初期化順序の制御, Overrideによる組み込みサービスの差し替え, コンストラクタ引数による依存関係の自動解決(IEngineService/IEngineBehaviour/Configuration)]
+notes: Overrideにインターフェース型を指定するとArgumentExceptionをスローする。Inherited=falseのため継承先には自動付与されない。
+confidence: high

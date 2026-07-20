@@ -1,0 +1,10 @@
+file: Runtime/Console/ConsoleCommandAttribute.cs
+symbols:
+  - name: ConsoleCommandAttribute
+    kind: class
+    purpose: パブリック静的メソッドをコンソールコマンドとして登録するための属性
+    stateful: false
+    dependencies: [System.Attribute, System.AttributeTargets]
+    extension_points: []
+notes: 属性として使用され、メソッドに付与することでコンソールコマンドとして認識される。エイリアス指定によりコマンド名を別名で登録可能。
+confidence: high

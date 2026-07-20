@@ -1,0 +1,16 @@
+file: Editor/Editors/Settings/UnlockablesSettings.cs
+symbols:
+  - name: UnlockablesSettings
+    kind: class
+    purpose: アンロック可能リソースのUnityエディタ設定ウィンドウを提供する
+    stateful: false
+    dependencies:
+      - ResourcefulSettings<UnlockablesConfiguration>
+      - Configuration
+      - MenuPath
+      - UnityEditor
+    extension_points:
+      - ResourcesPrefix (protected override)
+      - ResourcesSelectionTooltip (protected override)
+notes: MenuItem属性によりエディタメニューから直接起動可能。ResourcefulSettings<T>の仮想プロパティをオーバーライドしてリソースパスプレフィックスとツールチップテキストを定義している。
+confidence: high

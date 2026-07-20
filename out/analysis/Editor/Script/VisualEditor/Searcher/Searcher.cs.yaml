@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/Searcher/Searcher.cs
+symbols:
+  - name: Searcher
+    kind: class
+    purpose: 複数のデータベースから検索クエリに基づいてアイテムを検索し、スコア順にマージして返す
+    stateful: true
+    dependencies: [ISearcherAdapter, SearcherItem, SearcherDatabaseBase, SearcherAdapter]
+    extension_points: [SortComparisonプロパティによる外部ソート条件の設定]
+notes: Searchメソッド内ではSortComparisonが使用されていないが、プロパティとして公開されているため外部ソート用として意図されている。複数のデータベースを跨ぐ検索結果のマージ時に、最高スコアの結果を常に先頭(インデックス0)に配置する特殊なロジックを実装している。
+confidence: high

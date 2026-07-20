@@ -1,0 +1,25 @@
+file: Runtime/Commands/Branching/BeginIf.cs
+symbols:
+  - name: BeginIf
+    kind: class
+    purpose: 条件分岐ブロックの開始を定義し、式の評価結果に応じてネストされたコマンドの実行またはスキップを制御する
+    stateful: false
+    dependencies:
+      - Command
+      - Command.INestedHost
+      - StringParameter
+      - ExecutionContext
+      - Awaitable
+      - ExpressionEvaluator
+      - IScriptTrack
+      - ScriptPlaylist
+      - Else
+      - Engine
+    extension_points:
+      - EvaluateExpression: 条件式の評価ロジックをオーバーライド可能
+      - FindTruthyElse: 最初の真となる@elseの再生インデックスを検索するロジックをオーバーライド可能
+      - FindNestedTruthyElse: ネストされた条件ブロック内の真の@elseを検索するロジックをオーバーライド可能
+      - FindFlatTruthyElse: フラットな条件ブロック内の真の@elseを検索するロジックをオーバーライド可能
+      - IsTruthyElse: 特定のElseコマンドが真の条件かどうかを判定するロジックをオーバーライド可能
+notes: 条件式の評価結果がfalseの場合、最初の真の@elseブロックへジャンプするか、条件ブロックを抜ける。@ifと@unlessの明示的なパラメータは無視され、名無しパラメータのみが有効。
+confidence: high

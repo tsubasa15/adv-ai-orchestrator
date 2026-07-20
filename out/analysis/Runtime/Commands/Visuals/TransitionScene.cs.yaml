@@ -1,0 +1,36 @@
+file: Runtime/Commands/Visuals/TransitionScene.cs
+symbols:
+  - name: TransitionScene
+    kind: class
+    purpose: シーンの遷移をトランジションエフェクトで実行し、ネストされたコマンドを実行するコマンド
+    stateful: true
+    dependencies:
+      - Command
+      - Command.INestedHost
+      - Command.IPreloadable
+      - StringParameter
+      - DecimalListParameter
+      - DecimalParameter
+      - IScriptPlayer
+      - IUIManager
+      - UI.ISceneTransitionUI
+      - Transition
+      - EasingType
+      - TransitionUtils
+      - Tween
+      - ExecutionContext
+      - ScriptPlaylist
+    extension_points:
+      - virtual IScriptPlayer Player プロパティ
+      - virtual bool Running プロパティ
+      - virtual Texture2D PreloadedDissolveTexture プロパティ
+      - virtual PreloadResources() メソッド
+      - virtual ReleaseResources() メソッド
+      - virtual StartTransition() メソッド
+      - virtual FinishTransition(ExecutionContext) メソッド
+      - virtual ResolveEasing() メソッド
+      - virtual ResolveTransition() メソッド
+      - virtual GetTransitionUI() メソッド
+      - UI.ISceneTransitionUI の実装差し替え（ドキュメント記載）
+notes: ネストブロック内で外部シーン遷移コマンドを実行すると未定義の動作を引き起こす可能性があるため、ネストブロックの終了を保証する必要がある。Running状態は遷移の開始と終了を制御する内部フラグとして使用される。
+confidence: high

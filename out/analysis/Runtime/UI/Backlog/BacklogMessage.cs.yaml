@@ -1,0 +1,10 @@
+file: Runtime/UI/Backlog/BacklogMessage.cs
+symbols:
+  - name: BacklogMessage
+    kind: struct
+    purpose: バックログに記録されるメッセージのデータ構造
+    stateful: false
+    dependencies: [LocalizableText, PlaybackSpot]
+    extension_points: []
+notes: 振る舞いを持たない純粋なデータ構造体（DTO）。Nullable参照型と[CanBeNull]属性を使用してnull許容性を明示。IBacklogUIによって記録されるメッセージの情報を保持する。
+confidence: high

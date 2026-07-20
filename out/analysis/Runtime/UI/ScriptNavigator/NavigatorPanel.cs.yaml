@@ -1,0 +1,17 @@
+file: Runtime/UI/ScriptNavigator/NavigatorPanel.cs
+symbols:
+  - name: NavigatorPanel
+    kind: class
+    purpose: スクリプトナビゲーション用のUIパネルを管理し、利用可能なスクリプトのボタンを動的に生成・破棄する
+    stateful: true
+    dependencies: [CustomUI, IScriptPlayer, IScriptManager, NavigatorPlayButton, Engine, ObjectUtils, ListPool, Awaitable]
+    extension_points:
+      - ButtonsContainer (virtual property)
+      - PlayButtonPrototype (virtual property)
+      - Player (virtual property)
+      - ScriptManager (virtual property)
+      - LocateAllScriptPaths (abstract method, 派生クラスで実装必須)
+      - GenerateScriptButtons (virtual method, ボタン生成ロジックのカスタマイズ用)
+      - buttonsContainer / playButtonPrototype (SerializeField, Unityインスペクタから設定可能)
+notes: 非同期処理にForget()を使用しており、エラーハンドリングは外部に委譲される。ListPoolによるオブジェクトプーリングでGC負荷を低減。タイトルスクリプト以外で再生開始時に自身を非表示にする。
+confidence: high

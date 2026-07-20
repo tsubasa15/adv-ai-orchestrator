@@ -1,0 +1,18 @@
+file: Runtime/Common/Utilities/ArrayUtils.cs
+symbols:
+  - name: ArrayUtils
+    kind: class
+    purpose: 配列操作およびUnityベクトル型と配列間の変換を行うユーティリティクラス
+    stateful: false
+    dependencies:
+      - System.Array
+      - System.Collections.ArrayList
+      - System.Collections.Generic.List<T>
+      - System.Predicate<T>
+      - System.Linq.Enumerable
+      - UnityEngine.Vector2
+      - UnityEngine.Vector3
+      - UnityEngine.Vector4
+    extension_points: []
+notes: ref T[] 引数により呼び出し元の配列参照を直接書き換える設計。Insertメソッド内で非ジェネリックArrayListを使用しており、ジェネリックList<T>への変更余地がある。System.LinqのElementAtOrDefaultをベクトル変換で利用している。
+confidence: high

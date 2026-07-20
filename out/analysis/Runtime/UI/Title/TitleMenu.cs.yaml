@@ -1,0 +1,10 @@
+file: Runtime/UI/Title/TitleMenu.cs
+symbols:
+  - name: TitleMenu
+    kind: class
+    purpose: タイトル画面のUIコンポーネント
+    stateful: true
+    dependencies: [CustomUI, ITitleUI, CanvasGroup]
+    extension_points: [ITitleUIインターフェースの実装, CustomUIベースクラスの仮想メンバー]
+notes: クラス本体は空であり、CanvasGroupはRequireComponent属性によりUnityが自動追加する。実際のUI表示・制御ロジックは親クラスCustomUIおよびITitleUIの実装に依存する。
+confidence: high

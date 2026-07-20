@@ -1,0 +1,10 @@
+file: Runtime/Commands/UI/AutoSave.cs
+symbols:
+  - name: AutoSave
+    kind: class
+    purpose: 指定された再生位置（スクリプトパスとラベル）をオプションで設定し、ゲームを自動セーブスロットに保存するコマンド
+    stateful: false
+    dependencies: [Command, Command.IPreloadable, IStateManager, IScriptManager, StringParameter, ExecutionContext, Engine, PlaybackSpot, Awaitable]
+    extension_points: [State プロパティ (protected virtual), Scripts プロパティ (protected virtual), PreloadResources メソッド (public virtual), ReleaseResources メソッド (public virtual), Execute メソッド (public override), GetAtScriptPath メソッド (protected virtual), At パラメータ (StringParameter)]
+notes: セーブデータ直前に再生位置を上書きする処理を AddOnGameSerializeTask で登録し、シリアライズ時に PlaybackSpot を書き換える。特定のトラックの再実行状態をリセットする処理が含まれる。
+confidence: high

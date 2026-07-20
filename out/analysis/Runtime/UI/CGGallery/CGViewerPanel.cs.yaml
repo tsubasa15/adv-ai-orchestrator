@@ -1,0 +1,27 @@
+file: Runtime/UI/CGGallery/CGViewerPanel.cs
+symbols:
+  - name: CGViewerPanel
+    kind: class
+    purpose: CG画像のキュー管理とクロスフェード表示を行うUIパネル
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - UnityEngine.UI.RawImage
+      - Naninovel.UI.ImageCrossfader
+      - Naninovel.Engine
+      - Naninovel.UI.IUIManager
+      - Naninovel.Utils.EventUtils
+      - System.Collections.Generic.Queue<Texture2D>
+    extension_points:
+      - ShaderName (virtual property)
+      - ContentImage (virtual property)
+      - CrossfadeDuration (virtual property)
+      - TextureQueue (virtual property)
+      - Crossfader (virtual property)
+      - Show(IEnumerable<Texture2D>) (virtual method)
+      - ShowNextOrHide() (virtual method)
+      - EnqueueTextures(IEnumerable<Texture2D>) (virtual method)
+      - ShowNextTexture(float) (virtual method)
+      - Serialized fields: contentImage, crossfadeDuration
+notes: ImageCrossfaderを使用して非同期でテクスチャのクロスフェード処理を行う。表示切替時にIUIManagerを介してフォーカス制御を行う。
+confidence: high

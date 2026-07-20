@@ -1,0 +1,25 @@
+file: Runtime/Commands/Actors/HideActors.cs
+symbols:
+  - name: HideActors
+    kind: class
+    purpose: 指定されたIDのアクターを非表示にするコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - StringListParameter
+      - DecimalParameter
+      - BooleanParameter
+      - ExecutionContext
+      - IActorManager
+      - Engine
+      - Awaitable
+      - Async
+      - ListPool
+      - ActorManagerConfiguration
+      - Actor
+    extension_points:
+      - Hide メソッド (protected virtual)
+      - HideInManager メソッド (protected virtual)
+      - ActorManagerConfiguration によるデフォルトのアニメーション時間とイージングの設定
+notes: ListPool と Async.Rent を使用して一時コレクションのヒープアロケーションを抑制している。同一IDのアクターが複数のマネージャーに存在する場合、最初に一致したマネージャーのみを対象とする。
+confidence: high

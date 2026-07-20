@@ -1,0 +1,10 @@
+file: Runtime/Input/InputManagerExtensions.cs
+symbols:
+  - name: InputManagerExtensions
+    kind: class
+    purpose: IInputManagerへの入力ハンドル取得を簡略化する拡張メソッドを提供する
+    stateful: false
+    dependencies: [IInputManager, IInputHandle, Inputs, Error]
+    extension_points: []
+notes: Inputs静的クラスで定義された定数IDを直接使用してGetInputを呼び出すラッパー。エラーハンドリングはGetInputOrErr系で例外スロー、TryGetInput系でnull/bool返却の2パターンを提供。
+confidence: high

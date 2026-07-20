@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/AddressableUtils.cs
+symbols:
+  - name: AddressableUtils
+    kind: class
+    purpose: Unity Addressables APIのユーティリティおよび拡張メソッドを提供する
+    stateful: false
+    dependencies: [Assets, Async, Engine, Awaitable<T>, ListPool<T>, AsyncOperationHandle<T>]
+    extension_points: []
+notes: 静的クラスであり、#if ADDRESSABLES_AVAILABLEで条件コンパイルされる。RentPathsはListPoolからの借り出しと解放をIDisposableで管理する。BuildAddressはAssetsのGUID重複時に複数のフルパスを結合する。GetAwaiter拡張メソッドはWebGL環境のマルチスレッド制約を回避するため、Async.NextFrameでフレーム単位で待機する。
+confidence: high

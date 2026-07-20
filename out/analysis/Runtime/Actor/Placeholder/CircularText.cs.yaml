@@ -1,0 +1,10 @@
+file: Runtime/Actor/Placeholder/CircularText.cs
+symbols:
+  - name: CircularText
+    kind: class
+    purpose: 文字を円形に配置するためのUIコンポーネント
+    stateful: true
+    dependencies: [TextMeshPro, TMP_TextInfo, Matrix4x4, Vector3, Vector2, Quaternion, MonoBehaviour]
+    extension_points: []
+notes: TMP_TextInfoを介してメッシュ頂点を直接操作し、標準のテキストレイアウト処理をバイパスする。OnPreRenderTextイベントで再計算し、SetText時にForceMeshUpdateを呼び出す必要がある。virtualメソッドやインターフェースの実装がなく、外部からの拡張・差し替えは不可能。
+confidence: high

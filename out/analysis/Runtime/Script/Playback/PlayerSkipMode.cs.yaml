@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/PlayerSkipMode.cs
+symbols:
+  - name: PlayerSkipMode
+    kind: enum
+    purpose: スクリプトプレイヤーのコマンドスキップ動作モードを定義
+    stateful: false
+    dependencies: ["IScriptPlayer"]
+    extension_points: []
+notes: XMLコメントでIScriptPlayerとの関連が言及されているが、ファイル内では単純な列挙体として定義のみ。外部からの拡張や設定変更は不可能。
+confidence: high

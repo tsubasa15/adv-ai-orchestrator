@@ -1,0 +1,19 @@
+file: Editor/Tools/Fountain/FountainWindow.cs
+symbols:
+  - name: FountainWindow
+    kind: class
+    purpose: Fountain形式の台本ファイルをNaninovelの.nani形式に変換するためのエディタウィンドウ
+    stateful: true
+    dependencies:
+      - EditorWindow
+      - FountainConverter
+      - CleanDirectoryPrompt
+      - Error
+      - EditorUtility
+      - EditorUtils
+      - EditorGUILayout
+      - GUIStyles
+      - PlayerPrefs
+    extension_points: []
+notes: 変換ロジックはFountainConverterに完全に委譲しており、本クラスはUI表示・パス管理・変換トリガーの役割のみを持つ。FilePathとOutputPathはPlayerPrefsを使用してエディタセッション間で永続化される。
+confidence: high

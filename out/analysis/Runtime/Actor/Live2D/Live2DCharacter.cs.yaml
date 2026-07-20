@@ -1,0 +1,27 @@
+file: Runtime/Actor/Live2D/Live2DCharacter.cs
+symbols:
+  - name: Live2DCharacter
+    kind: class
+    purpose: Live2Dモデルを用いたキャラクターアクターの表現と制御
+    stateful: true
+    dependencies:
+      - Live2DActor
+      - CharacterMetadata
+      - ICharacterActor
+      - LipSync.IReceiver
+      - Live2DController
+      - CharacterLookDirection
+      - CharacterLipSyncer
+      - EmbeddedAppearanceLoader
+      - Awaitable
+      - Tween
+      - AsyncToken
+    extension_points:
+      - LookDirectionプロパティ（virtual）
+      - ChangeLookDirectionメソッド（virtual）
+      - AllowLipSyncメソッド（virtual）
+      - SetLookDirectionメソッド（protected virtual）
+      - LipSyncerプロパティ（virtual protected）
+      - ICharacterActorおよびLipSync.IReceiverインターフェース実装
+notes: 条件コンパイル(#if NANINOVEL_ENABLE_LIVE2D)によりビルド対象が切り替わる。Initialize時にCharacterLipSyncerを生成し、Live2DControllerのSetIsSpeakingと連携して口パク状態を管理する。SetLookDirectionは内部状態の更新、OnLookDirectionChangedイベントの発行、Controllerへの方向反映を処理する。
+confidence: high

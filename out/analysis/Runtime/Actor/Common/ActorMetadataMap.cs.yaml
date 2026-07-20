@@ -1,0 +1,16 @@
+file: Runtime/Actor/Common/ActorMetadataMap.cs
+symbols:
+  - name: ActorMetadataMap
+    kind: abstract class
+    purpose: アクターメタデータのIDとメタデータを管理するための抽象コレクション基底クラス
+    stateful: false
+    dependencies: [ActorMetadata, SetPool, IDisposable, ICollection, HashSet]
+    extension_points: [Length, GetMetadata, GetMetadataWithGuid, CollectIds, GetMetaIndex, ContainsId, RemoveRecord, RemoveAllRecords, MoveRecord]
+  - name: ActorMetadataMap<TMeta>
+    kind: abstract class
+    purpose: 文字列IDと指定された型(TMeta)のアクターメタデータを並列配列で保持・管理するシリアライズ可能な実装
+    stateful: true
+    dependencies: [ActorMetadata, ArrayUtils, SetPool, Error, IDictionary, Dictionary, List, ICollection, HashSet]
+    extension_points: [Length, GetMetadata, GetMetadataWithGuid, CollectIds, GetMetaIndex, ContainsId, RemoveRecord, RemoveAllRecords, MoveRecord (abstract override), AddRecord, GetMetaById, GetMetaByGuid]
+notes: 配列(ids, metas)を並列保持してIDとメタデータを同期管理する。ArrayUtilsを使用して配列の追加・削除・クリアをカプセル化。RentIdsメソッドはSetPoolによるオブジェクトプーリングを活用してHashSetを再利用する。TMeta型パラメータはActorMetadataを継承する必要がある。
+confidence: high

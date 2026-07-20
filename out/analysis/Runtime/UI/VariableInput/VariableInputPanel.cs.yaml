@@ -1,0 +1,38 @@
+file: Runtime/UI/VariableInput/VariableInputPanel.cs
+symbols:
+  - name: VariableInputPanel
+    kind: class
+    purpose: 変数入力用のUIパネルを管理し、入力の検証・値の解析・セーブロード・再生再開を処理する
+    stateful: true
+    dependencies:
+      - CustomUI
+      - IVariableInputUI
+      - IVariableInputUI.Options
+      - LocalizableText
+      - CustomVariableValueType
+      - TMP_InputField
+      - Button
+      - IScriptPlayer
+      - ICustomVariableManager
+      - IStateManager
+      - IInputManager
+      - Engine
+      - GameState
+    extension_points:
+      - SetSummary (protected virtual)
+      - SetPredefinedValue (protected virtual)
+      - SetInputValidation (protected virtual)
+      - ActivateInputFieldDelayed (protected virtual)
+      - HandleInputSelected (protected virtual)
+      - HandleInputDeselected (protected virtual)
+      - HandleInputChanged (protected virtual)
+      - HandleInputSubmit (protected virtual)
+      - HandleSubmit (protected virtual)
+      - ParseValue (protected virtual)
+      - ResumePlayback (protected virtual)
+      - ResolveType (protected virtual)
+      - ResolvePredefinedValue (protected virtual)
+      - Inspector設定用シリアライズフィールド (activateOnShow, submitOnInput, summaryContainer, onSummaryChanged, onPredefinedValueChanged)
+      - IVariableInputUIインターフェース実装による別UIクラスへの差し替え
+notes: 入力値の検証はValueTypeに応じてTMP_InputFieldの文字入力制限を動的に設定し、ParseValueで数値/ブール/文字列にパースする。セーブロードはGameStateクラスで状態をシリアライズし、非同期で復元する。ResumeTrackIdが設定されている場合、入力行で再生を再開する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Transition/TransitionalSpriteBuilder.cs
+symbols:
+  - name: TransitionalSpriteBuilder
+    kind: class
+    purpose: UnityのMeshオブジェクトに対して、指定されたサイズとピボット位置に基づきスプライト用の頂点・UV・三角形インデックスデータを構築・適用する
+    stateful: true
+    dependencies: [UnityEngine.Mesh, UnityEngine.Vector2, UnityEngine.Vector3, UnityEngine.Rect, UnityEngine.Mathf, System.Linq]
+    extension_points: []
+notes: Buildメソッドのみがpublicで、内部処理はすべてprivate。ピボット調整ロジック(EvaluateSpriteRect)は現在の頂点座標から矩形を再計算するため、メッシュの状態に依存する。メッシュデータはUploadMeshData(false)で即時反映される。
+confidence: high

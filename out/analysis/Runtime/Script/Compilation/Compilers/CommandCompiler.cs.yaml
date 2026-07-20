@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compilers/CommandCompiler.cs
+symbols:
+  - name: CommandCompiler
+    kind: class
+    purpose: 構文木上のコマンドノードを実行時Commandオブジェクトにコンパイルし、パラメータマッピングと検証を行う
+    stateful: true
+    dependencies: [IErrorHandler, Syntax.Command, Command, ITextIdentifier, PlaybackSpot, CommandLocalization, ICommandParameter, MixedValueCompiler, Compiler, Syntax.Parameter, Syntax.Expression, PlainText, IValueComponent]
+    extension_points: [protected virtual ErrorHandler, protected virtual Syntax, protected virtual Command, protected virtual CommandType, protected virtual CommandId, protected virtual HashAllowed, protected virtual ResetState, protected virtual AddError, protected virtual TryGetCommandType, protected virtual TryCreateCommand, protected virtual AssignParameters, protected virtual AssignField, protected virtual TryFindSyntaxFor, protected virtual TryCreateParameter, protected virtual CheckUnsupportedParameters, protected virtual ShouldHashPlainText, protected virtual Interpolate, コンストラクタ引数によるITextIdentifier/IErrorHandler/HashAllowedの注入]
+notes: 反射を用いてICommandParameterフィールドを検出し、MixedValueCompilerで値を評価。ローカライズエイリアスと必須パラメータの検証を行う。CompilerクラスとSyntax名前空間の静的/型定義に依存。
+confidence: high

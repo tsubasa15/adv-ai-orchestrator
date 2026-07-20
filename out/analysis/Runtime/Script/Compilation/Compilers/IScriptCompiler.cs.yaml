@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compilers/IScriptCompiler.cs
+symbols:
+  - name: IScriptCompiler
+    kind: interface
+    purpose: ソースシナリオテキストをScriptおよびCommandに変換（コンパイル）するためのインターフェース
+    stateful: false
+    dependencies: [Script, Command, CompileOptions, PlaybackSpot]
+    extension_points: [IScriptCompilerインターフェース自体が実装の差し替えポイントとなる]
+notes: インターフェースのみで構成され、内部状態を保持しない。メソッド引数にCompileOptionsやPlaybackSpotを指定することで、コンパイル動作やコマンドの再生位置を外部から制御可能。
+confidence: high

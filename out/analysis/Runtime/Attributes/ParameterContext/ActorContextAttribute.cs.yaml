@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/ActorContextAttribute.cs
+symbols:
+  - name: ActorContextAttribute
+    kind: class
+    purpose: コマンドや式関数のパラメータに適用し、特定のパスプレフィックスを持つアクターレコードを関連付けるための属性。外部ツール（IDE拡張、Webエディタ等）のコンテキスト提供を目的とする。
+    stateful: false
+    dependencies: [ParameterContextAttribute, ValueContextType]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルでエディタ環境専用。AllowMultiple=trueにより複数付与可能。prefixに*を指定すると利用可能な全アクターが対象となる。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Script/VisualEditor/Searcher/SearcherItem.cs
+symbols:
+  - name: SearcherItem
+    kind: class
+    purpose: 検索データベース内の階層ノードを表現し、ID、親子関係、パス、メタデータを管理する
+    stateful: true
+    dependencies: [Naninovel.Searcher.SearcherDatabaseBase, System.Collections.Generic.List]
+    extension_points: []
+notes: 内部メソッド(OverwriteId, OverwriteDatabase, ReInitAfterLoadFromFile等)はデータベース側からのシリアライズ/デシリアライズおよび階層構築用。Databaseがnullでない場合のAddChildは禁止され、不変性が保証される。PathとDepthは親を遡って計算される。m_ChildrenIdsはファイル読み込み後の参照解決用。
+confidence: high

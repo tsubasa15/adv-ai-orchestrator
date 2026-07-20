@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/RenderCanvas.cs
+symbols:
+  - name: RenderCanvas
+    kind: class
+    purpose: 任意のサイズとオフセットを持つCanvasの位置・寸法を定義するコンポーネント
+    stateful: true
+    dependencies: [UnityEngine.MonoBehaviour, UnityEngine.Vector2, UnityEngine.Rect, UnityEngine.Gizmos, UnityEngine.Transform]
+    extension_points: []
+notes: OnDrawGizmosはエディタ表示専用の非公開メソッドでありランタイム動作には影響しない。Rectは計算プロパティとして実装されている。
+confidence: high

@@ -1,0 +1,16 @@
+file: Runtime/Common/Async/AsyncExceptions.cs
+symbols:
+  - name: AsyncOperationCanceledException
+    kind: class
+    purpose: 非同期操作のキャンセル時にスローされる例外
+    stateful: false
+    dependencies: [System.OperationCanceledException, Naninovel.AsyncToken, System.ArgumentException]
+    extension_points: []
+  - name: AsyncOperationDestroyedException
+    kind: class
+    purpose: Unityオブジェクトの破棄による非同期操作のキャンセル時にスローされる例外
+    stateful: false
+    dependencies: [Naninovel.AsyncOperationCanceledException, UnityEngine.Object, System.ArgumentException]
+    extension_points: []
+notes: 保護されたパラメータレスコンストラクタは.NETの例外シリアライズ要件に対応している。AsyncOperationDestroyedExceptionのコンストラクタは引数objがnullまたは破棄済みであることを前提としている。
+confidence: high

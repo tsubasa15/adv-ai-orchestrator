@@ -1,0 +1,10 @@
+file: Runtime/Commands/Audio/PlaySfxFast.cs
+symbols:
+  - name: PlaySfxFast
+    kind: class
+    purpose: 最小限の遅延でSFXを再生し、セーブデータに保存しない一時的な音声再生コマンド
+    stateful: false
+    dependencies: [AudioCommand, Command.IPreloadable, AudioManager, StringParameter, DecimalParameter, BooleanParameter, ExecutionContext]
+    extension_points: [PreloadResources (virtual), ReleaseResources (virtual), Command.IPreloadable インターフェース実装]
+notes: セーブロード時に再生状態が保持されないため、UIクリック音などの一時的な効果音に適している。Additiveパラメータで同一クリップの多重再生が可能。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/IScriptTrack.cs
+symbols:
+  - name: IScriptTrack
+    kind: interface
+    purpose: スクリプト再生のステート管理とコマンド実行ライフサイクルの制御
+    stateful: true
+    dependencies: [Command, Script, PlaybackSpot, ScriptPlaylist, Awaitable]
+    extension_points: [DIコンテナ経由での外部実装への差し替え]
+notes: 再生(Playback)と実行(Execution)の概念を明確に分離している。非同期コマンドの完了管理にRegisterCompletionとCompleteを使用し、Gosub/Returnの戻り位置スタックを管理する。Awaitable型を採用しているため、Unity標準のCoroutineやTaskとは異なる独自の実装を想定している。
+confidence: high

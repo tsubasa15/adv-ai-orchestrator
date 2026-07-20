@@ -1,0 +1,35 @@
+file: Editor/StoryEditor/StoryEditor.cs
+symbols:
+  - name: StoryEditor
+    kind: class
+    purpose: 組み込みWebビューによるストーリーエディタのライフサイクル管理、ネイティブブリッジ、ホットリロード、スクリプトプレビューの制御
+    stateful: true
+    dependencies:
+      - StoryEditorState
+      - EditorUtils
+      - EngineVersion
+      - PathUtils
+      - Native
+      - Bridging
+      - Window
+      - ThreadUtils
+      - EditorProxy
+      - Engine
+      - IScriptManager
+      - IScriptPlayer
+      - ScriptsConfiguration
+      - Script
+      - AssetDatabase
+      - Selection
+    extension_points:
+      - ScriptsConfiguration.ShowSelectedScript (設定による自動スクリプト表示の有効/無効)
+      - IScriptManager / IScriptPlayer (Engineのサービスロケーター経由で差し替え可能)
+      - Native.Init / Native.Deinit / Native.PreviewFile (ネイティブブリッジの呼び出し)
+      - Bridging.Read / Bridging.Write / Bridging.List / Bridging.Initialize / Bridging.Deinitialize (Webビューとのデータ連携メソッド)
+notes: |-
+  - 静的クラスであり、内部でState遷移(StateMachine)を管理する。Standby→Initializing→NativeReady→Initialized→Deinitializing→Standby。
+  - Initializeは非同期実行され、CancellationTokenでキャンセル可能。初期化完了までTask.Delayによるポーリングを行う。
+  - ホットリロードはIScriptManagerとIScriptPlayerに依存し、EngineがRuntimeBehaviourの場合のみ有効。
+  - ウィンドウ取得ロジックはプラットフォーム依存（Windowsは型名、macOSはタイトルまたは座標）。
+  - 外部から直接継承やオーバーライドは不可（staticクラス）。設定とサービスシステム経由での拡張が想定される。
+confidence: high

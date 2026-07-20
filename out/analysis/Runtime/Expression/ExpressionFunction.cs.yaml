@@ -1,0 +1,10 @@
+file: Runtime/Expression/ExpressionFunction.cs
+symbols:
+  - name: ExpressionFunction
+    kind: struct
+    purpose: C#メソッドのメタデータを保持する不変のデータ構造体
+    stateful: false
+    dependencies: [System.Reflection.MethodInfo]
+    extension_points: []
+notes: readonly structとして不変性を保証しており、Expressionシステム内でメソッドの識別子やドキュメント情報を渡すための軽量なデータコンテナとして使用される。ExpressionFunctionAttributeとの連携が想定されるが、このファイル内には定義されていない。
+confidence: high

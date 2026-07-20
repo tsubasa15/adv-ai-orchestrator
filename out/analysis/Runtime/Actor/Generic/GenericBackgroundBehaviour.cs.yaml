@@ -1,0 +1,10 @@
+file: Runtime/Actor/Generic/GenericBackgroundBehaviour.cs
+symbols:
+  - name: GenericBackgroundBehaviour
+    kind: class
+    purpose: GenericBackgroundからルーティングされるイベントをホストする
+    stateful: false
+    dependencies: [GenericActorBehaviour]
+    extension_points: []
+notes: 空のクラス定義であり、フィールドやメソッドは実装されていない。親クラスGenericActorBehaviourの機能のみを継承する。
+confidence: high

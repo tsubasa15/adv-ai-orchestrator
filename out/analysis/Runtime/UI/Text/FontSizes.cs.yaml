@@ -1,0 +1,10 @@
+file: Runtime/UI/Text/FontSizes.cs
+symbols:
+  - name: FontSizes
+    kind: class
+    purpose: UIテキスト用のフォントサイズプリセットを保存する
+    stateful: true
+    dependencies: [UnityEngine.ScriptableObject]
+    extension_points: []
+notes: ScriptableObjectを継承しておりUnityエディタからAssetとして生成可能。Sizes配列の初期値に-1が含まれているが、本ファイルのみの情報ではその具体的な意味は不明。
+confidence: high

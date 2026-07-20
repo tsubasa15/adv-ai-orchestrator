@@ -1,0 +1,10 @@
+file: Runtime/Unlockable/UnlockablesConfiguration.cs
+symbols:
+  - name: UnlockablesConfiguration
+    kind: class
+    purpose: アンロック対象リソースの読み込み設定を管理する設定クラス
+    stateful: true
+    dependencies: [Configuration, ResourceLoaderConfiguration]
+    extension_points: [Configuration 継承による設定拡張, Loader フィールドによるリソースローダー設定のカスタマイズ]
+notes: EditInProjectSettings属性によりUnityプロジェクト設定エディタ上で直接編集可能。Loaderフィールドは初期化時にDefaultPathPrefixを適用する。
+confidence: high

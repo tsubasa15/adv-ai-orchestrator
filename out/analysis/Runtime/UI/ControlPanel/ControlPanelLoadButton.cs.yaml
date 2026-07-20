@@ -1,0 +1,10 @@
+file: Runtime/UI/ControlPanel/ControlPanelLoadButton.cs
+symbols:
+  - name: ControlPanelLoadButton
+    kind: class
+    purpose: 読み込みUIの表示と一時停止UIの非表示を行うボタン
+    stateful: false
+    dependencies: [ScriptableButton, Engine, IUIManager, IPauseUI, ISaveLoadUI]
+    extension_points: [OnButtonClickメソッドのprotected override]
+notes: Engine.GetServiceOrErrによりIUIManagerの取得に失敗すると例外発生。IPauseUIとISaveLoadUIは存在しない場合を考慮しnull条件演算子で安全に呼び出し。
+confidence: high

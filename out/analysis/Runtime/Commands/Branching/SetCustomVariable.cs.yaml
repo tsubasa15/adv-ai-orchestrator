@@ -1,0 +1,10 @@
+file: Runtime/Commands/Branching/SetCustomVariable.cs
+symbols:
+  - name: SetCustomVariable
+    kind: class
+    purpose: スクリプト式の結果をカスタム変数に割り当てるコマンド
+    stateful: false
+    dependencies: [Command, StringParameter, ExpressionEvaluator, ICustomVariableManager, IStateManager, Assignment, IOperand]
+    extension_points: ["Vars (ICustomVariableManagerの取得)", "ShouldAssign (代入条件の判定)", "AssignEvaluated (評価結果の変数への設定)", "ShouldSaveGlobalState (グローバル状態保存の判定)", "LogErrorMessage (エラーログ出力)"]
+notes: 複数の代入式を`;`で区切って1行で実行可能。`t_`プレフィックスは参照専用テキスト変数、`g_`プレフィックスはセッション跨ぎのグローバル変数として自動保存対象となる。ListPoolを使用してAssignmentリストのメモリ割り当てを最適化。型変換はAssignEvaluated内でString/Boolean/Numericに明示的に分岐処理されている。
+confidence: high

@@ -1,0 +1,19 @@
+file: Runtime/UI/Common/ScrollOnFocus.cs
+symbols:
+  - name: ScrollOnFocus
+    kind: class
+    purpose: フォーカス取得時に親スクロールビューを指定コンテンツまでスクロールさせる
+    stateful: true
+    dependencies:
+      - UnityEngine.RectTransform
+      - UnityEngine.EventSystems.ISelectHandler
+      - UnityEngine.EventSystems.BaseEventData
+      - UnityEngine.UI.ScrollRect
+      - Naninovel.Engine
+      - Naninovel.UI.IInputManager
+      - Naninovel.UI.InputMode
+    extension_points:
+      - public virtual void OnSelect(BaseEventData eventData)
+      - protected virtual void Awake()
+notes: ゲームパッドまたはキーボード入力モード時のみスクロール処理を実行する。親のScrollRectを検索してフィールドにキャッシュする。ScrollToはNaninovel側の拡張メソッドと推測されるが、コード上はUnityEngine.UI.ScrollRectを直接参照している。IInputManagerサービスに依存。
+confidence: high

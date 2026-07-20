@@ -1,0 +1,15 @@
+file: Runtime/UI/Common/FocusOnSubmit.cs
+symbols:
+  - name: FocusOnSubmit
+    kind: class
+    purpose: ゲームパッド操作時にボタンがアクティブ化された後にフォーカスが外れるのを防ぐためのコンポーネント
+    stateful: false
+    dependencies:
+      - UnityEngine.GameObject
+      - UnityEngine.EventSystems.ISubmitHandler
+      - UnityEngine.EventSystems.BaseEventData
+      - EventUtils
+    extension_points:
+      - ISubmitHandlerインターフェースの実装（継承によるOnSubmitのオーバーライド）
+notes: ゲームパッド操作時のUIフォーカス維持を目的としたハック実装。EventUtils.Selectを呼び出して明示的にゲームオブジェクトを選択状態にしている。
+confidence: high

@@ -1,0 +1,20 @@
+file: Runtime/UI/Debug/DebugInfoGUI.cs
+symbols:
+  - name: DebugInfoGUI
+    kind: class
+    purpose: デバッグ情報をGUIウィンドウで表示し、コマンド実行状況や自動音声名を管理・コピー、スクリプト再生を制御する
+    stateful: true
+    dependencies:
+      - Engine
+      - EngineVersion
+      - IScriptPlayer
+      - IAudioManager
+      - IStateManager
+      - IScriptTrack
+      - PrintText
+      - AutoVoiceResolver
+      - UnityEngine.GUI
+      - UnityEngine.GUILayout
+    extension_points: []
+notes: OnGUI APIを使用するレガシーなUI実装。Engine.GetServiceOrErrによりサービス取得時に例外をスローする可能性がある。外部からの拡張・差し替えポイントは定義されていない。
+confidence: high

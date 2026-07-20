@@ -1,0 +1,29 @@
+file: Runtime/Commands/Playback/Gosub.cs
+symbols:
+  - name: Gosub
+    kind: class
+    purpose: シナリオスクリプトの再生位置を指定ラベルへ移動し、呼び出し元へ戻るための復帰位置を管理するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - Command.INavigator
+      - StringParameter
+      - IScriptManager
+      - ResourcePolicy
+      - ResourceProviderConfiguration
+      - ExecutionContext
+      - Awaitable
+      - IScriptTrack
+      - Engine
+      - PlaybackSpot
+    extension_points:
+      - Scripts (protected virtual property)
+      - Policy (protected virtual property)
+      - Execute (public override method)
+      - PushReturnSpot (protected virtual method)
+      - TryGetScriptPathAndLabel (protected virtual method)
+      - ShouldNavigatePlayedScript (protected virtual method)
+      - NavigatePlayedScript (protected virtual method)
+      - ResourceProviderConfiguration.ResourcePolicy (設定による動作分岐)
+notes: 内部状態を保持せず、引数のIScriptTrackを通じて再生トラックの状態を操作する。ResourcePolicy.Lazy時はスクリプト跨ぎでもリソースを保持するよう特別処理が入る。
+confidence: high

@@ -1,0 +1,16 @@
+file: Runtime/UI/TextPrinter/AuthorNameTMProPanel.cs
+symbols:
+  - name: AuthorNameTMProPanel
+    kind: class
+    purpose: TextMeshPro を使用した作者名表示パネルの実装
+    stateful: true
+    dependencies:
+      - AuthorNamePanel
+      - TextMeshProUGUI
+      - Color
+      - Component
+    extension_points:
+      - Text プロパティのオーバーライド
+      - TextColor プロパティのオーバーライド
+notes: TextComp プロパティ内で子オブジェクトの TextMeshProUGUI をキャッシュして取得し、null チェックと null 合体演算子を用いて安全にテキストおよび色を設定している。
+confidence: high

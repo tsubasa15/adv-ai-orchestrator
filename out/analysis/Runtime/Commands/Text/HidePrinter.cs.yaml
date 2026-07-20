@@ -1,0 +1,19 @@
+file: Runtime/Commands/Text/HidePrinter.cs
+symbols:
+  - name: HidePrinter
+    kind: class
+    purpose: テキストプリンターを非表示にするコマンド
+    stateful: false
+    dependencies:
+      - PrinterCommand
+      - StringParameter
+      - DecimalParameter
+      - BooleanParameter
+      - ExecutionContext
+      - Awaitable
+      - Printers
+    extension_points:
+      - Hide メソッド (protected virtual)
+      - AssignedPrinterId プロパティ (protected override)
+notes: Durationが未設定の場合、プリンターメタデータのChangeVisibilityDurationをフォールバックとして使用。ctx.Tokenが既に完了している場合は非同期処理をスキップして直接Visibleをfalseに設定。
+confidence: high

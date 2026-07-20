@@ -1,0 +1,10 @@
+file: Runtime/Commands/Actors/HideAllActors.cs
+symbols:
+  - name: HideAllActors
+    kind: class
+    purpose: シーン上の全アクターを非表示にする
+    stateful: false
+    dependencies: [Command, Engine, IActorManager, DecimalParameter, BooleanParameter, ExecutionContext, Awaitable, Async, Tween, AsyncToken]
+    extension_points: [HideManagedActors (protected virtual), Duration/Lazy/Wait パラメータ設定, IActorManager インターフェースによるポリモーフィズム]
+notes: Engine.Servicesを列挙してIActorManagerを実装するマネージャーを動的に検出し、各マネージャーが管理するアクターに対してTweenアニメーションで非表示処理を適用する。Waitパラメータでコマンドの待機有無を制御可能。カスタムマネージャーをEngineに登録すれば自動的に本コマンドの対象となる。
+confidence: high

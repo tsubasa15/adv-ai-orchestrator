@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/UIUtils.cs
+symbols:
+  - name: UIUtils
+    kind: class
+    purpose: ScrollRectのスクロール位置調整とビューポート内包含判定を行う静的ユーティリティクラス
+    stateful: false
+    dependencies: [UnityEngine.UI.ScrollRect, UnityEngine.RectTransform]
+    extension_points: []
+notes: 静的拡張メソッドのみで構成され、Unity UIのTransform座標計算に依存するためメインスレッドでの実行が前提。外部からの拡張・差し替え点は存在しない。
+confidence: high

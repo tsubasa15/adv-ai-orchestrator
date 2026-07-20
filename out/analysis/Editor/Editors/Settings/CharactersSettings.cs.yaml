@@ -1,0 +1,24 @@
+file: Editor/Editors/Settings/CharactersSettings.cs
+symbols:
+  - name: CharactersSettings
+    kind: class
+    purpose: キャラクター設定ウィンドウのUI描画とカスタム設定エディタを提供する
+    stateful: true
+    dependencies:
+      - OrthoActorManagerSettings
+      - CharactersConfiguration
+      - ICharacterActor
+      - CharacterMetadata
+      - MetadataEditor
+      - CharacterMetadataEditor
+      - AssetsEditor
+      - ActorPosesEditor
+      - SerializedProperty
+      - GUIContent
+      - Texture2D
+    extension_points:
+      - OverrideConfigurationDrawers: 設定項目ごとのカスタム描画ドローアを追加・上書き可能
+      - MetadataEditor: キャラクターメタデータの編集UIを差し替え可能
+      - HelpUri / ResourcesSelectionTooltip: ヘルプURIとリソース選択ツールチップを上書き可能
+    notes: 親クラスからジェネリック型を継承し、アバターリソースの階層表示や配置範囲スライダーなどキャラクター固有の設定UIを独自実装している。GetTooltipはシナリオスクリプトでの使用方法を動的に生成するユーティリティ。
+    confidence: high

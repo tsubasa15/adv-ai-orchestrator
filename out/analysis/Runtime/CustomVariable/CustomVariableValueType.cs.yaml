@@ -1,0 +1,10 @@
+file: Runtime/CustomVariable/CustomVariableValueType.cs
+symbols:
+  - name: CustomVariableValueType
+    kind: enum
+    purpose: カスタム変数の値のデータ型を定義する
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 組み込み型を列挙した単純な列挙体であり、外部依存や拡張ポイントは存在しない。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Placeholder/PlaceholderActor.cs
+symbols:
+  - name: PlaceholderActor<TBehaviour, TMeta>
+    kind: class
+    purpose: 手続き的に生成されたアクタープレースホルダー。RenderTextureへの描画とTransitionalRendererによるトランジション管理を担当する
+    stateful: true
+    dependencies: [MonoBehaviourActor<TMeta>, Blur.IBlurable, LayeredActorBehaviour, OrthoActorMetadata, TransitionalRenderer, Engine, Awaitable, Tween, RenderTexture]
+    extension_points: [abstract ResourcePath: 生成対象のプレハブパスを定義, virtual TransitionalRenderer: 使用するトランジションレンダラーを差し替え可能, virtual Blur: ブレエフェクトの適用をカスタマイズ可能, virtual SetAppearance: 外観設定時の動作をカスタマイズ可能, virtual SetVisibility: 可視性設定時の動作をカスタマイズ可能, virtual RenderAppearance: フレームごとの描画更新ロジックをカスタマイズ可能, ジェネリック制約 TBehaviour / TMeta: 具体的な挙動とメタデータを指定可能]
+notes: Engine.Behaviour.OnUpdateに登録して毎フレームRenderAppearanceを呼び出す方式を採用。Dispose時にOnUpdateの登録解除とRenderTextureの解放、Behaviourの破棄を行う。awaitableパターンとForget()を混在使用している。
+confidence: high

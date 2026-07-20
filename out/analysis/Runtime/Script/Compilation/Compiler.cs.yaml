@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compiler.cs
+symbols:
+  - name: Compiler
+    kind: class
+    purpose: NaniScriptのコンパイル・パース・フォーマット・ローカライズ設定を一元管理する静的ファサード
+    stateful: false
+    dependencies: [ISymbols, IScriptCompiler, ScriptsConfiguration, ErrorCollector, CompileErrorLogger, Script, Command, IScriptLine, IErrorHandler]
+    extension_points: [IScriptCompiler (ScriptsConfiguration.ScriptCompiler設定値に基づくリフレクションによる動的インスタンス化), ISymbols (ScriptsConfiguration.CompilerLocalization.GetSymbols()による取得), Commands/Functions/Constants (ScriptsConfigurationからローカライズ辞書を動的設定)]
+notes: 静的コンストラクタ内でScriptsConfigurationから全パーサー・コンパイラ・フォーマッターを初期化。エラー収集にはプライベートな共有ErrorCollectorインスタンスを使用。CompileScript/CompileCommandではCompileErrorLoggerをプールして取得・返却する。CreateScriptCompilerは文字列型名からActivator.CreateInstanceでインスタンス化するため、型解決失敗時にError例外をスローする。
+confidence: high

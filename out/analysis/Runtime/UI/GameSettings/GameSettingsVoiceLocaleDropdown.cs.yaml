@@ -1,0 +1,23 @@
+file: Runtime/UI/GameSettings/GameSettingsVoiceLocaleDropdown.cs
+symbols:
+  - name: GameSettingsVoiceLocaleDropdown
+    kind: class
+    purpose: ゲーム設定画面の音声ローカル（言語）選択ドロップダウンUIを管理する
+    stateful: true
+    dependencies:
+      - ScriptableDropdown
+      - IAudioManager
+      - ITextManager
+      - ILocalizationManager
+      - Engine
+      - AudioConfiguration
+      - ManagedTextPaths
+      - Languages
+      - LocaleChangedArgs
+    extension_points:
+      - GetLabelForLocale: ロケールコードに対応する表示ラベルをカスタマイズ可能
+      - InitializeOptions: ドロップダウンオプションの初期化・更新処理をオーバーライド可能
+      - HandleLocaleChanged: ゲームのUI言語変更イベント時の処理をカスタマイズ可能
+      - AudioConfiguration.VoiceLocales: 設定ファイルから音声利用可能なローカルリストを取得
+notes: ILocalizationManager.OnLocaleChangedイベントを購読し、ゲーム全体の言語設定変更時にドロップダウンの表示を更新する。AudioConfiguration.VoiceLocalesが空の場合、自身を非表示にする。Engine.GetServiceOrErrを使用するため、依存サービスが未登録だと実行時エラーとなる。
+confidence: high

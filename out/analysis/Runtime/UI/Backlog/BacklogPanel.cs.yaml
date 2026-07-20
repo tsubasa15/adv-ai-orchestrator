@@ -1,0 +1,29 @@
+file: Runtime/UI/Backlog/BacklogPanel.cs
+symbols:
+  - name: BacklogPanel
+    kind: class
+    purpose: バックログ履歴のUI表示・メッセージ管理・セーブ/ロード対応を行うパネル
+    stateful: true
+    dependencies:
+      - CustomUI
+      - IBacklogUI
+      - ILocalizableUI
+      - BacklogMessageUI
+      - BacklogMessage
+      - BacklogChoice
+      - LocalizableText
+      - IStateManager
+      - Engine
+      - Inputs
+      - GameStateMap
+      - PlaybackSpot
+      - ScrollRect
+      - LayoutRebuilder
+      - Selectable
+    extension_points:
+      - protected virtual メソッド群 (SpawnMessage, HandleVisibilityChanged, DeserializeMessage, ClearMessages, ProcessRollbackSpot, FormatChoices, FormatChoice, ScrollToBottom, FindFocusObject)
+      - シリアライズフィールドによるインスペクタ設定 (capacity, saveCapacity, addChoices, selectedChoiceTemplate, otherChoiceTemplate, choiceSeparator, allowReplayVoice, allowRollback)
+      - GameState 構造体によるセーブデータ形式のカスタマイズ
+      - CustomUI, IBacklogUI, ILocalizableUI への継承・実装
+notes: メッセージUIのオブジェクトプールと容量制限(Capacity)を管理し、セーブ時はSaveCapacity分のみ保持する。非同期ローディングとLayoutRebuilderによるレイアウト再計算を同期させ、スクロール位置のズレを防止する実装が含まれる。
+confidence: high

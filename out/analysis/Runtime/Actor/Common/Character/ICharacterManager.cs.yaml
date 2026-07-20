@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/Character/ICharacterManager.cs
+symbols:
+  - name: ICharacterManager
+    kind: interface
+    purpose: キャラクターアクターの管理、アバターテクスチャの操作、配置・表示制御
+    stateful: false
+    dependencies: ["IActorManager", "ICharacterActor", "CharacterState", "CharacterMetadata", "CharactersConfiguration", "CharacterAvatarChangedArgs", "Texture2D", "CharacterLookDirection", "Awaitable", "Tween", "AsyncToken"]
+    extension_points: ["IActorManager<TActor, TState, TMetadata, TConfig> 基底インターフェースの実装による動作の差し替え", "CharactersConfiguration による設定駆動の拡張", "OnCharacterAvatarChanged イベントによる外部購読"]
+notes: インターフェースのみの定義であり、具体的な状態管理やロジックは実装クラスに委ねられている。ジェネリックパラメータとして設定クラスを受け取ることで、外部設定との連携を前提としている。
+confidence: high

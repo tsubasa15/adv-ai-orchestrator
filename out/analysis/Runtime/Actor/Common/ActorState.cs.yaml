@@ -1,0 +1,16 @@
+file: Runtime/Actor/Common/ActorState.cs
+symbols:
+  - name: ActorState
+    kind: abstract class
+    purpose: シリアライズ可能なアクターの視覚的・位置状態を保持するデータクラス
+    stateful: true
+    dependencies: [IActor, Vector3, Quaternion, Color, Awaitable, JsonUtility]
+    extension_points: [OverwriteFromActor(IActor), ApplyToActor(IActor)]
+  - name: ActorState<TActor>
+    kind: abstract class
+    purpose: 特定のIActor実装に特化した型安全な状態管理クラス
+    stateful: true
+    dependencies: [IActor, ActorState, Awaitable]
+    extension_points: [OverwriteFromActor(TActor), ApplyToActor(TActor)]
+notes: UnityのJsonUtilityを使用しているため、カスタムシリアライズ属性や複雑な型には非対応。エディタ表示用属性([ScenePosition], [DrawAsEuler])を付与しており、Unityエディタでの編集性を向上させている。
+confidence: high

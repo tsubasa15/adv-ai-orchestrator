@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/ExitDialogue.cs
+symbols:
+  - name: ExitDialogue
+    kind: class
+    purpose: ダイアログモードを終了し、エンジン状態をリセットしてNaninovelのアクティビティを無効化するコマンド
+    stateful: false
+    dependencies: [Command, BooleanParameter, Awaitable, ExecutionContext, Dialogue]
+    extension_points: [Executeメソッドのオーバーライド, Destroyフィールドのパラメータ設定]
+notes: Dialogue.Exitメソッドに実際のエンジン終了処理を委譲。Destroyパラメータでエンジン破棄の有無を制御。
+confidence: high

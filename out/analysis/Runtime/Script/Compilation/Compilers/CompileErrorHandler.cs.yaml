@@ -1,0 +1,13 @@
+file: Runtime/Script/Compilation/Compilers/CompileErrorHandler.cs
+symbols:
+  - name: CompileErrorHandler
+    kind: class
+    purpose: IErrorHandlerインターフェースを実装し、構文解析エラーを収集・記録する
+    stateful: true
+    dependencies:
+      - IErrorHandler
+      - CompileError
+      - ParseError
+    extension_points: []
+notes: Errorsプロパティはnull許容で初期化されていないため、使用前にインスタンス化が必要。HandleErrorはParseErrorのメッセージと現在の行番号をCompileErrorとしてErrorsコレクションに追加する。
+confidence: high

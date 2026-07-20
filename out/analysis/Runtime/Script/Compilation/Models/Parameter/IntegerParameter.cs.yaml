@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Parameter/IntegerParameter.cs
+symbols:
+  - name: IntegerParameter
+    kind: class
+    purpose: シリアライズ可能なnull許容int値を持つコマンドパラメータ
+    stateful: true
+    dependencies: ["CommandParameter<int>", "RawValue", "NullableInteger", "System.SerializableAttribute"]
+    extension_points: ["ParseRaw (protected override)"]
+notes: ParseRaw内で文字列補間と整数パースを委譲。NullableInteger型との暗黙的変換演算子を定義。
+confidence: high

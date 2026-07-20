@@ -1,0 +1,10 @@
+file: Runtime/UI/Title/EngineVersionText.cs
+symbols:
+  - name: EngineVersionText
+    kind: class
+    purpose: エンジンバージョン情報をUIテキストに表示する
+    stateful: false
+    dependencies: [TMP_Text, EngineVersion]
+    extension_points: []
+notes: Startメソッド内で一度だけテキストを更新する。RequireComponent属性によりTMP_Textが自動追加されるため、このスクリプト単体では動作しない。
+confidence: high

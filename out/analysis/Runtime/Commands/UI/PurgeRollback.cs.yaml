@@ -1,0 +1,10 @@
+file: Runtime/Commands/UI/PurgeRollback.cs
+symbols:
+  - name: PurgeRollback
+    kind: class
+    purpose: ロールバックデータを破棄し、プレイヤーの巻き戻しを防止するコマンド
+    stateful: false
+    dependencies: [Command, IStateManager, Engine, Awaitable, ExecutionContext]
+    extension_points: []
+notes: Engine.GetService<IStateManager>()を介してロールバックデータを破棄する。null合体演算子によりサービス未登録時でも安全に実行される。Async.Completedを返すため、コマンド実行完了を即座に通知する。
+confidence: high

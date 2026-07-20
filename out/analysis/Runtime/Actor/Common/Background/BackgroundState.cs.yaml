@@ -1,0 +1,17 @@
+file: Runtime/Actor/Common/Background/BackgroundState.cs
+symbols:
+  - name: BackgroundState
+    kind: class
+    purpose: IBackgroundActorのシリアライズ可能な状態を保持するデータクラス
+    stateful: false
+    dependencies:
+      - ActorState<IBackgroundActor>
+      - IBackgroundActor
+      - Vector3
+      - Quaternion
+      - Color
+      - System.Serializable
+      - JetBrains.Annotations.CanBeNull
+    extension_points: []
+notes: ActorState<T>の具象実装であり、コンストラクタ引数を通じて背景アクターの外観・可視性・位置・回転・スケール・tintColorを初期化する。Unityのシリアライズ対応のため[System.Serializable]属性が付与されている。
+confidence: high

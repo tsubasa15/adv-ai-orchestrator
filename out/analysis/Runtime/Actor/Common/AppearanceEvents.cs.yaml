@@ -1,0 +1,17 @@
+file: Runtime/Actor/Common/AppearanceEvents.cs
+symbols:
+  - name: AppearanceEvents
+    kind: class
+    purpose: 指定されたIDのアクターに指定された外見が適用・解除されたことをUnityイベントとして通知するコンポーネント
+    stateful: true
+    dependencies:
+      - UnityEngine.Events.UnityEvents
+      - Naninovel.Engine
+      - Naninovel.ICharacterManager
+      - Naninovel.IBackgroundManager
+      - Naninovel.IActor
+    extension_points:
+      - HandleActorAdded: 外部からアクター追加時の処理を拡張・置換可能
+      - HandleAppearanceChanged: 外部から外見変更時の判定ロジックを拡張・置換可能
+notes: EngineのICharacterManagerとIBackgroundManagerの両方からOnActorAddedイベントを購読し、previousAppearanceフィールドで前回の外見を保持してEnter/Exitの遷移を判定している。
+confidence: high

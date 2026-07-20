@@ -1,0 +1,20 @@
+file: Runtime/ManagedText/ManagedTextUtils.cs
+symbols:
+  - name: ManagedTextUtils
+    kind: class
+    purpose: 管理対象テキスト文書の解析・シリアライズ・パス解決を行う静的ユーティリティクラス
+    stateful: false
+    dependencies:
+      - ManagedTextDocument
+      - InlineManagedTextParser
+      - MultilineManagedTextParser
+      - Configuration
+      - ManagedTextConfiguration
+      - ManagedTextDetector
+      - MultilineManagedTextSerializer
+      - InlineManagedTextSerializer
+      - ManagedTextPaths
+      - Error
+    extension_points: []
+notes: 静的クラスであり、内部でパーサーとシリアライザーを直接インスタンス化して処理を委譲する。フォーマット判定は設定またはテキスト内容に基づく。例外は独自Error型にラップして再スローする。
+confidence: high

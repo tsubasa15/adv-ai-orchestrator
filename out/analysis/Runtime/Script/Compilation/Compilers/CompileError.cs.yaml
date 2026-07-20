@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Compilers/CompileError.cs
+symbols:
+  - name: CompileError
+    kind: struct
+    purpose: シナリオスクリプトのコンパイルエラー情報を表現する値型
+    stateful: false
+    dependencies: ["IEquatable<CompileError>", "StringUtils"]
+    extension_points: []
+notes: readonly structとして不変性を保証しており、ToStringメソッドは外部からスクリプトパスを受け取ってエラーメッセージを生成する。StringUtils.BuildAssetLinkに依存してパスと行番号のリンク形式を構築する。
+confidence: high

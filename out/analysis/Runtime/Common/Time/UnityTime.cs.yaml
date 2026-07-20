@@ -1,0 +1,12 @@
+file: Runtime/Common/Time/UnityTime.cs
+symbols:
+  - name: UnityTime
+    kind: class
+    purpose: ITimeインターフェースのデフォルト実装。UnityのTimeクラスをラップしてゲーム時間の各種値を提供する。
+    stateful: false
+    dependencies:
+      - ITime
+      - UnityEngine.Time
+    extension_points: []
+notes: ITimeインターフェースを実装した単純なプロキシクラス。内部状態を持たず、すべてのプロパティがUnityEngine.Timeの対応する静的プロパティに直接委譲している。拡張ポイントやオーバーライド可能なメンバーは定義されていない。
+confidence: high

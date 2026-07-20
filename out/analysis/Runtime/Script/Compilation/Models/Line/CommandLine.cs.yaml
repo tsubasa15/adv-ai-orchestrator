@@ -1,0 +1,10 @@
+file: Runtime/Script/Compilation/Models/Line/CommandLine.cs
+symbols:
+  - name: CommandLine
+    kind: class
+    purpose: ScriptLineを継承し、単一のCommandを表すデータモデル
+    stateful: true
+    dependencies: [ScriptLine, Command]
+    extension_points: []
+notes: SerializeReference属性によりCommandの具象型がシリアライズ可能。コンストラクタで初期化され、Commandプロパティは読み取り専用。
+confidence: high

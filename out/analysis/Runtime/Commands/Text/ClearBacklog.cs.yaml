@@ -1,0 +1,10 @@
+file: Runtime/Commands/Text/ClearBacklog.cs
+symbols:
+  - name: ClearBacklog
+    kind: class
+    purpose: 印刷バックログ（履歴）から全てのメッセージを削除するコマンド
+    stateful: false
+    dependencies: [Command, IUIManager, UI.IBacklogUI, Engine]
+    extension_points: [Executeメソッドのオーバーライド, IUIManagerインターフェースの実装差し替え]
+notes: Execute内でnull条件演算子を用いているためUIシステムが未登録でも安全に動作する。非同期処理を必要としないためAsync.Completedを即時返却する。
+confidence: high

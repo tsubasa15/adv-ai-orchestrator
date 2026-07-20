@@ -1,0 +1,16 @@
+file: Runtime/Actor/Placeholder/PlaceholderBackgroundText.cs
+symbols:
+  - name: PlaceholderBackgroundText
+    kind: class
+    purpose: TextMeshProの文字列をRenderTextureに即時レンダリングし、マテリアルプロパティブロック経由で背景メッシュにタイル表示・スクロール効果を適用する
+    stateful: true
+    dependencies:
+      - UnityEngine.MonoBehaviour
+      - UnityEngine.MeshRenderer
+      - UnityEngine.MaterialPropertyBlock
+      - UnityEngine.RenderTexture
+      - TMPro.TextMeshPro
+      - Naninovel.RenderUtils
+    extension_points: []
+notes: Boundsの不一致またはdirtyフラグ時にのみレンダリングを更新する最適化が実装されている。Graphics.DrawMeshNowを使用しているためMainThreadでの実行が必須。
+confidence: high

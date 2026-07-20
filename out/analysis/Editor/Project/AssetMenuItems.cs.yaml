@@ -1,0 +1,10 @@
+file: Editor/Project/AssetMenuItems.cs
+symbols:
+  - name: AssetMenuItems
+    kind: class
+    purpose: Naninovelプロジェクトの各種アセット（スクリプト、プリファブ、シーンオブジェクト等）をUnityエディタメニューから作成・配置するための静的ユーティリティクラス
+    stateful: false
+    dependencies: [AssetDatabase, ProjectWindowUtil, EndNameEditAction, PathUtils, PackagePath, TransientCharacter, TransientBackground, TransientUITextPrinter, TransientUIChoiceHandler, UITextPrinterPanel, ChoiceHandlerPanel, GameObject, Object, Selection, Transform]
+    extension_points: []
+notes: 内部にDoCopyAssetクラスを定義し、ProjectWindowUtil.StartNameEditingIfProjectWindowExistsとAssetDatabase.CopyAssetを組み合わせてアセットコピー処理を完了させる。すべてのメソッドはstaticであり、外部からの差し替えや設定による拡張はコード上確認できない。GameObject系メニューは選択トランスフォームを親としてインスタンス化し、Undo対応している。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/State/SlotManager/PlayerPrefsSettingsSlotManager.cs
+symbols:
+  - name: PlayerPrefsSettingsSlotManager
+    kind: class
+    purpose: SettingsStateMapのセーブデータをPlayerPrefsに保存するスロットマネージャー
+    stateful: true
+    dependencies: [PlayerPrefsSaveSlotManager<SettingsStateMap>, SettingsStateMap, StateConfiguration, PathUtils]
+    extension_points: [KeyPrefixプロパティのオーバーライド, Binaryプロパティのオーバーライド]
+notes: Binaryをfalseに固定しているため、PlayerPrefsにはテキスト形式でデータが保存される。KeyPrefixは親クラスのプレフィックスに`savesFolderPath`を連結して生成する。
+confidence: high

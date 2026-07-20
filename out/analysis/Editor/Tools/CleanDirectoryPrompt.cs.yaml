@@ -1,0 +1,13 @@
+file: Editor/Tools/CleanDirectoryPrompt.cs
+symbols:
+  - name: CleanDirectoryPrompt
+    kind: class
+    purpose: 指定ディレクトリが空でない場合に削除確認ダイアログを表示するユーティリティ
+    stateful: false
+    dependencies:
+      - System.IO.DirectoryInfo
+      - System.Linq
+      - UnityEditor.EditorUtility
+    extension_points: []
+notes: 外部から拡張・差し替えが不可能なstaticクラス。Unityエディタ専用APIに依存しているためランタイム環境では使用できない。
+confidence: high

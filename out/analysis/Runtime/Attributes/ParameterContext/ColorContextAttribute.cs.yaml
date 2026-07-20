@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ParameterContext/ColorContextAttribute.cs
+symbols:
+  - name: ColorContextAttribute
+    kind: class
+    purpose: コマンドや式関数のカラー値パラメータに適用し、外部ツールへのコンテキスト提供を目的とする属性
+    stateful: false
+    dependencies: [ParameterContextAttribute, ValueContextType]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルによりエディタ環境でのみ有効。外部ツール連携用のブリッジサービス向けに設計されており、sealedクラスのため直接の継承拡張は不可。
+confidence: high

@@ -1,0 +1,46 @@
+file: Runtime/Transition/TransitionalRenderer.cs
+symbols:
+  - name: TransitionalRenderer
+    kind: class
+    purpose: テクスチャの描画と、設定可能な視覚効果を用いたテクスチャ間のトランジション管理を行う抽象基底クラス
+    stateful: true
+    dependencies:
+      - TransitionalMaterial
+      - Transition
+      - OrthoActorMetadata
+      - BackgroundMetadata
+      - TransitionalTextureRenderer
+      - TransitionalSpriteRenderer
+      - Tweener<T>
+      - FloatTween
+      - ColorTween
+      - Tween
+      - MethodGate
+      - BlurFilter
+      - CharacterLookDirection
+      - AspectMatchMode
+      - ObjectUtils
+      - RenderUtils
+      - Awaitable
+      - AsyncToken
+      - Async
+    extension_points:
+      - TextureMaterial プロパティ
+      - Transition プロパティ
+      - MainTexture, TransitionTexture, TransitionProgress, TintColor, Opacity プロパティ
+      - FlipX, FlipY, BlurIntensity, Pivot プロパティ
+      - TransitionTo メソッド
+      - TintTo メソッド
+      - FadeTo, FadeOut, FadeIn メソッド
+      - Blur メソッド
+      - GetLookDirection, SetLookDirection, ChangeLookDirection メソッド
+      - Initialize メソッド
+      - DoFlipX メソッド
+      - OnDestroy メソッド
+      - ShouldRender メソッド
+      - RenderToTexture メソッド
+      - FitUVs メソッド
+      - GetMainUVModifiers, GetTransitionUVModifiers メソッド
+      - DrawQuad メソッド
+notes: 抽象クラスであり、TransitionalTextureRendererとTransitionalSpriteRendererの共通基底として機能する。内部でTweenerとMethodGateを用いて非同期アニメーションと排他制御を行う。GL APIを直接呼び出して四角形を描画し、BlurFilterでぼかし処理を適用する。キャラクターの視線方向に応じたX軸反転ロジックを実装している。
+confidence: high

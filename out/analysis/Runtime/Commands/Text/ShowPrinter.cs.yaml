@@ -1,0 +1,20 @@
+file: Runtime/Commands/Text/ShowPrinter.cs
+symbols:
+  - name: ShowPrinter
+    kind: class
+    purpose: テキストプリンターを表示するコマンド
+    stateful: false
+    dependencies:
+      - PrinterCommand
+      - Printers
+      - ExecutionContext
+      - Awaitable
+      - StringParameter
+      - DecimalParameter
+      - BooleanParameter
+    extension_points:
+      - Hide メソッド (protected virtual)
+      - AssignedPrinterId プロパティ (protected override)
+      - PrinterId, Duration, Wait パラメータ (外部設定・上書き可能)
+notes: ExecuteはWaitOrForgetで待機制御。HideはGetOrAddPrinterでプリンターを取得し、Printers.Configurationからメタデータを参照してChangeVisibilityで表示を切り替える。
+confidence: high

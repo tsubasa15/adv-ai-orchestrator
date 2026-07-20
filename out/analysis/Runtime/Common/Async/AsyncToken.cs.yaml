@@ -1,0 +1,10 @@
+file: Runtime/Common/Async/AsyncToken.cs
+symbols:
+  - name: AsyncToken
+    kind: struct
+    purpose: 非同期操作の実行フロー（キャンセル・完了状態）を制御する値型
+    stateful: false
+    dependencies: [CancellationToken, CancellationTokenSource, IDisposable, AsyncOperationCanceledException, AsyncOperationDestroyedException, UnityEngine.Object]
+    extension_points: []
+notes: キャンセルと完了の2つのCancellationTokenを内包し、状態の区別と例外スローを一元管理する。GetSharedメソッドはメモリリーク防止のためIDisposableを返す。構造体のため状態を持たず、暗黙的変換と演算子オーバーロードでCancellationTokenとの互換性を提供。
+confidence: high

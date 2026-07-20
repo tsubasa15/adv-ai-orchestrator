@@ -1,0 +1,10 @@
+file: Runtime/Input/Inputs.cs
+symbols:
+  - name: Inputs
+    kind: class
+    purpose: 入力アクションの識別子定数を定義する
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 定数のみで構成される静的クラスであり、実行時の状態や外部拡張ポイントは存在しない。
+confidence: high

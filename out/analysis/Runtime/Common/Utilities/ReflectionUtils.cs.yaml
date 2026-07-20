@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/ReflectionUtils.cs
+symbols:
+  - name: ReflectionUtils
+    kind: class
+    purpose: リフレクション操作のユーティリティ（継承を含むフィールド検索、属性データ・値の抽出、静的クラス判定）
+    stateful: false
+    dependencies: [Type, FieldInfo, MemberInfo, BindingFlags, CustomAttributeData, CustomAttributeTypedArgument, ReadOnlyCollection<T>, IEnumerable<T>, Array]
+    extension_points: []
+notes: CustomAttributeDataを使用しており、型の実体化を伴わないメタデータのみでの属性解析を行うため、IL2CPPやパフォーマンスに配慮した設計。GetFieldWithInheritanceは再帰呼び出しにより深い継承階層でスタックオーバーフローのリスクがある。
+confidence: high

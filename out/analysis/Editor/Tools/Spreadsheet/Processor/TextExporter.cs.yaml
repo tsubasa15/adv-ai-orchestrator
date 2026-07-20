@@ -1,0 +1,10 @@
+file: Editor/Tools/Spreadsheet/Processor/TextExporter.cs
+symbols:
+  - name: TextExporter
+    kind: class
+    purpose: NaninovelのテキストドキュメントをCSV形式のスプレッドシートにエクスポートする
+    stateful: true
+    dependencies: [ManagedTextDocument, ManagedTextUtils, Sheet, SheetColumn, SheetWriter, PathUtils, Engine, Constants]
+    extension_points: [L10nFolder, OutputFolder, SourceLocale, Annotate, SheetWriter, Export, Reset, BuildSheet, WriteSheet, AppendKeysColumnAndIndexKeys, AppendAnnotationsColumn, AppendSourceColumn, AppendLocaleColumn, AssignCell, TryLoadL10nDocument]
+notes: 各プロパティとメソッドがprotected virtualで定義されており、サブクラスによる動作のカスタマイズが容易。Export実行前にReset()で内部状態をクリアし、KeyToIndex辞書でキーと列インデックスをマッピングして効率的にセルに値を割り当てている。Engine.Warnを使用するためNaninovelエンジンへの依存がある。
+confidence: high

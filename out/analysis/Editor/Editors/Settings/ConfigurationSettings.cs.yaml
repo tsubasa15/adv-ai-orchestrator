@@ -1,0 +1,42 @@
+file: Editor/Editors/Settings/ConfigurationSettings.cs
+symbols:
+  - name: ConfigurationSettings
+    kind: class
+    purpose: Naninovel設定アセットのUnityエディタ設定ウィンドウプロバイダーおよびUI描画ロジックを管理する
+    stateful: true
+    dependencies:
+      - UnityEditor.SettingsProvider
+      - Naninovel.Configuration
+      - Naninovel.ProjectConfigurationProvider
+      - UnityEngine.Object
+      - UnityEditor.SerializedObject
+      - Naninovel.Configuration.EditInProjectSettingsAttribute
+      - Naninovel.OverrideSettingsAttribute
+      - Naninovel.Engine.Types
+      - Naninovel.Engine.Warn
+      - Naninovel.PathUtils
+      - Naninovel.GUIContents
+      - Naninovel.GUIStyles
+      - Naninovel.ObjectUtils
+    extension_points:
+      - virtual string EditorTitle: エディタウィンドウのタイトルをカスタマイズ
+      - virtual string HelpUri: ヘルプドキュメントのURLパスをカスタマイズ
+      - virtual Dictionary<string, Action<SerializedProperty>> OverrideConfigurationDrawers(): 特定プロパティの描画デリゲートを上書き
+      - virtual void DrawConfigurationEditor(): 設定エディタ全体の描画ロジックをカスタマイズ
+      - virtual void OnChanged(Action onChanged, Action drawer): プロパティ変更検知とコールバックをカスタマイズ
+      - virtual void DrawWhen(bool condition, Action drawer): 条件付きでUIを描画するヘルパーをカスタマイズ
+    notes: BuildSettingsTypeMapメソッドでプロジェクト内のConfiguration型と対応するエディタ型を動的にマッピングし、[SettingsProviderGroup]属性でUnityの設定システムに登録する。Unity内部のSettingsWindow+GUIScopeをリフレクションで取得してUI描画スコープを制御している。
+    confidence: high
+  - name: ConfigurationSettings<TConfig>
+    kind: abstract class
+    purpose: 特定のConfiguration型に特化した型安全なエディタ設定プロバイダーのジェネリック基底クラス
+    stateful: false
+    dependencies:
+      - ConfigurationSettings
+      - Naninovel.Configuration
+      - TypeToSettingsPath
+    extension_points:
+      - new TConfig Configuration: 基底クラスのプロパティを型安全にキャストして取得
+      - static string SettingsPath: 設定ウィンドウのパスを型から自動生成
+    notes: 汎用ConfigurationSettingsを継承し、ジェネリックパラメータで設定アセットの型を指定することで、型安全な設定エディタの実装を簡素化する。
+    confidence: high

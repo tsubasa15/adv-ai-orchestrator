@@ -1,0 +1,22 @@
+file: Runtime/Actor/Layered/LayeredRendererLayer.cs
+symbols:
+  - name: ILayeredRendererLayer
+    kind: interface
+    purpose: 階層化アクターの各レンダリングレイヤーの操作契約を定義
+    stateful: false
+    dependencies: [System.IDisposable]
+    extension_points: [インターフェース自体が外部実装の拡張ポイント]
+  - name: LayeredRendererLayer
+    kind: class
+    purpose: RendererとMesh（またはSpriteRenderer）に基づくレンダリングレイヤーの実装
+    stateful: true
+    dependencies: [ILayeredRendererLayer, UnityEngine.Renderer, UnityEngine.Mesh, UnityEngine.SpriteRenderer, UnityEngine.MaterialPropertyBlock, Naninovel.LayeredActorLayer, Naninovel.LayeredUtilities, Naninovel.ObjectUtils]
+    extension_points: [コンストラクタによるRenderer/SpriteRendererの注入, GetPropertyBlockのMaterialPropertyBlock構築ロジック]
+  - name: LayeredCameraLayer
+    kind: class
+    purpose: カメラモード用のレイヤーを実装し、GameObjectのアクティブ状態を管理
+    stateful: true
+    dependencies: [ILayeredRendererLayer, UnityEngine.GameObject, Naninovel.LayeredActorLayer, Naninovel.LayeredUtilities]
+    extension_points: [コンストラクタによるGameObjectの注入]
+notes: LayeredRendererLayerのLayerプロパティはカメラモードで使用された場合にErrorをスローする仕様。GetPropertyBlock内でURPとビルトインシェーダーのPropertyIDを条件分岐で処理。BuildSpriteMeshはSpriteRendererのflipX/Yフラグを考慮して頂点座標を反転させる。Disposeは生成メッシュの破棄を行う。
+confidence: high

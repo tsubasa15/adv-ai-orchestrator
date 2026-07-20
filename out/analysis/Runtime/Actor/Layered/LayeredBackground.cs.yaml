@@ -1,0 +1,10 @@
+file: Runtime/Actor/Layered/LayeredBackground.cs
+symbols:
+  - name: LayeredBackground
+    kind: class
+    purpose: 階層化背景のアクター実装
+    stateful: true
+    dependencies: [LayeredActor<LayeredBackgroundBehaviour, BackgroundMetadata>, IBackgroundActor, LayeredBackgroundBehaviour, BackgroundMetadata, BackgroundMatcher, EmbeddedAppearanceLoader<GameObject>, Awaitable, TransitionalRenderer, ActorResourcesAttribute]
+    extension_points: [Initialize()オーバーライド, Dispose()オーバーライド, ActorResources属性によるLayeredBackgroundBehaviourの指定]
+notes: BackgroundMatcherの生成と停止をInitialize/Disposeで明示的に管理している。AwaitableはNaninovel独自の非同期タスク型。TransitionalRendererはベースクラスから継承されたレンダリングコンポーネントを参照する。
+confidence: high

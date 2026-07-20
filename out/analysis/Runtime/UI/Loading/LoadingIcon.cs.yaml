@@ -1,0 +1,17 @@
+file: Runtime/UI/Loading/LoadingIcon.cs
+symbols:
+  - name: LoadingIcon
+    kind: class
+    purpose: ローディングアイコンの回転アニメーションを制御する
+    stateful: true
+    dependencies:
+      - UnityEngine.MonoBehaviour
+      - UnityEngine.WaitForSeconds
+      - UnityEngine.Application
+      - UnityEngine.Quaternion
+      - UnityEngine.Transform
+      - UnityEngine.Mathf
+      - Naninovel.Engine
+    extension_points: []
+notes: MonoBehaviourのStartメソッドでコルーチンを開始し、Application.isPlayingの間ループする。Engine.Time.UnscaledDeltaTimeを使用しているため、ゲームのタイムスケールに影響されず一定速度で回転する。
+confidence: high

@@ -1,0 +1,26 @@
+file: Runtime/UI/Text/FontChanger.cs
+symbols:
+  - name: FontChanger
+    kind: class
+    purpose: ゲーム設定に基づき指定されたUIテキストのフォントとサイズを動的に変更・適用するMonoBehaviour
+    stateful: true
+    dependencies:
+      - IUIManager
+      - CustomUI.FontChangeConfiguration
+      - TMP_Text
+      - TMP_FontAsset
+      - Engine
+      - Error
+      - ComponentUtils
+    extension_points:
+      - ApplySelectedFont (public virtual)
+      - Awake (protected virtual)
+      - OnEnable (protected virtual)
+      - OnDisable (protected virtual)
+      - HandleFontNameChanged (protected virtual)
+      - HandleFontSizeChanged (protected virtual)
+      - IsFontNameChangePending (protected virtual)
+      - IsFontSizeChangePending (protected virtual)
+      - Serialized configurationフィールド (Unityエディタでの設定)
+notes: 静的メソッドで設定と適用ロジックを分離し、Awake/OnEnableでIUIManagerのイベント購読と初期化を行う。lastAppliedFontName/FontSizeで変更履歴を追跡し、不要な再適用を避ける。
+confidence: high

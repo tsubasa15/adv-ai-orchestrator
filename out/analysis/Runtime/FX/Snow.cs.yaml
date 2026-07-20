@@ -1,0 +1,25 @@
+file: Runtime/FX/Snow.cs
+symbols:
+  - name: Snow
+    kind: class
+    purpose: パーティクルシステムを用いた雪エフェクトの生成・消滅・フェード制御
+    stateful: true
+    dependencies:
+      - ParticleSystem
+      - ParticleSystemRenderer
+      - Tweener<FloatTween>
+      - FloatTween
+      - Spawn.IParameterized
+      - Spawn.IAwaitable
+      - DestroySpawned.IParameterized
+      - DestroySpawned.IAwaitable
+      - Engine
+      - BackgroundsConfiguration
+      - AsyncToken
+      - MonoBehaviour
+    extension_points:
+      - SetSpawnParameters (virtualメソッド)
+      - Spawn.IParameterized / Spawn.IAwaitable / DestroySpawned.IParameterized / DestroySpawned.IAwaitable (インターフェース実装)
+      - シリアライズ済みフィールド (defaultIntensity, defaultFadeInTime, defaultFadeOutTime)
+notes: Awake時に背景のZオフセットに基づいてTransform位置を固定している。生成時はパーティクルの発射率を、破棄時はマテリアルのアルファ値をFloatTweenで補間してフェード制御を行う。
+confidence: high

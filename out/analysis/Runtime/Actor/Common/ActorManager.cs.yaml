@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ActorManager.cs
+symbols:
+  - name: ActorManager<TActor, TState, TMeta, TConfig>
+    kind: class
+    purpose: アクター（キャラクター/オブジェクト）の生成、管理、状態保存・読み込み、および外見リソースローダーの管理を行う抽象マネージャー
+    stateful: true
+    dependencies: ["IActor", "ActorState<TActor>", "ActorMetadata", "ActorManagerConfiguration<TMeta>", "IActorManager<TActor, TState, TMeta, TConfig>", "Engine", "IResourceLoader", "IResourceProviderManager", "ILocalizationManager", "Awaitable", "AsyncSource<TActor>", "SerializableLiteralStringMap", "ISerializationCallbackReceiver"]
+    extension_points: ["InitializeService", "ResetService", "DestroyService", "SaveServiceState", "LoadServiceState", "AddActor", "GetActor", "CollectActors", "FindActor", "GetOrAddActor", "RemoveActor", "RemoveAllActors", "GetActorState", "GetAppearanceLoader", "ConstructActor", "GetImplementationType", "GameState.OnBeforeSerialize", "GameState.OnAfterDeserialize", "ジェネリックパラメータ(TActor/TState/TMeta/TConfig)の差し替え", "Configurationプロパティ", "OnActorAdded/OnActorRemovedイベント"]
+notes: ConstructActorとGetImplementationTypeはprotected virtualで、カスタムアクターの生成ロジックをサブクラスで上書き可能。GetAppearanceLoaderはリフレクションでコンストラクタ引数からIResourceLoaderの型を推定しActivator.CreateInstanceで生成するため、アクター実装クラスのコンストラクタ署名に厳密な制約がある。Engine.GetServiceOrErrを使用しているため、Engineの初期化完了後に呼び出す必要がある。pendingAddByActorIdによる非同期の重複追加リクエストの競合回避が実装されている。
+confidence: high

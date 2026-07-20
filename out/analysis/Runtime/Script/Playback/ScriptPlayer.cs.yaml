@@ -1,0 +1,36 @@
+file: Runtime/Script/Playback/ScriptPlayer.cs
+symbols:
+  - name: ScriptPlayer
+    kind: class
+    purpose: スクリプト再生の管理、トラック制御、状態保存/復元、入力ハンドリング
+    stateful: true
+    dependencies:
+      - IScriptPlayer
+      - IStatefulService<SettingsStateMap>
+      - IStatefulService<GlobalStateMap>
+      - IStatefulService<GameStateMap>
+      - ScriptPlayerConfiguration
+      - IScriptTrack
+      - ScriptTrack
+      - ScriptReloader
+      - IInputManager
+      - IInputHandle
+      - IScriptManager
+      - IStateManager
+      - PlayedScriptRegister
+      - PlayerSkipMode
+      - SettingsStateMap
+      - GlobalStateMap
+      - GameStateMap
+      - Async
+      - Engine.Time
+      - DebugInfoGUI
+    extension_points:
+      - virtual プロパティ (Configuration, MainTrack, TrackCount, Playing, Executing, AwaitingInput, AutoPlaying, Skipping, SkipMode, PlayedCommandsCount, ReloadEnabled)
+      - protected virtual フィールド/プロパティ (MainTrackId, TrackById, PreExeTasks, PostExeTasks, Reloader, Input, Scripts, State, 入力ハンドル系)
+      - virtual メソッド (InitializeService, ResetService, DestroyService, SaveServiceState, LoadServiceState, AddTrack, RemoveTrack, GetTrack, CollectTracks, SetAwaitInput, SetAutoPlay, SetSkip, 実行フック系, 状態判定系)
+      - イベント (OnPlay, OnStop, OnExecute, OnExecuted, OnAwaitInput, OnAutoPlay, OnSkip)
+      - PreExeTasks / PostExeTasks による実行前/実行後タスクの登録
+      - Settings クラスの SkipMode 設定
+notes: 入力ハンドルはInitializeServiceでバインドされ、DestroyServiceで解除される。トラックの追加/削除はTrackById辞書で管理され、メイントラック(MainTrackId)の削除は禁止されている。状態保存はSettings/Global/Gameの3層マップに対応。非同期処理にはNaninovel独自のAsync/Awaitableとプール拡張メソッド(RentTracks等)を使用。
+confidence: high

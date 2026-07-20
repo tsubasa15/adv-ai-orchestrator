@@ -1,0 +1,12 @@
+file: Runtime/Actor/Common/TextPrinter/PrintedMessage.cs
+symbols:
+  - name: PrintedMessage
+    kind: struct
+    purpose: ITextPrinterActorによって出力されるメッセージのデータ構造
+    stateful: true
+    dependencies:
+      - LocalizableText
+      - MessageAuthor
+    extension_points: []
+notes: IEquatable<PrintedMessage>を実装し、HashCode.Combineでハッシュコードを生成している。[SerializeField]によりUnityエディタ上でシリアライズ可能。
+confidence: high

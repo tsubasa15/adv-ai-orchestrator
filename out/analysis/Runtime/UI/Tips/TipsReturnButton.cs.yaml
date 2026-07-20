@@ -1,0 +1,14 @@
+file: Runtime/UI/Tips/TipsReturnButton.cs
+symbols:
+  - name: TipsReturnButton
+    kind: class
+    purpose: Tips UIを非表示にするボタン
+    stateful: true
+    dependencies:
+      - ScriptableButton
+      - ITipsUI
+    extension_points:
+      - Awake (protected override)
+      - OnButtonClick (protected override)
+notes: GetComponentInParentを使用して親階層からITipsUIを取得し、クリックイベントでHide()を呼び出す。ScriptableButtonを継承しているため、ScriptableObjectベースのUIコンポーネントとして実装されている。
+confidence: high

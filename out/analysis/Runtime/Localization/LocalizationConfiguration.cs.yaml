@@ -1,0 +1,10 @@
+file: Runtime/Localization/LocalizationConfiguration.cs
+symbols:
+  - name: LocalizationConfiguration
+    kind: class
+    purpose: ローカライゼーション関連の設定値（言語リスト、パスプレフィックス、自動検出、ドキュメント生成設定など）を管理する設定クラス
+    stateful: true
+    dependencies: [Configuration, ResourceLoaderConfiguration, Language, Naninovel.Languages, UnityEngine]
+    extension_points: ["[EditInProjectSettings]属性によるUnityプロジェクト設定での編集", "publicシリアライズフィールドによる設定値の上書き"]
+notes: Naninovel.Languages.GetDefault()で初期言語リストを取得。AutoDetectLocale有効時はシステム言語に基づく自動検出を行うが、一部設定変更にはエディタ再起動が必要。
+confidence: high

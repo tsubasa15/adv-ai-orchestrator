@@ -1,0 +1,10 @@
+file: Runtime/UI/Toast/ToastUI.cs
+symbols:
+  - name: ToastUI
+    kind: class
+    purpose: トースト通知の表示・非表示を管理し、外観と表示時間の設定を適用するUIコンポーネント
+    stateful: true
+    dependencies: [CustomUI, IToastUI, ILocalizableUI, ToastAppearance, LocalizableText, Timer, Engine]
+    extension_points: [virtual Show, virtual TrySelectAppearance, シリアライズフィールドによるdefaultAppearanceとdefaultDurationの設定, IToastUI/ILocalizableUIインターフェース実装によるサービス差し替え]
+notes: 子オブジェクトとして配置されたToastAppearanceの名称で外観を切り替える。Timerを使用して表示時間を管理し、タイマー実行中は重複表示を防ぐ。外観が見つからない場合はEngine.Errでエラーを出力して表示をスキップする。
+confidence: high

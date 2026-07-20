@@ -1,0 +1,10 @@
+file: Runtime/Script/Playback/PlaybackSpot.cs
+symbols:
+  - name: PlaybackSpot
+    kind: struct
+    purpose: スクリプト内の再生可能要素の位置（ファイルパス、行インデックス、インラインインデックス）を表現する値型
+    stateful: false
+    dependencies: [System, System.Collections.Generic, UnityEngine, IEquatable<T>]
+    extension_points: []
+notes: LineNumberプロパティはlineIndex+1で算出されるため、lineIndexがint.MaxValueの場合にオーバーフローする可能性がある。ValidプロパティはscriptPathのnull/空チェックとlineIndex/inlineIndexの負値チェックを組み合わせ、スクリプトアセットに属する有効な位置かどうかを判定する。シリアライズ対応のため[SerializeField]属性がフィールドに付与されている。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Attributes/ScriptAssetRefAttribute.cs
+symbols:
+  - name: ScriptAssetRefAttribute
+    kind: class
+    purpose: エディタ上でスクリプトアセットのフィールドを描画し、実行時にScriptAssets経由でパスに変換するためのプロパティ属性
+    stateful: false
+    dependencies: [PropertyAttribute, ScriptAssets]
+    extension_points: []
+notes: UNITY_EDITOR条件付きコンパイルによりエディタ専用で動作する。フィールドやプロパティを持たないステートレスなメタデータ属性であり、外部からの拡張・差し替えポイントは存在しない。
+confidence: high

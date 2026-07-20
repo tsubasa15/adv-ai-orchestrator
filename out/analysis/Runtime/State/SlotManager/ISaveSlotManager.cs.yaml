@@ -1,0 +1,16 @@
+file: Runtime/State/SlotManager/ISaveSlotManager.cs
+symbols:
+  - name: ISaveSlotManager
+    kind: interface
+    purpose: セーブスロットの管理・ステータス監視・ライフサイクルイベント定義
+    stateful: false
+    dependencies: [System.Action, System.Collections.Generic.ICollection]
+    extension_points: [ISaveSlotManagerの実装, ISaveSlotManager<TData>の実装, イベント購読]
+  - name: ISaveSlotManager<TData>
+    kind: interface
+    purpose: 指定データ型の非同期セーブ/ロード操作の定義
+    stateful: false
+    dependencies: [System.Action, System.Collections.Generic.ICollection, Awaitable]
+    extension_points: [ISaveSlotManagerの実装, ISaveSlotManager<TData>の実装, ジェネリック型パラメータの指定]
+notes: AwaitableはNaninovel独自の非同期型。TDataにはnew()制約がありUnityシリアライズ対応が前提。ISaveSlotManagerはISaveSlotManager<TData>を継承する基本インターフェース。
+confidence: high

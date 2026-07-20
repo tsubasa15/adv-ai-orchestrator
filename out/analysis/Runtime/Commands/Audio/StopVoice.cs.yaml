@@ -1,0 +1,10 @@
+file: Runtime/Commands/Audio/StopVoice.cs
+symbols:
+  - name: StopVoice
+    kind: class
+    purpose: 現在再生中のボイスクリップの再生を停止する
+    stateful: false
+    dependencies: [AudioCommand, AudioManager, Awaitable, ExecutionContext]
+    extension_points: [Executeメソッドのオーバーライド]
+notes: 実装が非常に単純で、AudioManager.StopVoice()を呼び出すのみ。ステートを持たず、非同期完了を即座に返す。
+confidence: high

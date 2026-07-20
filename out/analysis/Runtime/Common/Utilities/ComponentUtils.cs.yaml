@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/ComponentUtils.cs
+symbols:
+  - name: ComponentUtils
+    kind: class
+    purpose: GameObjectおよびComponentのコンポーネント検索を補助する静的ユーティリティ
+    stateful: false
+    dependencies: [UnityEngine.GameObject, UnityEngine.Component, System.Collections.Generic.List]
+    extension_points: []
+notes: GetComponentsOnChildrenはGetComponentsInChildrenの結果から呼び出し元のコンポーネントを除外する。FindTopmostComponentはGetComponentsInParentの結果から親階層の最上位（配列の末尾）のコンポーネントを返す。
+confidence: high

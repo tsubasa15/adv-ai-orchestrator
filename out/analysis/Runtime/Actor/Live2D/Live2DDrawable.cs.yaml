@@ -1,0 +1,10 @@
+file: Runtime/Actor/Live2D/Live2DDrawable.cs
+symbols:
+  - name: Live2DDrawable
+    kind: struct
+    purpose: Live2D Cubismレンダラーのラッパー構造体。描画関連プロパティを公開し、等値比較をサポートする。
+    stateful: false
+    dependencies: ["CubismRenderer", "Transform", "Material", "MeshRenderer", "Mesh", "Vector2", "Quaternion"]
+    extension_points: []
+notes: 条件コンパイル(#if NANINOVEL_ENABLE_LIVE2D)対象。コンストラクタでMaterialのHideFlagsとMeshRendererのforceRenderingOffを無効化設定している。等値比較は内部CubismRendererのEqualsに委譲。
+confidence: high

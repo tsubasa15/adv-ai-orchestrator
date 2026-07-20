@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/Skip.cs
+symbols:
+  - name: Skip
+    kind: class
+    purpose: スクリプトプレイヤーのスキップモードを有効または無効にする
+    stateful: false
+    dependencies: [Command, BooleanParameter, IScriptPlayer, Engine, Awaitable, ExecutionContext]
+    extension_points: []
+notes: Enableパラメータは[ParameterDefaultValue("true")]属性により引数省略時にデフォルトでスキップ有効化として動作する。実際のスキップ状態の制御はIScriptPlayer.SetSkipに委譲されている。
+confidence: high

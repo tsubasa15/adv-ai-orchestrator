@@ -1,0 +1,16 @@
+file: Runtime/FX/DepthOfField.cs
+symbols:
+  - name: DepthOfField
+    kind: class
+    purpose: 被写界深度（ボケ）エフェクトを制御し、Spawn/Destroyコマンドと連携するMonoBehaviour
+    stateful: true
+    dependencies: ["Spawn.IParameterized", "Spawn.IAwaitable", "DestroySpawned.IParameterized", "DestroySpawned.IAwaitable", "ICameraManager", "Engine", "Tweener<FloatTween>", "FloatTween", "AsyncToken", "Awaitable", "Async", "CameraComponent", "Shader", "Material", "RenderTexture", "Graphics", "RenderPipelineManager", "ScriptableRenderPass", "RenderGraphModule", "UniversalResourceData"]
+    extension_points: ["SetSpawnParameters (virtual)", "Spawn.IParameterized/IAwaitableインターフェース実装", "DestroySpawned.IParameterized/IAwaitableインターフェース実装", "シリアライズフィールドによる初期パラメータ設定"]
+  - name: CameraComponent
+    kind: class
+    purpose: カメラにアタッチされ、URPまたはビルトインパイプライン向けにボケシェーダーの描画とパラメータ更新を管理する内部コンポーネント
+    stateful: true
+    dependencies: ["MonoBehaviour", "Shader", "Material", "RenderTexture", "Graphics", "RenderPipelineManager", "ScriptableRenderPass", "RenderGraphModule", "UniversalResourceData", "BokehPass"]
+    extension_points: ["Awake/OnRenderImage/HandleCameraBeginRenderingのオーバーライドによるパイプライン描画ロジック変更", "シェーダーパスのハードコーディングだが継承で変更可能"]
+notes: URP利用時はRenderGraphModule経由でScriptableRenderPassを登録し、非URP時はOnRenderImage経由でGraphics.Blitチェーンを実行する。焦点距離と焦点距離の補間にはTweenerを使用し、コマンドのasapフラグやAsyncTokenで再生成・停止を制御する。OnDestroyでロールバック時にエフェクトを無効化するためCameraComponentを破棄する。
+confidence: high

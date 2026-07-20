@@ -1,0 +1,17 @@
+file: Runtime/Commands/Visuals/SpawnSun.cs
+symbols:
+  - name: SpawnSun
+    kind: class
+    purpose: 太陽光線（ゴッドレイ）をシミュレートするパーティクルシステムを生成・破棄するコマンド
+    stateful: false
+    dependencies:
+      - SpawnLocalizedEffect
+      - DecimalParameter
+      - StringListParameter
+    extension_points:
+      - Pathプロパティ（生成対象のパーティクルパスを指定）
+      - DestroyWhenプロパティ（破棄条件を指定）
+      - GetSpawnParameters()メソッド（生成時のパラメータリストをカスタマイズ）
+      - GetDestroyParameters()メソッド（破棄時のパラメータリストをカスタマイズ）
+notes: Intensityパラメータが0に設定されるとDestroyWhenプロパティによりエフェクトが自動的に破棄される。Pathは固定で"SunShafts"を返すため、外部からパスを変更する場合は継承して上書きする必要がある。
+confidence: high

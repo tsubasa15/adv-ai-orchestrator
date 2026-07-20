@@ -1,0 +1,10 @@
+file: Editor/StoryEditor/CString.cs
+symbols:
+  - name: CString
+    kind: class
+    purpose: 文字列をUTF-8バイト配列に変換し、ネイティブコードに渡すための固定メモリ（IntPtr）を提供する
+    stateful: true
+    dependencies: [System.IDisposable, System.Runtime.InteropServices.GCHandle, System.Runtime.InteropServices.IntPtr, System.Text.Encoding]
+    extension_points: []
+notes: Writeメソッドは指定されたsizeを超える文字列を渡すとIndexOutOfRangeExceptionを発生させる。IDisposableとファイナライザーの両方を定義しているが、GCHandle.Free()は安全なため重複解放のリスクは低い。
+confidence: high

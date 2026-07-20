@@ -1,0 +1,16 @@
+file: Runtime/Common/EditorProxy.cs
+symbols:
+  - name: EditorProxy
+    kind: class
+    purpose: エディタの状態をランタイムと共有するための静的ヘルパークラス
+    stateful: false
+    dependencies: []
+    extension_points: []
+  - name: StoryEditorFocused
+    kind: property
+    purpose: ストーリーエディタの現在フォーカス状態を示すフラグ
+    stateful: true
+    dependencies: []
+    extension_points: []
+notes: OSのフォーカスとUnityエディタのゲームビューのフォーカスが同期しない問題を回避するためのハックとして使用され、ストーリーエディタの埋め込みWebView操作中にゲームビュー内のキーボード入力をミュートする目的で使われる。
+confidence: high

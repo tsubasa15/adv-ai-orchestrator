@@ -1,0 +1,21 @@
+file: Runtime/Actor/Generic/GenericCharacter.cs
+symbols:
+  - name: GenericCharacter
+    kind: class
+    purpose: GenericCharacterBehaviourコンポーネントを介してキャラクターの外観・視線方向・リップシンクを制御するアクター実装
+    stateful: true
+    dependencies:
+      - GenericCharacterBehaviour
+      - CharacterMetadata
+      - ICharacterActor
+      - Commands.LipSync.IReceiver
+      - GenericActor<GenericCharacterBehaviour, CharacterMetadata>
+      - CharacterLipSyncer
+      - CharacterLookDirection
+      - EmbeddedAppearanceLoader<GameObject>
+    extension_points:
+      - SetLookDirection (protected virtual): 視線方向設定時の動作をオーバーライド可能
+      - LookDirectionToRotation (protected virtual): 視線方向からQuaternion回転への変換ロジックをオーバーライド可能
+      - ICharacterActor / IReceiver: インターフェース実装による外部システムとの連携ポイント
+notes: 視線方向変更時にBehaviour.TransformByLookDirectionがtrueの場合、Tweenによる回転アニメーションまたはSetBehaviourRotationによる即時設定を分岐する。リップシンク制御は内部のCharacterLipSyncerに委譲し、AllowLipSyncで同期の有効無効を切り替える。OnLookDirectionChangedイベントは設定時に必ず発行される。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Engine/IStatefulService.cs
+symbols:
+  - name: IStatefulService<TState>
+    kind: interface
+    purpose: 永続状態を保持し、StateMapを用いてセーブ/ロードを行うエンジンサービスのインターフェース
+    stateful: true
+    dependencies: [IEngineService, StateMap, Awaitable]
+    extension_points: [SaveServiceStateメソッドの実装, LoadServiceStateメソッドの実装]
+notes: TState型パラメータはStateMapを継承する必要がある。LoadServiceStateは非同期処理（Awaitable）を返す。
+confidence: high

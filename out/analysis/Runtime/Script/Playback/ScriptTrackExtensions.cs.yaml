@@ -1,0 +1,18 @@
+file: Runtime/Script/Playback/ScriptTrackExtensions.cs
+symbols:
+  - name: ScriptTrackExtensions
+    kind: class
+    purpose: IScriptTrackの拡張メソッドを提供し、スクリプトの読み込み・再生・再開・コマンド実行を一元化する
+    stateful: false
+    dependencies:
+      - IScriptTrack
+      - Engine
+      - IScriptLoader
+      - IScriptManager
+      - Script
+      - Command
+      - Compiler
+      - ListPool
+    extension_points: []
+notes: 一時コマンドのコンパイル結果を静的辞書でキャッシュする。Engineのサービスレジストリに依存してIScriptLoaderとIScriptManagerを取得する。ラベル名の先頭プレフィックス処理やListPoolによるGC回避などの実装詳細が含まれる。
+confidence: high

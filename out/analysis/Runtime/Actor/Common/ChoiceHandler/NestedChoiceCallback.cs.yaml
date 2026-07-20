@@ -1,0 +1,12 @@
+file: Runtime/Actor/Common/ChoiceHandler/NestedChoiceCallback.cs
+symbols:
+  - name: NestedChoiceCallback
+    kind: struct
+    purpose: Choiceのネストコールバックの設定情報を保持する
+    stateful: false
+    dependencies:
+      - PlaybackSpot
+      - IScriptTrack
+    extension_points: []
+notes: 実行ロジックを含まないデータ保持用の単純な構造体。フィールドはpublicで直接アクセス可能。
+confidence: high

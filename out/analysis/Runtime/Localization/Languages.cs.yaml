@@ -1,0 +1,10 @@
+file: Runtime/Localization/Languages.cs
+symbols:
+  - name: Languages
+    kind: class
+    purpose: 言語タグと表示名のマッピング、および設定された言語リストの取得・検索を提供する静的ユーティリティクラス
+    stateful: false
+    dependencies: ["Language", "Engine", "LocalizationConfiguration", "Configuration"]
+    extension_points: []
+notes: configured プロパティはエンジン初期化状態に応じて設定ソースを切り替える。RFC5646_TAGS はハードコードされた静的辞書であり実行時変更不可。ContainsTag 等の検索メソッドは configured リストを逐次走査するため、言語数が多い場合はパフォーマンスに留意が必要。
+confidence: high

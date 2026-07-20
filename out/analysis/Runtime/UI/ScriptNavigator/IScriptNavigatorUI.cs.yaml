@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptNavigator/IScriptNavigatorUI.cs
+symbols:
+  - name: IScriptNavigatorUI
+    kind: interface
+    purpose: 利用可能なシナリオスクリプトリソースのナビゲーションを提供する
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: []
+notes: 実装メンバーを持たないインターフェースであり、IManagedUIを継承してUI管理の共通契約を定義している。
+confidence: high

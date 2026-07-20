@@ -1,0 +1,10 @@
+file: Runtime/Actor/Transient/TransientUITextPrinter.cs
+symbols:
+  - name: TransientUITextPrinter
+    kind: class
+    purpose: 外部でライフサイクルを管理する一時的なテキスト表示アクター。UITextPrinterPanelをバックエンドとして使用し、表示状態やメッセージの更新を内部ラッパーに委譲する。
+    stateful: true
+    dependencies: [TransientTextPrinter, UITextPrinterPanel, Awaitable, Tween, PrintedMessage, MessageTemplate, ILocalizationManager, Engine, ObjectUtils]
+    extension_points: [PrinterPanel (virtual property), UI (virtual property), InitializeTransientActor (override method), UIPrinter (nested class)]
+notes: [DefaultExecutionOrder(-1)]によりPrinterPanelのAwakeより先に初期化されるよう調整されている。InitializeTransientActor()でUIラッパーとパネルを明示的に初期化し、SetActiveで制御する。ILocalizationManagerのロケール変更イベントを内部UIPrinterで購読している。
+confidence: high

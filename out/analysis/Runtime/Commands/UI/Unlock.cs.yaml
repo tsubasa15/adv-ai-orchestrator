@@ -1,0 +1,10 @@
+file: Runtime/Commands/UI/Unlock.cs
+symbols:
+  - name: Unlock
+    kind: class
+    purpose: 指定されたIDのアンロック可能アイテムを解放状態にするコマンド
+    stateful: false
+    dependencies: [IUnlockableManager, IStateManager, Command, StringParameter]
+    extension_points: [IUnlockableManagerおよびIStateManagerのサービス差し替え, Commandクラスの継承によるExecuteのオーバーライド]
+notes: Idパラメータに"*"を指定すると登録済み全アイテムを解放する。解放状態はIStateManager経由でグローバルステートに自動保存される。
+confidence: high

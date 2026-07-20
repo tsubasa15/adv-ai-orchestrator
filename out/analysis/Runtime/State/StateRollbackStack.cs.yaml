@@ -1,0 +1,10 @@
+file: Runtime/State/StateRollbackStack.cs
+symbols:
+  - name: StateRollbackStack
+    kind: class
+    purpose: 有限サイズのドロップアウトスタックとしてGameStateMapを管理し、ゲーム状態の巻き戻し（ロールバック）機能を提供する
+    stateful: true
+    dependencies: [GameStateMap, LinkedList<T>, Action<T>, Predicate<T>, JsonUtility, Mathf]
+    extension_points: [コンストラクタのonDropコールバック, ToJsonのfilter引数, OverrideFromJsonの@foreach引数, Pop/PopExhaustiveのpredicate引数]
+notes: LinkedListを使用しているため、PredicateによるPop処理は先頭から順に要素を削除するまでループするため計算量に注意。JSONシリアライズはUnityのJsonUtilityに依存し、内部クラスSerializedStackでラップしてシリアライズ対象を制御している。容量超過時にonDropコールバックが呼び出される。
+confidence: high

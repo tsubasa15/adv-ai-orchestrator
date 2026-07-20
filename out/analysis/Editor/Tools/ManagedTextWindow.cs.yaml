@@ -1,0 +1,10 @@
+file: Editor/Tools/ManagedTextWindow.cs
+symbols:
+  - name: ManagedTextWindow
+    kind: class
+    purpose: Naninovelの管理対象テキストドキュメントを生成・更新するためのUnityエディタウィンドウ
+    stateful: true
+    dependencies: [EditorWindow, Configuration, ManagedTextConfiguration, ManagedTextRecord, ManagedTextDocument, ManagedTextUtils, Assets, Engine, Languages, PlayerPrefs, ManagedTextPaths, ActorMetadata, IActor, ITextPrinterActor, IChoiceHandlerActor]
+    extension_points: [OutputPathプロパティ（protectedのため継承で上書き可能）, 設定クラス（ManagedTextConfiguration, UIConfiguration等）によるパスプレフィックスの外部定義, ManagedTextPathsによるドキュメントパスのルーティング]
+notes: 既存のテキストファイルと新規レコードを比較して差分更新を行う。PlayerPrefsで出力パスを永続化。生成中はisWorkingフラグで並列実行を防止。
+confidence: high

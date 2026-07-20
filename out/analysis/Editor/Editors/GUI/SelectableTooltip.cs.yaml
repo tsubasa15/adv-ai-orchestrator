@@ -1,0 +1,10 @@
+file: Editor/Editors/GUI/SelectableTooltip.cs
+symbols:
+  - name: SelectableTooltip
+    kind: class
+    purpose: エディタ用GUIユーティリティ。選択可能なテキストラベルとオプションのツールチップを描画する
+    stateful: false
+    dependencies: [EditorGUILayout, GUILayoutUtility, EditorGUI, GUIStyles, GUIContent]
+    extension_points: []
+notes: ラベルのクリック・選択時に発生する例外をtry-catchで無視している。上下にEditorGUILayout.Space()で余白を確保する。
+confidence: high

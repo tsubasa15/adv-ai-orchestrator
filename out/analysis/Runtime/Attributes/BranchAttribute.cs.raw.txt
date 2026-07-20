@@ -1,0 +1,12 @@
+file: Runtime/Attributes/BranchAttribute.cs
+symbols:
+  - name: BranchAttribute
+    kind: class
+    purpose: コマンド実行によるスクリプト再生フローの分岐情報を外部ツールに提供するための属性
+    stateful: false
+    dependencies:
+      - Attribute
+      - BranchTraits
+    extension_points: []
+notes: [Conditional("UNITY_EDITOR")] によりエディタ環境でのみコンパイルされ、ランタイム実行には影響しない。Inherited=falseにより継承を禁止。
+confidence: high

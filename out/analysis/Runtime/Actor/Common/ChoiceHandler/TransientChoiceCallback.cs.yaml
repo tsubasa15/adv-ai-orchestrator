@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/ChoiceHandler/TransientChoiceCallback.cs
+symbols:
+  - name: TransientChoiceCallback
+    kind: struct
+    purpose: 選択肢（Choice）のトランジエントコールバックを設定するための構成データ構造
+    stateful: false
+    dependencies: [Naninovel.PlaybackOptions]
+    extension_points: []
+notes: シリアライズ可能な単純なデータ構造体であり、メソッドや状態管理を持たない。外部からの拡張・差し替えポイントは明示されていない。
+confidence: high

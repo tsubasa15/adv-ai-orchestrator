@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptableUI/ScriptableUIComponent.cs
+symbols:
+  - name: ScriptableUIComponent<T>
+    kind: class
+    purpose: 指定したUIBehaviour型コンポーネントの取得とキャッシュを管理するジェネリック抽象基底クラス
+    stateful: true
+    dependencies: [ScriptableUIBehaviour, UnityEngine.EventSystems.UIBehaviour]
+    extension_points: [UIComponentプロパティのvirtualオーバーライド, 抽象クラスとしての継承]
+notes: GetComponent<T>の結果をprivateフィールドでキャッシュし、同一インスタンス内での再取得を回避する。
+confidence: high

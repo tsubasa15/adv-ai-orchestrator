@@ -1,0 +1,55 @@
+file: Editor/Editors/ResourceHeaderEditor.cs
+symbols:
+  - name: ResourceHeaderEditor
+    kind: class
+    purpose: Unityインスペクタのヘッダーにリソース割り当てボタンを追加し、Naninovelリソースの登録・解除を管理するエディタ拡張
+    stateful: false
+    dependencies:
+      - UnityEditor.Editor
+      - Naninovel.Assets
+      - Naninovel.Addressables
+      - Naninovel.Configuration
+      - Naninovel.ActorImplementations
+      - Naninovel.UI.UITextPrinterPanel
+      - Naninovel.UI.ChoiceHandlerPanel
+      - Naninovel.UI.ChoiceHandlerButton
+      - Naninovel.UI.CustomUI
+      - Naninovel.GenericCharacterBehaviour
+      - Naninovel.GenericBackgroundBehaviour
+      - Naninovel.LayeredCharacterBehaviour
+      - Naninovel.LayeredBackgroundBehaviour
+      - Naninovel.Live2DController
+      - Naninovel.SpineController
+      - Naninovel.UIConfiguration
+      - Naninovel.ManagedTextConfiguration
+      - Naninovel.AudioConfiguration
+      - Naninovel.MoviesConfiguration
+      - Naninovel.SpawnConfiguration
+      - Naninovel.UnlockablesConfiguration
+      - Naninovel.CharactersConfiguration
+      - Naninovel.BackgroundsConfiguration
+      - Naninovel.TextPrintersConfiguration
+      - Naninovel.ChoiceHandlersConfiguration
+    extension_points:
+      - Configurationクラスによるデフォルトパスプレフィックスのカスタマイズ
+      - ActorImplementationタイプへのResourcesAttributeによる複数リソース許可設定
+      - プリプロセッサディレクティブ(NANINOVEL_ENABLE_SPINE, NANINOVEL_ENABLE_LIVE2D, SPRITE_DICING_AVAILABLE)による機能の有効化
+    notes: ConditionalWeakTableを使用してEditorインスタンスごとのコンテキストを管理し、GCで自動クリーンアップされる。ヘッダー内のボタン位置はGUILayoutUtility.GetRectで推定している。
+    confidence: high
+  - name: TargetKind
+    kind: enum
+    purpose: インスペクタ対象のリソース種別を列挙する
+    stateful: false
+    dependencies: []
+    extension_points: []
+    notes: プリプロセッサディレクティブに応じてLive2D/Spineの項目が条件付きで定義される可能性があるが、コード上は常に定義されている。
+    confidence: high
+  - name: Context
+    kind: class
+    purpose: インスペクタ描画時のメニュー状態・ラベル・プレハブ判定情報を保持する
+    stateful: true
+    dependencies:
+      - UnityEditor.GenericMenu
+    extension_points: []
+    notes: ResourceHeaderEditorの静的フィールドとConditionalWeakTableを通じて管理される。
+    confidence: high

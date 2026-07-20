@@ -1,0 +1,26 @@
+file: Runtime/Commands/Visuals/SpawnShake.cs
+symbols:
+  - name: SpawnShake
+    kind: class
+    purpose: 指定したアクター（キャラクター、背景、テキストプリンター）またはメインカメラにシェイク視覚効果を適用するコマンド
+    stateful: true
+    dependencies:
+      - SpawnEffect
+      - StringParameter
+      - IntegerParameter
+      - BooleanParameter
+      - DecimalParameter
+      - StringListParameter
+      - ExecutionContext
+      - Awaitable
+      - ITextPrinterManager
+      - IActorManager
+      - ICharacterManager
+      - IBackgroundManager
+      - Engine
+    extension_points:
+      - ResolvePath() メソッド（protected virtual）
+      - 継承元 SpawnEffect の Execute, GetSpawnParameters, Path, DestroyWhen などのオーバーライド
+      - 公開フィールドによるパラメータ値のシリアライズ・ランタイム変更
+notes: Camera キーワードでメインカメラを指定可能。count:0 と count:-1 はそれぞれ loop! と !loop の使用を警告。アクター未ロード時でも例外をスローせず安全にパスを解決する。
+confidence: high

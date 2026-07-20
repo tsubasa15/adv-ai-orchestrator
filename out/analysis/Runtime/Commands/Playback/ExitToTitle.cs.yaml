@@ -1,0 +1,10 @@
+file: Runtime/Commands/Playback/ExitToTitle.cs
+symbols:
+  - name: ExitToTitle
+    kind: class
+    purpose: エンジン状態をリセットし、タイトルスクリプトの再生を開始する
+    stateful: false
+    dependencies: [Command, Engine, IScriptPlayer, IStateManager, LoadingScreen, TitleScreen, ExecutionContext]
+    extension_points: [Executeメソッドのオーバーライド, Engine.GetServiceOrErrによるサービス解決, player.Configuration.ShowLoadingUIによる設定分岐]
+notes: using句でLoadingScreenを管理し、タイトル画面遷移完了時に自動閉鎖する。TitleScreen.Enabledプロパティでタイトル画面の有効無効を判定し、無効時は何もしない。@titleエイリアスでコマンド呼び出し可能。
+confidence: high

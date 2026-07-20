@@ -1,0 +1,20 @@
+file: Runtime/UI/TextPrinter/FloatingTextPrinterPanel.cs
+symbols:
+  - name: FloatingTextPrinterPanel
+    kind: class
+    purpose: 作者キャラクターに追従・固定し、キャンバス溢れや視線方向に応じてパネル内容の反転・位置調整を行うUIテキストプリンターパネル
+    stateful: true
+    dependencies:
+      - RevealableTextPrinterPanel
+      - IActorAnchor
+      - ActorAnchors
+      - MessageAuthor
+      - CharacterLookDirection
+      - RectTransform
+    extension_points:
+      - virtualプロパティによる設定値の上書き (XGrow, YGrow, FlipContent, FlipToFit, HideWithAuthor, HideOnAuthorMove, AnchorToAuthor, LookWithAuthor, ContentDirty, LookFlipped, FlippedX, FlippedY, Anchor, 各AnchorId)
+      - virtualメソッドによる動作ロジックの差し替え (LateUpdate, OnDestroy, SetMessageAuthor, TrackContentChanges, HandleAuthorVisibilityChanged, HandleAuthorPositionChanged, HandleAuthorLookDirectionChanged, HandleAnchorPositionChanged, HandleContentDirty, SetAnchor, GetPreferredAnchor, GetPreferredFlip, GetContentOverflow, SetContentFlip)
+      - シリアライズフィールドによるエディタ/ランタイム設定
+      - 親クラスRevealableTextPrinterPanelの継承とオーバーライド
+notes: LateUpdate内でContentDirtyフラグを用いたバッチ更新パターンを採用。AnchorToAuthorを基準に8方向のAnchorIdを動的生成し、GetPreferredAnchorでフォールバックチェーンを構築。反転判定はキャンバス溢れチェック(GetContentOverflow)と作者の視線方向(LookFlipped)の両方を考慮。AuthorCharaのイベント購読/解除をSetMessageAuthorとOnDestroyで厳密に管理。
+confidence: high

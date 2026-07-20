@@ -1,0 +1,20 @@
+file: Editor/Editors/Settings/TextPrintersSettings.cs
+symbols:
+  - name: TextPrintersSettings
+    kind: class
+    purpose: テキストプリンターのリソース管理および設定エディター
+    stateful: true
+    dependencies:
+      - OrthoActorManagerSettings
+      - TextPrintersConfiguration
+      - ITextPrinterActor
+      - TextPrinterMetadata
+      - MetadataEditor
+      - TextPrinterMetadataEditor
+      - MenuPath
+    extension_points:
+      - HelpUri (protected override)
+      - ResourcesSelectionTooltip (protected override)
+      - MetadataEditor (protected override)
+notes: ベースクラス OrthoActorManagerSettings を継承し、Unity エディター上のテキストプリンターリソース管理ウィンドウを制御する。EditedActorId および Configuration を参照するため内部状態を保持する。GetTooltip は static メソッドとして UI 用のヘルプテキストを生成する。
+confidence: high

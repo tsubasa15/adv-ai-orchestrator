@@ -1,0 +1,22 @@
+file: Editor/Script/ScriptImporter.cs
+symbols:
+  - name: ScriptImporter
+    kind: class
+    purpose: Naninovelの.naniスクリプトファイルをUnityアセットとして読み込み、BOM除去・パス解決・コンパイルして登録する
+    stateful: false
+    dependencies:
+      - ScriptedImporter
+      - AssetImportContext
+      - Configuration
+      - ScriptsConfiguration
+      - BuildProcessor
+      - ResourcesBuilder
+      - PackagePath
+      - ScriptPathResolver
+      - Compiler
+    extension_points:
+      - Configuration.GetOrDefault<ScriptsConfiguration>()による設定変更
+      - BuildProcessor.Buildingフラグによるビルド時/エディタ時の動作分岐
+      - ScriptPathResolver.RootUriによるルートパス設定
+notes: Unityエディタが自動付与するUTF-8 BOMを除去する処理(PurgeBom)を実装。コンパイル結果はNotEditableフラグ付きで登録され、ビルド時とエディタ時でルートパスが切り替わる。
+confidence: high

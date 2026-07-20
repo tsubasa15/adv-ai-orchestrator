@@ -1,0 +1,21 @@
+file: Runtime/Script/Playback/PlaybackEvents.cs
+symbols:
+  - name: PlaybackEvents
+    kind: class
+    purpose: Unityイベント経由でIScriptPlayerの再生状態や制御APIを外部公開し、エンジンライフサイクルに合わせてイベントを購読・解放するMonoBehaviourコンポーネント
+    stateful: true
+    dependencies:
+      - Engine
+      - IScriptPlayer
+      - IScriptTrack
+      - UnityEvents
+      - BoolUnityEvent
+      - StringUnityEvent
+    extension_points:
+      - protected virtual void HandlePlay(IScriptTrack track)
+      - protected virtual void HandleStop(IScriptTrack track)
+      - protected virtual void HandleAwaitInput(IScriptTrack track)
+      - protected override void HandleEngineInitialized()
+      - protected override void HandleEngineDestroyed()
+notes: Engine.TryGetService<IScriptPlayer>でサービスを取得し、OnPlay/OnStop/OnAwaitInput/OnAutoPlay/OnSkipイベントを内部ハンドラにバインドしている。HandleEngineInitializedで購読、HandleEngineDestroyedでServiceAvailableをfalseにするが、明示的なイベント解除は記載されていない（Unityコンポーネントの破棄時またはEngineのライフサイクル管理に依存）。
+confidence: high

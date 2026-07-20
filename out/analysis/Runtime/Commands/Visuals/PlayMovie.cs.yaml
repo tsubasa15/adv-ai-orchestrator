@@ -1,0 +1,26 @@
+file: Runtime/Commands/Visuals/PlayMovie.cs
+symbols:
+  - name: PlayMovie
+    kind: class
+    purpose: 指定された動画リソースを再生し、画面フェードと対話ブロックを制御するコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - Command.IPreloadable
+      - IMoviePlayer
+      - IUIManager
+      - IMovieUI
+      - StringParameter
+      - DecimalParameter
+      - BooleanParameter
+      - InteractionBlocker
+      - ExecutionContext
+      - Engine
+    extension_points:
+      - Player プロパティ (virtual)
+      - PreloadResources メソッド (virtual)
+      - ReleaseResources メソッド (virtual)
+      - Execute メソッド (override)
+      - Player.Configuration.FadeDuration (設定値の参照)
+notes: 動画再生中は while ループでフレーム待機し、BlockInteraction が true の場合は InteractionBlocker で入力ブロックを行う。Duration が未指定の場合、Player の設定値をフォールバックとして使用する。
+confidence: high

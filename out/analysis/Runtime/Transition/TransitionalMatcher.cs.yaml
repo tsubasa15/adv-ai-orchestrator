@@ -1,0 +1,16 @@
+file: Runtime/Transition/TransitionalMatcher.cs
+symbols:
+  - name: TransitionalMatcher
+    kind: class
+    purpose: カメラのスケール調整係数を計算・適用するためのマッチャー
+    stateful: true
+    dependencies:
+      - CameraMatcher
+      - ICameraManager
+      - Vector2
+      - Object
+    extension_points:
+      - TryGetReferenceSize (protected override)
+      - ApplyScale (protected override)
+notes: 親クラスCameraMatcherのTryGetCameraSizeとEvaluateScaleFactorを呼び出してスケール係数を計算し、ApplyScaleでScaleプロパティに格納する。ReferenceSizeは外部から設定可能な基準サイズ。
+confidence: high

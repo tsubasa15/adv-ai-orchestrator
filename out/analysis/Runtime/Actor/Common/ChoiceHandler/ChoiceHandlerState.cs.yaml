@@ -1,0 +1,18 @@
+file: Runtime/Actor/Common/ChoiceHandler/ChoiceHandlerState.cs
+symbols:
+  - name: ChoiceHandlerState
+    kind: class
+    purpose: IChoiceHandlerActorの選択肢状態をシリアライズして保存・復元するアクターステート
+    stateful: true
+    dependencies:
+      - ActorState<IChoiceHandlerActor>
+      - IChoiceHandlerActor
+      - Choice
+      - Engine
+      - IChoiceHandlerManager
+    extension_points:
+      - OverwriteFromActor (基底クラスからのオーバーライド、アクターから状態を読み取る処理の拡張)
+      - ApplyToActor (基底クラスからのオーバーライド、状態をアクターに適用する処理の拡張)
+      - IChoiceHandlerManager (Engineのサービスロケーター経由で取得される外部サービス、実装の差し替えが可能)
+notes: シリアライズフィールドchoicesはセーブデータや状態管理に使用される。ApplyToActorでは既存選択肢の破棄と新規選択肢のリソース読み込み・登録を非同期で実行し、選択肢のボタンパスが存在する場合は事前にローディングを行う。
+confidence: high

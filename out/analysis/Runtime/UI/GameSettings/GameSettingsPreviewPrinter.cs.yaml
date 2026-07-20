@@ -1,0 +1,24 @@
+file: Runtime/UI/GameSettings/GameSettingsPreviewPrinter.cs
+symbols:
+  - name: GameSettingsPreviewPrinter
+    kind: class
+    purpose: ゲーム設定プレビューのテキスト表示を時間差で再現・制御するUIコンポーネント
+    stateful: true
+    dependencies:
+      - ScriptableUIBehaviour
+      - IRevealableText
+      - TextRevealer
+      - ITextPrinterManager
+      - IScriptPlayer
+      - IManagedUI
+      - Engine
+      - Graphic
+    extension_points:
+      - RevealableText プロパティ (virtual getter)
+      - StartPrinting メソッド (virtual)
+      - RevealTextOverTime メソッド (virtual)
+      - HandleRootVisibilityChanged メソッド (virtual)
+      - GetDelayForText メソッド (virtual)
+      - revealableText シリアライズフィールド (インスペクタから設定可能)
+notes: IRevealableTextインターフェースを実装したGraphicコンポーネントをInspectorから設定する必要がある。親UIの表示状態変化に連動してテキストの表示開始/キャンセルを行う。非同期処理にはCancellationTokenによる制御とAsync.NextFrameを使用。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/UI/Title/ITitleUI.cs
+symbols:
+  - name: ITitleUI
+    kind: interface
+    purpose: タイトル画面のUI要素（新規開始、継続、終了）を定義する
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: [ITitleUIインターフェースの実装]
+notes: 実装メンバーを一切持たない空のインターフェース。IManagedUIを継承しているのみ。
+confidence: high

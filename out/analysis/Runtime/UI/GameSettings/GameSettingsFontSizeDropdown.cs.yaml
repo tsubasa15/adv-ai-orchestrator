@@ -1,0 +1,19 @@
+file: Runtime/UI/GameSettings/GameSettingsFontSizeDropdown.cs
+symbols:
+  - name: GameSettingsFontSizeDropdown
+    kind: class
+    purpose: ゲームのフォントサイズを選択するドロップダウンUIの制御とロケール変更時の再初期化
+    stateful: true
+    dependencies:
+      - ScriptableDropdown
+      - IUIManager
+      - ILocalizationManager
+      - Engine
+      - UIComponent
+      - LocaleChangedArgs
+      - ManagedTextAttribute
+    extension_points:
+      - InitializeOptions: 選択肢の生成とUIComponentへの反映ロジックをオーバーライド可能
+      - HandleLocaleChanged: ロケール変更イベント発生時の処理をオーバーライド可能
+    notes: defaultSizeIndexが選択された場合、IUIManager.FontSizeには-1が設定されデフォルトサイズを意味する。UIComponent.optionsのインデックス有効性をチェックし、無効な場合はEngine.Failで例外をスローする。
+    confidence: high

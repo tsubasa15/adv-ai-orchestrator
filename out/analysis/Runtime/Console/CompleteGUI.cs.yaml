@@ -1,0 +1,10 @@
+file: Runtime/Console/CompleteGUI.cs
+symbols:
+  - name: CompleteGUI
+    kind: class
+    purpose: コンソールコマンドの自動補完UIを描画・入力処理する
+    stateful: true
+    dependencies: [CommandDatabase, ConsoleGUI, MethodInfo, GUI, Event, KeyCode]
+    extension_points: []
+notes: 内部静的クラスであり外部からの継承・差し替え不可。Tabキー押下時は補完リストの先頭のみを適用する。UnityのIMGUIに直接依存しており、refパラメータで入力文字列を直接書き換える。
+confidence: high

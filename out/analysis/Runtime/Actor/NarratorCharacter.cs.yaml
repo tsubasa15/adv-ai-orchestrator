@@ -1,0 +1,24 @@
+file: Runtime/Actor/NarratorCharacter.cs
+symbols:
+  - name: NarratorCharacter
+    kind: class
+    purpose: シーン上に視覚的表現を持たないナレーターキャラクターの状態管理とイベント通知を行うICharacterActor実装
+    stateful: true
+    dependencies:
+      - ICharacterActor
+      - ActorResourcesAttribute
+      - CharacterMetadata
+      - CharacterLookDirection
+      - Tween
+      - Transition
+      - AsyncToken
+      - Awaitable
+      - UnityEngine.Vector3
+      - UnityEngine.Quaternion
+      - UnityEngine.Color
+    extension_points:
+      - ICharacterActorインターフェースの実装による外部差し替え
+      - 公開イベント(OnAppearanceChanged等)による外部状態監視
+      - 公開プロパティセットによる外部状態変更
+notes: コンストラクタのCharacterMetadata引数とChange*メソッドのTween/Transition/AsyncToken引数がコード上で未使用。アニメーションやトランジションを処理せず、状態の即時反映と同期イベント通知のみを行う。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Localization/LocalizableTextHolder.cs
+symbols:
+  - name: LocalizableTextHolder
+    kind: struct
+    purpose: ローカライズテキストの参照に関連するリソースとコンテキストを保持し、依存関係の追跡を可能にする不変の値型
+    stateful: false
+    dependencies: [LocalizableTextPart]
+    extension_points: []
+notes: readonly structであり不変性を持つ。Holderはobject型で多様な依存元を許容。依存関係の追跡にはテキストIDまたは再生位置の組み合わせを使用。
+confidence: high

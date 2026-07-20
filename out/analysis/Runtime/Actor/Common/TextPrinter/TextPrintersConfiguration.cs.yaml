@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/TextPrinter/TextPrintersConfiguration.cs
+symbols:
+  - name: TextPrintersConfiguration
+    kind: class
+    purpose: テキストプリンターアクターのデフォルト設定とメタデータマッピングを管理するプロジェクト設定用構成クラス
+    stateful: false
+    dependencies: ["OrthoActorManagerConfiguration", "TextPrinterMetadata", "ActorPose", "ActorMetadataMap", "UITextPrinter"]
+    extension_points: ["DefaultActorMetadata プロパティのオーバーライド", "ActorMetadataMap プロパティのオーバーライド", "GetSharedPose<TState> メソッドのオーバーライド", "Metadata ディクショナリによるカスタムプリンターIDとメタデータの追加", "DefaultPrinterId によるデフォルトプリンターの変更", "[EditInProjectSettings] 属性によるUnityプロジェクト設定での可視化と編集"]
+notes: UITextPrinterのAssemblyQualifiedNameをハードコードしてデフォルトメタデータを生成している。コンストラクタで親クラスのZ軸関連設定を明示的に0に初期化している。
+confidence: high

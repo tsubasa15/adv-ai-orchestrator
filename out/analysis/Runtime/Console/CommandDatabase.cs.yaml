@@ -1,0 +1,17 @@
+file: Runtime/Console/CommandDatabase.cs
+symbols:
+  - name: CommandDatabase
+    kind: class
+    purpose: コンソールコマンドの登録と反射による実行を管理する静的データベース
+    stateful: true
+    dependencies:
+      - System.Collections.Generic.IReadOnlyDictionary
+      - System.Collections.Generic.Dictionary
+      - System.Reflection.MethodInfo
+      - UnityEngine.Debug
+      - ConsoleCommandAttribute
+      - System.Globalization.CultureInfo
+    extension_points:
+      - RegisterCommandsメソッドの引数にDictionary<string, MethodInfo>を渡すことで、リフレクションスキャンを回避してコマンドリストを直接差し替え可能
+notes: 引数の型変換にConvert.ChangeTypeを使用しているため、複雑な型やカスタムパーサーには非対応。ExecuteCommandは静的メソッドの呼び出しのみを想定している（Invokeの第一引数がnull）。RegisterCommandsは初回実行時に全アセンブリのスキャンを行うため、初期化タイミングに注意が必要。
+confidence: high

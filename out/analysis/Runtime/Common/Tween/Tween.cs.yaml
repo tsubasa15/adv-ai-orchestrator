@@ -1,0 +1,14 @@
+file: Runtime/Common/Tween/Tween.cs
+symbols:
+  - name: Tween
+    kind: struct
+    purpose: アニメーション補間（トゥイーン）の共通プロパティを値型として保持する
+    stateful: false
+    dependencies:
+      - EasingType
+      - UnityEngine.Mathf
+      - System.HashCode
+      - System.IEquatable<Tween>
+    extension_points: []
+notes: Durationが0以下の場合Instantがtrueになる。EqualsメソッドはInstantフィールドを比較対象から除外しているため、Instantが異なる場合でも等値とみなされる。
+confidence: high

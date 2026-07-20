@@ -1,0 +1,25 @@
+file: Runtime/Commands/Text/AppendText.cs
+symbols:
+  - name: AppendText
+    kind: class
+    purpose: 指定されたテキストをテキストプリンターに即時追加し、表示効果なしで表示するコマンド
+    stateful: false
+    dependencies:
+      - PrinterCommand
+      - Command.IPreloadable
+      - Command.ILocalizable
+      - LocalizableTextParameter
+      - StringParameter
+      - IUIManager
+      - UI.IBacklogUI
+      - ExecutionContext
+      - Engine
+    extension_points:
+      - AssignedPrinterId (override property)
+      - AssignedAuthorId (override property)
+      - UIManager (virtual property)
+      - PreloadResources (override method)
+      - ReleaseResources (override method)
+      - Execute (override method)
+notes: Executeメソッド内でprinter.RevealProgressを1fに設定することで即時表示を実現。IUIManager経由でUI.IBacklogUIにメッセージを追加し、バックログUIを更新する。IPreloadableとILocalizableを実装しており、リソース管理とローカライズ対応が組み込まれている。
+confidence: high

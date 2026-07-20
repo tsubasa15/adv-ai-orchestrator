@@ -1,0 +1,10 @@
+file: Runtime/Localization/ITextLocalizer.cs
+symbols:
+  - name: ITextLocalizer
+    kind: interface
+    purpose: LocalizableTextに関連付けられたローカライズ文字列の解決とリソース管理を行う
+    stateful: false
+    dependencies: [IEngineService, LocalizableText, Awaitable]
+    extension_points: [IEngineServiceによるサービスライフサイクル管理, Load/Hold/Release/Resolveメソッドの実装によるローカライズ解決ロジックの差し替え]
+notes: Resolveメソッドは使用前にLoadを呼び出す必要がある。Awaitableはファイル内で定義されていない外部型。
+confidence: high

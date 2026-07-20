@@ -1,0 +1,10 @@
+file: Runtime/Actor/DicedSprite/DicedSpriteCharacter.cs
+symbols:
+  - name: DicedSpriteCharacter
+    kind: class
+    purpose: SpriteDicing拡張機能を使用したキャラクターアクターの表現
+    stateful: true
+    dependencies: [ICharacterActor, DicedSpriteActor<CharacterMetadata>, TransitionalRenderer, CharacterLookDirection, Awaitable, Tween, AsyncToken, EmbeddedAppearanceLoader<DicedSpriteAtlas>, CharacterMetadata]
+    extension_points: [ICharacterActorインターフェース, OnLookDirectionChangedイベント, LookDirectionプロパティ, ChangeLookDirectionメソッド]
+notes: #if SPRITE_DICING_AVAILABLE で条件コンパイルされており、SpriteDicingパッケージが有効な場合のみ使用可能。TransitionalRendererを介して視線方向の変更とトゥイーンアニメーションを処理する。
+confidence: high

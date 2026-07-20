@@ -1,0 +1,10 @@
+file: Editor/Editors/Settings/ActorManagerSettings.cs
+symbols:
+  - name: ActorManagerSettings<TConfig, TActor, TMeta>
+    kind: class
+    purpose: 抽象クラス。アクターマネージャー設定アセットのUnityエディタUIを構築し、メタデータ編集とリソース管理を統合する。
+    stateful: true
+    dependencies: ["Configuration", "IActor", "ActorMetadata", "ResourcefulSettings<TConfig>", "MetadataMapEditor", "MetadataEditor<TActor, TMeta>", "ActorRecord<TMeta>", "ActorImplementations", "AssetsEditor", "SerializedProperty", "VisualElement", "GUIContent", "EditorGUILayout", "EditorGUI", "GUIStyles", "AssetDatabase"]
+    extension_points: ["MetadataEditor (abstract property)", "MetadataMapPropertyName (virtual)", "DefaultMetadataPropertyName (virtual)", "LockedActorIds (virtual)", "AllowMultipleResources (virtual)", "ResourcesTypeConstraint (override)", "ResourcesPrefix (override)", "ResourcesGroup (override)", "SingleResourcePath (override)", "DrawMetaEditor (virtual)", "HandleMetadataElementModified (virtual)"]
+notes: 派生先で抽象プロパティMetadataEditorの実装が必須。ActorRecordが存在する場合はメタデータエディタが読み取り専用になる。リソースパスの生成はAllowMultipleResourcesの値に応じて動的に切り替わる。
+confidence: high

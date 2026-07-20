@@ -1,0 +1,10 @@
+file: Runtime/Transition/BlurFilter.cs
+symbols:
+  - name: BlurFilter
+    kind: class
+    purpose: RenderTextureにガウスブラー効果を適用するフィルタ
+    stateful: true
+    dependencies: [RenderTexture, Material, Shader, Graphics, Texture, HideFlags, IDisposable, ObjectUtils]
+    extension_points: []
+notes: 独自の非表示シェーダー(Hidden/Naninovel/BlurFilter)を使用し、Graphics.Blitによるping-pong方式で複数回のブラー処理を実行する。一時RenderTextureの生成と解放を明示的に行い、IDisposableを実装してMaterialの破棄を管理している。ObjectUtilsはNaninovel内部のユーティリティクラスを参照している。
+confidence: high

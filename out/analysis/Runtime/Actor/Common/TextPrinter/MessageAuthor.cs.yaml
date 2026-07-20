@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/TextPrinter/MessageAuthor.cs
+symbols:
+  - name: MessageAuthor
+    kind: struct
+    purpose: メッセージの著者（アクターIDと表示ラベル）を保持するデータ構造
+    stateful: false
+    dependencies: [LocalizableText]
+    extension_points: []
+notes: IEquatable<MessageAuthor>を実装し、値比較を定義している。ラベルのEqualsを直接呼び出しておりnull安全性は考慮されていない。[SerializeField]属性によりUnityインスペクタでのシリアライズ対象となる。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Actor/Common/IActor.cs
+symbols:
+  - name: IActor
+    kind: interface
+    purpose: シーン上のアクターの状態管理とアニメーション変更を提供するインターフェース
+    stateful: false
+    dependencies: [Awaitable, Tween, Transition, AsyncToken, Vector3, Quaternion, Color]
+    extension_points: [IActorインターフェースの実装]
+notes: 同期プロパティと非同期アニメーション変更メソッドを併せ持つ。IActorManagerによってInitializeが一度呼び出される。状態変更時にOn*Changedイベントが発火する。
+confidence: high

@@ -1,0 +1,19 @@
+file: Runtime/Commands/Actors/HideAllCharacters.cs
+symbols:
+  - name: HideAllCharacters
+    kind: class
+    purpose: シーン上の表示されているすべてのキャラクターアクターを非表示にするコマンド
+    stateful: false
+    dependencies:
+      - Command
+      - ExecutionContext
+      - ICharacterManager
+      - Tween
+      - Async
+      - DecimalParameter
+      - BooleanParameter
+    extension_points:
+      - Hide メソッド (protected virtual)
+      - Duration, Lazy, Wait パラメータの値設定
+notes: 非表示処理は ICharacterManager を経由して実行され、Tween を用いてアニメーション制御される。Lazy パラメータが true の場合、Tween の complete フラグが false になるためアニメーションが即時完了しない。
+confidence: high

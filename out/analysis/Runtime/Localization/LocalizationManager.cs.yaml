@@ -1,0 +1,30 @@
+file: Runtime/Localization/LocalizationManager.cs
+symbols:
+  - name: LocalizationManager
+    kind: class
+    purpose: 言語ローカライゼーションの管理、ロケール切替、利用可能ロケールの取得、およびサービス状態の永続化
+    stateful: true
+    dependencies:
+      - ILocalizationManager
+      - IStatefulService<SettingsStateMap>
+      - LocalizationConfiguration
+      - IResourceProvider
+      - IResourceProviderManager
+      - LocaleChangedArgs
+      - InteractionBlocker
+      - Languages
+      - Engine
+      - SettingsStateMap
+    extension_points:
+      - Configuration (virtual property)
+      - SelectedLocale (virtual property)
+      - AvailableLocales (protected virtual property)
+      - Providers (protected virtual property)
+      - InitializeService / ResetService / DestroyService (virtual methods)
+      - SaveServiceState / LoadServiceState (virtual methods)
+      - CollectAvailableLocales / LocaleAvailable / SelectLocale (virtual methods)
+      - AddChangeLocaleTask / RemoveChangeLocaleTask (virtual methods)
+      - RetrieveAvailableLocales / GetDefaultLocale / TryMapSystemLocale (protected virtual methods)
+      - ILocalizationManager & IStatefulService<SettingsStateMap> interface implementation
+notes: SelectLocaleはInteractionBlockerで変更タスクをブロックし、優先度順に実行する。RetrieveAvailableLocalesはリソースプロバイダ内のフォルダ名をRFC5646タグとして解析する。TryMapSystemLocaleはUnityのApplication.systemLanguageをLanguagesタグにマッピングする。Settingsクラスはシリアライズ対象で状態保存に使用される。
+confidence: high

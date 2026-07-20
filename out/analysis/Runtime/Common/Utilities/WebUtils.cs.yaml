@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/WebUtils.cs
+symbols:
+  - name: WebUtils
+    kind: class
+    purpose: Web関連のユーティリティ機能（MIMEタイプからAudioTypeへの変換、URL開封、WebGL用JSインポート）を提供する
+    stateful: false
+    dependencies: [UnityEngine.AudioType, UnityEngine.Application]
+    extension_points: []
+notes: WebGL環境（UNITY_WEBGL && !UNITY_EDITOR）でのみ有効なexternメソッド（SyncFs, OpenWindow）が存在する。クラスはstaticであり、拡張や差し替えは不可能。
+confidence: high

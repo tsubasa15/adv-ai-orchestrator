@@ -1,0 +1,30 @@
+file: Editor/Tools/LocalizationWindow.cs
+symbols:
+  - name: LocalizationWindow
+    kind: class
+    purpose: Naninovelプロジェクトのローカライズドキュメントを生成・管理するためのUnityエディタウィンドウ
+    stateful: true
+    dependencies:
+      - EditorWindow
+      - Configuration
+      - LocalizationConfiguration
+      - ManagedTextConfiguration
+      - Languages
+      - Compiler
+      - ScriptLocalizer
+      - ManagedTextLocalizer
+      - ManagedTextUtils
+      - AssetDatabase
+      - EditorUtility
+      - PathUtils
+      - Engine
+      - EditorUtils
+    extension_points:
+      - LocalizationConfiguration (設定値による動作変更)
+      - ManagedTextConfiguration (設定値による動作変更)
+      - Languages (言語タグ・名前の解決)
+      - Compiler.Symbols (コンパイラシンボルの注入)
+      - ScriptLocalizer / ManagedTextLocalizer (ローカライズ処理の実装)
+      - ManagedTextUtils (テキストの解析・シリアライズ処理)
+    notes: PlayerPrefsを使用してエディタ設定を永続化。ソーススクリプト(.nani)または既存のローカライズドキュメント(.txt)のどちらを基に生成するかで処理分岐。生成完了後にAssetDatabase.Refresh()とSaveAssets()を実行。単語数はコメントベースの簡易計算。
+    confidence: high

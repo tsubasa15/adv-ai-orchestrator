@@ -1,0 +1,10 @@
+file: Runtime/UI/Loading/ILoadingUI.cs
+symbols:
+  - name: ILoadingUI
+    kind: interface
+    purpose: ゲーム読み込み時に表示されるUI要素の契約定義
+    stateful: false
+    dependencies: [IManagedUI]
+    extension_points: []
+notes: IManagedUIを継承する空のインターフェース。DIコンテナ経由での実装差し替えを目的とした契約定義として使用される。
+confidence: high

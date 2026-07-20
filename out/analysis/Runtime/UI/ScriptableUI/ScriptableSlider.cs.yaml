@@ -1,0 +1,10 @@
+file: Runtime/UI/ScriptableUI/ScriptableSlider.cs
+symbols:
+  - name: ScriptableSlider
+    kind: class
+    purpose: Slider UIコンポーネントの制御と値変更イベントの公開
+    stateful: true
+    dependencies: [ScriptableUIControl<Slider>, UnityEngine.UI.Slider, System.Action<float>]
+    extension_points: [BindUIEvents (protected override), UnbindUIEvents (protected override), OnValueChanged (protected virtual)]
+notes: OnValueChangedはデフォルトで空実装だが派生クラスでオーバーライド可能。BindUIEvents/UnbindUIEvents内でUIComponentのイベント購読・解除を処理し、OnSliderValueChangedイベントとして外部公開している。
+confidence: high

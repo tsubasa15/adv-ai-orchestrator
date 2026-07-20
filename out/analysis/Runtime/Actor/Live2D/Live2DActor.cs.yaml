@@ -1,0 +1,32 @@
+file: Runtime/Actor/Live2D/Live2DActor.cs
+symbols:
+  - name: Live2DActor<TMeta>
+    kind: class
+    purpose: Live2Dモデルを表現するための抽象アクター基底クラス
+    stateful: true
+    dependencies:
+      - MonoBehaviourActor<TMeta>
+      - Blur.IBlurable
+      - OrthoActorMetadata
+      - Live2DController
+      - TransitionalRenderer
+      - Live2DDrawer
+      - LocalizableResourceLoader<GameObject>
+      - Engine
+    extension_points:
+      - Controllerプロパティ（virtual）
+      - Rendererプロパティ（virtual）
+      - Drawerプロパティ（virtual）
+      - Blurメソッド（virtual）
+      - SetAppearanceメソッド（virtual）
+      - SetVisibilityメソッド（virtual）
+      - DrawLive2Dメソッド（virtual）
+      - InitializeControllerメソッド（virtual）
+      - 親クラスMonoBehaviourActor<TMeta>のvirtual/overrideメンバー
+    notes: |
+      - #if NANINOVEL_ENABLE_LIVE2Dで条件コンパイルされる
+      - 毎フレームEngine.Behaviour.OnUpdateでDrawLive2Dを呼び出し、DrawerからRendererへ描画
+      - Appearance文字列にカンマが含まれる場合、分割してController.SetAppearanceを個別に呼び出す
+      - SetVisibilityは非同期のChangeVisibilityをForget()で呼び出すため、同期的に状態のみ更新しフェードは別スレッド/キューで処理される
+      - TintColorのalpha値はVisible状態に応じてRenderer.TintColor.aと同期される
+    confidence: high

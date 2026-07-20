@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/SpriteUtils.cs
+symbols:
+  - name: SpriteUtils
+    kind: class
+    purpose: SpriteRendererの透明度操作とSpriteの頂点矩形計算を行うユーティリティ
+    stateful: false
+    dependencies: [SpriteRenderer, Sprite, Vector2, Rect, Mathf, Debug, System.Linq]
+    extension_points: []
+notes: 静的クラスであり拡張メソッドとして機能を提供する。Mathf.Approximatelyによる浮動小数点比較とDebug.Assertによるnullチェックを採用。GetVerticesRectはメッシュ頂点の生データから矩形を算出するため、スプライトのピボット位置やオフセットは考慮されない。
+confidence: high

@@ -1,0 +1,22 @@
+file: Runtime/Actor/Common/Character/CharacterEvents.cs
+symbols:
+  - name: CharacterEvents
+    kind: class
+    purpose: ICharacterManagerのAPIをUnityEventにルーティングし、キャラクターの状態変化や操作をUnityイベントとして公開するMonoBehaviourコンポーネント
+    stateful: true
+    dependencies:
+      - ICharacterManager
+      - Engine
+      - UnityEvents
+      - BoolUnityEvent
+      - StringUnityEvent
+      - Vector3UnityEvent
+      - QuaternionUnityEvent
+      - ColorUnityEvent
+      - IntUnityEvent
+      - CharacterLookDirection
+    extension_points:
+      - HandleActorAdded(string id) メソッド (protected virtual)
+      - HandleActorRemoved(string id) メソッド (protected virtual)
+    notes: Engine.TryGetService経由でICharacterManagerを取得し、キャラクターIDに紐づく状態変化イベントを購読・公開する。アクションメソッドは非同期でキャラクターの表示/非表示/外観/位置/スケール/回転/ tint/視線方向を変更する。
+    confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Common/Utilities/PathUtils.cs
+symbols:
+  - name: PathUtils
+    kind: class
+    purpose: パス文字列の正規化とUnityプロジェクト内パスの絶対パス・アセットパス間変換
+    stateful: false
+    dependencies: [System.IO.Path, UnityEngine.Application, System.Collections.Generic.IList<T>]
+    extension_points: []
+notes: 静的ユーティリティクラスであり、外部状態に依存しないがApplication.dataPathにランタイム依存する。null引数のハンドリングは実装されていない。StartsWithOrdinalおよびGetBeforeLastは本ファイル外で定義された拡張メソッドに依存している。
+confidence: high

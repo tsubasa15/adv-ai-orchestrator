@@ -1,0 +1,10 @@
+file: Runtime/Common/Tween/QuaternionTween.cs
+symbols:
+  - name: QuaternionTween
+    kind: struct
+    purpose: 回転（Quaternion）の補間計算を実行し、結果をコールバックで通知するTween構造体
+    stateful: false
+    dependencies: [ITweenValue, Tween, Quaternion, EasingType, Action<Quaternion>]
+    extension_points: [ITweenValueインターフェースによる実装差し替え, コンストラクタ経由のonTweenコールバック注入, Tween.Propsアクセサ]
+notes: readonly structとして不変性を保証。補間方式はEasingType.Linearか否かでQuaternion.LerpとSlerpを自動切り替え。外部状態を保持せず純粋な計算と通知のみを行う。
+confidence: high

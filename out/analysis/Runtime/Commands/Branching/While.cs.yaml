@@ -1,0 +1,10 @@
+file: Runtime/Commands/Branching/While.cs
+symbols:
+  - name: While
+    kind: class
+    purpose: 指定された条件式がtrueの間、ネストされたスクリプトブロックをループ実行するコマンド
+    stateful: false
+    dependencies: [Command, Command.INestedHost, StringParameter, ScriptPlaylist, ExpressionEvaluator, Awaitable, ExecutionContext, Async]
+    extension_points: [Command.GetNextPlaybackIndex (virtual), Command.Execute (virtual), Command.INestedHost インターフェース, Expression パラメータ]
+notes: Executeメソッドは即時完了を返し、ループ制御はGetNextPlaybackIndexとScriptPlaylistのインデックス管理に完全に委譲されている。if/unlessパラメータは非推奨であり警告を出力するのみ。
+confidence: high

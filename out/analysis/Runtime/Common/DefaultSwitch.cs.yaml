@@ -1,0 +1,16 @@
+file: Runtime/Common/DefaultSwitch.cs
+symbols:
+  - name: DefaultSwitch
+    kind: enum
+    purpose: ブール値スイッチのデフォルト/未定義状態を表現する列挙体
+    stateful: false
+    dependencies: []
+    extension_points: []
+  - name: DefaultSwitchExtensions
+    kind: class
+    purpose: DefaultSwitch列挙体をbool値に解決する拡張メソッドを提供する
+    stateful: false
+    dependencies: [DefaultSwitch]
+    extension_points: []
+notes: 拡張メソッドはstaticクラスで定義されており外部からの継承やオーバーライドは不可能。列挙体の値に応じてboolを返す単純なパターンマッチングのみを実装。
+confidence: high

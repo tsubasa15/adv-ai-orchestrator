@@ -1,0 +1,10 @@
+file: Runtime/UI/Toast/IToastUI.cs
+symbols:
+  - name: IToastUI
+    kind: interface
+    purpose: 自己消滅するポップアップ通知（トースト）を表示するためのUIインターフェース
+    stateful: false
+    dependencies: [IManagedUI, LocalizableText]
+    extension_points: [IManagedUIベースの実装, Showメソッドの実装]
+notes: 表示テキスト、外観バリアント、表示時間の3パラメータを受け取り、指定時間経過後に自動で非表示になる仕様。パラメータはデフォルト値が適用可能。
+confidence: high

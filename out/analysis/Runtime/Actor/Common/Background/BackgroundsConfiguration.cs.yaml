@@ -1,0 +1,17 @@
+file: Runtime/Actor/Common/Background/BackgroundsConfiguration.cs
+symbols:
+  - name: BackgroundsConfiguration
+    kind: class
+    purpose: 背景アクターのメタデータと共有ポーズを定義する設定クラス
+    stateful: false
+    dependencies:
+      - OrthoActorManagerConfiguration<BackgroundMetadata>
+      - BackgroundMetadata
+      - ActorMetadataMap<BackgroundMetadata>
+      - ActorPose<TState>
+    extension_points:
+      - DefaultActorMetadata (override property)
+      - ActorMetadataMap (override property)
+      - GetSharedPose<TState> (protected override method)
+notes: DefaultMetadataとMetadataは背景生成時のメタデータデフォルト値と個別IDごとの値を定義する。SharedPosesは背景間で共有されるポーズを定義し、[@back]コマンドで参照可能。GetSharedPoseはジェネリックキャストを伴う検索処理を行う。
+confidence: high

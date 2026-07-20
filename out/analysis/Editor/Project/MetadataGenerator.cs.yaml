@@ -1,0 +1,36 @@
+file: Editor/Project/MetadataGenerator.cs
+symbols:
+  - name: MetadataGenerator
+    kind: class
+    purpose: プロジェクトのメタデータ（コマンド、定数、リソース、アクター、変数、関数など）を生成し、外部ツール向けに出力する
+    stateful: false
+    dependencies:
+      - IMetadataProvider
+      - DefaultMetadataProvider
+      - Naninovel.Metadata.Command
+      - Naninovel.Metadata.Actor
+      - Naninovel.Metadata.Constant
+      - Naninovel.Metadata.Resource
+      - Naninovel.Metadata.Function
+      - Naninovel.Metadata.Parameter
+      - Naninovel.Metadata.Documentation
+      - Naninovel.Metadata.ValueType
+      - Naninovel.Metadata.ValueContainerType
+      - Naninovel.Metadata.Nest
+      - Naninovel.Metadata.Branch
+      - Naninovel.Command
+      - Naninovel.CommandGroups
+      - Naninovel.Compiler
+      - Naninovel.Configuration
+      - Naninovel.Assets
+      - Naninovel.Pool.ListPool
+      - Naninovel.Pool.SetPool
+      - Naninovel.Attributes.ConstantContextAttribute
+      - Naninovel.Attributes.ParameterContextAttribute
+      - Naninovel.Attributes.DocAttribute
+      - Naninovel.Attributes.Command.IgnoreAttribute
+      - Naninovel.Attributes.Command.AliasAttribute
+      - Naninovel.Attributes.Command.GroupAttribute
+      - Naninovel.Configs.CharactersConfiguration
+      - Naninovel.Configs.BackgroundsConfiguration
+      - Naninovel

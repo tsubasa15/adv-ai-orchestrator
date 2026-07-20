@@ -1,0 +1,10 @@
+file: Runtime/Common/Collections/IntRange.cs
+symbols:
+  - name: IntRange
+    kind: struct
+    purpose: 整数の範囲（開始インデックスと終了インデックス）を表す値型
+    stateful: false
+    dependencies: [System, UnityEngine]
+    extension_points: []
+notes: [SerializeField]属性によりUnityエディタ上でシリアライズ可能だが、実行時は読み取り専用として振る舞う。GetHashCode内でフィールドを直接参照しているが、実行時に変更されないため安全。
+confidence: high

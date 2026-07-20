@@ -1,0 +1,23 @@
+file: Runtime/Actor/Common/Background/BackgroundEvents.cs
+symbols:
+  - name: BackgroundEvents
+    kind: class
+    purpose: IBackgroundManagerのAPIと内部イベントをUnityEvent形式にラップし、ビジュアルスクリプティングやUIから背景の表示・非表示・プロパティ変更を操作・監視するためのコンポーネント
+    stateful: true
+    dependencies:
+      - IBackgroundManager
+      - Engine
+      - UnityEvents
+      - BackgroundsConfiguration
+      - BoolUnityEvent
+      - StringUnityEvent
+      - Vector3UnityEvent
+      - QuaternionUnityEvent
+      - ColorUnityEvent
+    extension_points:
+      - HandleActorAdded (protected virtual): 背景アクター追加時のイベントハンドリングをオーバーライド可能
+      - HandleActorRemoved (protected virtual): 背景アクター削除時のイベントハンドリングをオーバーライド可能
+      - BackgroundId (public field): インスペクタから操作対象の背景IDを設定可能
+      - 各UnityEventフィールド (public): インスペクタからイベントリスナーを登録可能
+notes: Engine.TryGetServiceでサービス取得を安全に行い、RentActorsでコレクション変更時の例外を回避している。アニメーション時間はmanager.Configuration.DefaultDurationを参照する。
+confidence: high

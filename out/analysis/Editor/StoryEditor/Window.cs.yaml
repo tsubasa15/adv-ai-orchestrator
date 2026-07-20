@@ -1,0 +1,24 @@
+file: Editor/StoryEditor/Window.cs
+symbols:
+  - name: Window
+    kind: class
+    purpose: エディタウィンドウとしてStory Editorアプリをホストし、初期化・終了管理、ウィンドウサイズとネイティブビューの同期、プラットフォーム制限とドメインリロード警告を行う
+    stateful: true
+    dependencies:
+      - EditorWindow
+      - ILogger
+      - UnityLogger
+      - VisualElement
+      - StoryEditor
+      - StoryEditorState
+      - Engine
+      - GUIContents
+      - EditorUtils
+      - Native
+      - Application
+      - RuntimeInformation
+      - Resources
+      - EditorGUILayout
+    extension_points: []
+notes: Updateメソッド内でForget(logger)により非同期初期化を実行。OnGUIでドメインリロード有効時に警告を表示し処理を中断。DockWithInspectorはOSとCPUアーキテクチャに応じて実行を制限。Nativeクラス経由でネイティブビューの表示状態とサイズを同期。
+confidence: high

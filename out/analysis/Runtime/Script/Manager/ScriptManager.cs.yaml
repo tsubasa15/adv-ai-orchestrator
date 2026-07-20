@@ -1,0 +1,10 @@
+file: Runtime/Script/Manager/ScriptManager.cs
+symbols:
+  - name: ScriptManager
+    kind: class
+    purpose: スクリプトの読み込み・管理、トランジエントスクリプトの操作、エンドポイントの解決・シリアライズ、およびサービス状態の保存・復元を担当する
+    stateful: true
+    dependencies: ["IScriptManager", "IStatefulService<GameStateMap>", "ScriptsConfiguration", "IResourceProviderManager", "IResourceLoader<Script>", "ResourceLoader<Script>", "EndpointResolver", "EndpointSerializer", "TransientScriptProvider", "Endpoint", "Compiler", "ProjectStats"]
+    extension_points: ["virtual プロパティ (Configuration, ScriptLoader, ExternalScriptLoader, Providers, AvailableScriptPaths, Resolver, Serializer, Transients, Loader, ExternalLoader)", "virtual メソッド (InitializeService, ResetService, DestroyService, SaveServiceState, LoadServiceState, AddTransientScript, RemoveTransientScript, HasTransientScript, ResolveEndpoint, SerializeEndpoint)", "IScriptManager および IStatefulService<GameStateMap> インターフェース実装による差し替え", "コンストラクタ引数による ScriptsConfiguration と IResourceProviderManager の注入"]
+notes: GameState はトランジエントスクリプトの状態のみを保持するシリアライズ対象の内部クラス。Loader と ExternalLoader は InitializeService で動的に初期化され、DestroyService で ReleaseAll される。Resolver と Serializer は Compiler.Symbols に依存して初期化される。
+confidence: high

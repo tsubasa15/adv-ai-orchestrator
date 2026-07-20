@@ -1,0 +1,13 @@
+file: Runtime/Script/Compilation/Models/Parameter/RawValuePart.cs
+symbols:
+  - name: RawValuePart
+    kind: struct
+    purpose: ICommandParameterの未解析値を構成する断片（識別子、プレーンテキスト、式）をシリアライズ可能な構造体として表現する
+    stateful: true
+    dependencies:
+      - Naninovel.Error
+      - Naninovel.Symbols
+      - Naninovel.ParameterValuePartKind
+    extension_points: []
+notes: Unityのシリアライズ制約によりインターフェースではなく構造体で実装されている。Kindプロパティはフィールドの値に基づいて動的に評価され、プロパティアクセス時にKindと一致しない場合はErrorをスローする。EqualsとGetHashCodeは3つのフィールドの完全一致で定義されている。
+confidence: high

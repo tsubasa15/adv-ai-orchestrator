@@ -1,0 +1,21 @@
+file: Runtime/UI/TextReveal/RevealableText.cs
+symbols:
+  - name: RevealableText
+    kind: class
+    purpose: テキストの段階的な表示（リーブル）を制御し、進捗状態と確認要求を管理するUIコンポーネント
+    stateful: true
+    dependencies:
+      - NaninovelTMProText
+      - IRevealableText
+      - IRevealInfo
+      - RevealState
+      - TextRevealEffect
+      - TMP_Text
+      - AsyncToken
+    extension_points:
+      - virtualプロパティ: RevealInfo, Text, TextColor, RevealProgress
+      - virtualメソッド: RevealNextChars, GetLastRevealedCharPosition, GetLastRevealedChar, RequestConfirmation, ResolveConfirmation, SetTextValue, GetRevealProgress, SetRevealProgress, GetNextRevealable, TryGetCharInfo, GetLastOnDisplayedPage, GetPreviousNonRuby, GetNextNonRuby
+      - protected virtualフィールド/プロパティ: RevealState, ConfirmationRequests, TMPText, LastCharIndex, LastRevealedCharIndex, RevealRubyInstantly
+      - シリアライズフィールド: continueOnClick, revealRubyInstantly (インスペクタ設定)
+notes: テキスト変更時にForceMeshUpdateを呼び出して進捗計算の正確性を確保。Ruby(furigana)タグ付き文字の表示制御や右から左へのテキスト対応を実装。TextRevealEffectからの確認要求をHashSetで管理し、ページ送りなどの完了条件を処理。
+confidence: high

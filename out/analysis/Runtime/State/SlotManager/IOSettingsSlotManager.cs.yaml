@@ -1,0 +1,20 @@
+file: Runtime/State/SlotManager/IOSettingsSlotManager.cs
+symbols:
+  - name: IOSettingsSlotManager
+    kind: class
+    purpose: 設定状態のセーブスロット管理
+    stateful: true
+    dependencies:
+      - IOSaveSlotManager<SettingsStateMap>
+      - SettingsStateMap
+      - StateConfiguration
+      - PathUtils
+      - System.IO.Directory
+      - System.IO.SearchOption
+    extension_points:
+      - SaveDataPath (protected override)
+      - Extension (protected override)
+      - Binary (protected override)
+      - AnySaveExists (public override)
+notes: 親クラスIOSaveSlotManagerのパス・拡張子・バイナリフラグ・存在確認メソッドをオーバーライド。StateConfigurationからデフォルトスロットIDを取得し、PathUtilsでパスを正規化して保存先を決定する。
+confidence: high

@@ -1,0 +1,14 @@
+file: Runtime/Transition/Transition.cs
+symbols:
+  - name: Transition
+    kind: struct
+    purpose: トランジション（画面遷移）のエフェクト情報を表す不変の値型
+    stateful: false
+    dependencies:
+      - Vector4
+      - Texture
+      - TransitionUtils
+      - IEquatable<Transition>
+    extension_points: []
+notes: TransitionType.Custom がコメントで言及されているが、このファイル内では定義されていない。Parameters はデフォルト値を TransitionUtils から取得する。readonly struct として設計されており、値型として安全にコピー・比較可能。
+confidence: high

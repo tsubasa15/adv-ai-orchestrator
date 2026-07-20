@@ -1,0 +1,34 @@
+file: Runtime/Actor/Sprite/SpriteActor.cs
+symbols:
+  - name: SpriteActor<TMeta>
+    kind: class
+    purpose: スプライトアクターの外見テクスチャ管理、表示/非表示制御、ぼかし処理を担う抽象クラス
+    stateful: true
+    dependencies:
+      - MonoBehaviourActor<TMeta>
+      - Blur.IBlurable
+      - OrthoActorMetadata
+      - TransitionalRenderer
+      - StandaloneAppearanceLoader<Texture2D>
+      - Texture2D
+      - Tween
+      - Transition
+      - AsyncToken
+      - Resource<Texture2D>
+      - Engine
+    extension_points:
+      - AppearanceLoader (protected virtual property)
+      - TransitionalRenderer (protected virtual property)
+      - Blur (virtual method)
+      - ChangeAppearance (override method)
+      - ChangeVisibility (override method)
+      - SetAppearance (protected virtual method)
+      - SetVisibility (protected virtual method)
+      - LoadAppearance (protected virtual method)
+      - LoadDefaultAppearance (protected virtual method)
+      - LocateDefaultAppearance (protected virtual method)
+      - ApplyTextureSettings (protected virtual method)
+      - HandleAppearanceLocalized (protected virtual method)
+      - GetMissingTexture (protected virtual method)
+notes: 外見変更は非同期で実行され、TransitionalRendererを介してトランジション処理される。同時変更時の競合防止としてbase.Appearanceの値をチェックし、古いリソースをReleaseする。デフォルト外見の検索順序は「Actor ID名」→「Default」→「最初のリソース」の順。テクスチャ読み込み失敗時は128x128の赤色プレースホルダーをキャッシュして返す。
+confidence: high

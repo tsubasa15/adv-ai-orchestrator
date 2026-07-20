@@ -1,0 +1,10 @@
+file: Editor/Script/ScriptPathRefresher.cs
+symbols:
+  - name: ScriptPathRefresher
+    kind: class
+    purpose: プロジェクト内のScriptアセットのリソースパスを更新し、存在しないレコードを削除するエディタ用ユーティリティ
+    stateful: true
+    dependencies: [ScriptPathResolver, PackagePath, Assets, ScriptsConfiguration, AssetDatabase, EditorUtility]
+    extension_points: []
+notes: 静的フィールドguidsが宣言されているがメソッド内でローカル変数として再宣言されており実際には使用されていない。RefreshAllはEditorUtilityのプログレスバーをfinallyブロックで確実に破棄する。
+confidence: high

@@ -1,0 +1,18 @@
+file: Runtime/Actor/Transient/TransientChoiceHandler.cs
+symbols:
+  - name: TransientChoiceHandler
+    kind: class
+    purpose: 外部でライフサイクルを管理される一時的な選択肢ハンドラーアクター
+    stateful: true
+    dependencies:
+      - TransientActor<IChoiceHandlerManager, ChoiceHandlerMetadata>
+      - IChoiceHandlerActor
+      - Choice
+      - IChoiceHandlerManager
+      - ChoiceHandlerMetadata
+    extension_points:
+      - virtualイベント: OnChoiceAdded, OnChoiceRemoved, OnChoiceHandled
+      - virtualプロパティ: Choices
+      - virtualメソッド: AddChoice, RemoveChoice, HandleChoice, CollectChoices, FindChoice
+notes: 親クラスTransientActor経由で外部にライフサイクルを委譲。[ActorResources(null, false)]によりリソース自動管理を無効化。選択肢の追加・削除・処理・収集・検索を内部List<Choice>で管理し、対応イベントを通知する。
+confidence: high

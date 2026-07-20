@@ -1,0 +1,16 @@
+file: Runtime/UI/GameSettings/GameSettingsBgmVolumeSlider.cs
+symbols:
+  - name: GameSettingsBgmVolumeSlider
+    kind: class
+    purpose: BGM音量を制御するUIスライダー。AudioManagerのBGM音量を取得・設定し、スライダー値の変化を反映させる
+    stateful: true
+    dependencies:
+      - ScriptableSlider
+      - IAudioManager
+      - Engine
+    extension_points:
+      - Awake (protected override)
+      - Start (protected override)
+      - OnValueChanged (protected override)
+notes: UIComponentは親クラスまたはUnityコンポーネントから継承されたプロパティ。Engine.GetServiceOrErrは依存解決に失敗時に例外をスローする。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/Camera/AspectMatchMode.cs
+symbols:
+  - name: AspectMatchMode
+    kind: enum
+    purpose: カメラサイズのアスペクト比マッチングモードを制御する
+    stateful: false
+    dependencies: []
+    extension_points: []
+notes: 単純な列挙型であり、外部依存や拡張ポイントを持たない。カメラの表示領域調整（クロップ、フィット、カスタム比率、無効化）のフラグとして使用される。
+confidence: high

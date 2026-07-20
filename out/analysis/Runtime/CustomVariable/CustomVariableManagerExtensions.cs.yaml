@@ -1,0 +1,10 @@
+file: Runtime/CustomVariable/CustomVariableManagerExtensions.cs
+symbols:
+  - name: CustomVariableManagerExtensions
+    kind: class
+    purpose: ICustomVariableManagerの拡張メソッドを提供し、変数の取得・設定・スコープ判定を簡素化する
+    stateful: false
+    dependencies: [ICustomVariableManager, CustomVariableValue, CustomVariableValueType, CustomVariableScope, CustomVariablesConfiguration, UnsafeUtility, Mathf]
+    extension_points: [ICustomVariableManagerインターフェースの実装による動作変更, CustomVariablesConfiguration.GlobalPrefixによるグローバル変数名プレフィックスの設定]
+notes: UnsafeUtility.Asを使用してゼロコピーでプリミティブ型へキャストしている。TrySetVariableValueはint/float/decimal/doubleをすべてfloatに変換して保存する。変数名の大文字小文字区別はマネージャー側に委譲されている。
+confidence: high

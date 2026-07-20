@@ -1,0 +1,16 @@
+file: Runtime/State/SlotManager/TransientSaveSlotManager.cs
+symbols:
+  - name: TransientSaveSlotManager
+    kind: abstract class
+    purpose: メモリ上のセーブスロットデータを管理する抽象ベースクラス。永続化処理を含まない。
+    stateful: true
+    dependencies: [ISaveSlotManager, Action, ICollection, Error, Awaitable]
+    extension_points: [Loadingプロパティ(virtual), Savingプロパティ(virtual), InvokeOnBeforeSave/OnSaved/OnBeforeLoad/OnLoaded/OnBeforeDelete/OnDeleted/OnBeforeRename/OnRenamedメソッド(virtual), SaveSlotExists/AnySaveExists/CollectSlotIds/DeleteSaveSlot/RenameSaveSlotメソッド(abstract)]
+  - name: TransientSaveSlotManager<TData>
+    kind: class
+    purpose: ジェネリック型TDataのデータをDictionaryで管理し、同期/非同期のセーブロードAPIを提供する具象クラス。
+    stateful: true
+    dependencies: [TransientSaveSlotManager, ISaveSlotManager<TData>, Dictionary, Func, Error, Awaitable, Async]
+    extension_points: [DefaultFactoryプロパティ(setter公開), DataBySlotIdプロパティ(virtual), SaveSync/LoadSync/LoadOrDefaultSync/Save/Load/LoadOrDefault/SaveSlotExists/AnySaveExists/CollectSlotIds/DeleteSaveSlot/RenameSaveSlotメソッド(virtual/override)]
+notes: 実際のファイルI/Oや永続化を行わずメモリ上のDictionaryのみでデータを保持するため、ユニットテストや一時データ管理に特化している。非同期APIは同期処理をラップして即時完了するAwaitableを返す。RenameSaveSlotは内部でSaveとDeleteを呼び出すため、関連イベントが連続して発火する点に注意が必要。DefaultFactoryによりデータ生成ロジックを外部から差し替え可能。
+confidence: high

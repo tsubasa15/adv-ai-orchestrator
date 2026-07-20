@@ -1,0 +1,10 @@
+file: Runtime/Commands/Branching/Else.cs
+symbols:
+  - name: Else
+    kind: class
+    purpose: 条件分岐ブロックのelse節の終端をマークし、条件不成立時の再生位置を次の分岐ブロックへスキップする
+    stateful: false
+    dependencies: [Command, Command.INestedHost, ScriptPlaylist, BeginIf, Awaitable, ExecutionContext]
+    extension_points: [Command.INestedHostインターフェースの実装, ShouldExecute/GetNextPlaybackIndex/Executeのオーバーライド, Branch属性によるBeginIf/Unlessとの構造的関連付け]
+notes: ShouldExecuteは常にtrueを返すが、Execute内では即時にBeginIf.ExitConditionalBlockへ処理を委譲し、自身は実行ロジックを持たない。Branch属性でネストとリターン特性を指定し、スクリプト再生時の条件分岐構造の終端マーカーとして動作する。
+confidence: high

@@ -1,0 +1,10 @@
+file: Editor/Project/PackagePath.cs
+symbols:
+  - name: PackagePath
+    kind: class
+    purpose: プロジェクト内のNaninovelパッケージ関連ディレクトリおよびリソースのパスを管理・提供
+    stateful: true
+    dependencies: [PathUtils, Application, ScenarioRootResolver, Error]
+    extension_points: []
+notes: 各パスは「beacon」ファイル（asmdefや特殊なデータファイル）の存在を検出することで特定し、見つからない場合はデフォルトディレクトリを自動生成する。キャッシュフィールドを使用してファイルシステムスキャンを最適化しており、Refreshメソッドでキャッシュをリセットできる。静的クラスであり外部からの拡張・差し替えは不可能。
+confidence: high

@@ -1,0 +1,10 @@
+file: Runtime/FX/ShakeCamera.cs
+symbols:
+  - name: ShakeCamera
+    kind: class
+    purpose: Naninovelのメインレンダリングカメラを揺らす
+    stateful: false
+    dependencies: [ShakeTransform, Engine, ICameraManager, Transform]
+    extension_points: [GetShakenTransform (protected override)]
+notes: ShakeTransformを継承し、揺らす対象のTransformを取得するGetShakenTransformメソッドをオーバーライドしている。ICameraManagerから取得したCameraコンポーネントの親Transformを揺らす対象として返す。
+confidence: high

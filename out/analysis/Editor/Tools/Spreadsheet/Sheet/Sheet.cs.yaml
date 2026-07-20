@@ -1,0 +1,10 @@
+file: Editor/Tools/Spreadsheet/Sheet/Sheet.cs
+symbols:
+  - name: Sheet
+    kind: struct
+    purpose: スプレッドシートの1シートを表す不変のデータ構造
+    stateful: false
+    dependencies: [SheetColumn, IReadOnlyList]
+    extension_points: []
+notes: readonly structとして定義されており、イミュータビリティが保証されている。コンストラクタで受け取った配列を直接保持しているため、配列自体の外部変更には影響を受ける可能性があるが、構造体自体は状態を持たない。
+confidence: high

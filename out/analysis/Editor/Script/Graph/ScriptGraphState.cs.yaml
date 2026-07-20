@@ -1,0 +1,10 @@
+file: Editor/Script/Graph/ScriptGraphState.cs
+symbols:
+  - name: ScriptGraphState
+    kind: class
+    purpose: ScriptGraphViewのシリアライズ可能な状態を保持するScriptableObject
+    stateful: true
+    dependencies: [ScriptableObject, ScriptGraphNodeState, PathUtils, PackagePath, AssetDatabase]
+    extension_points: []
+notes: LoadOrDefaultはEditor専用で、パッケージ生成データフォルダからアセットを読み込み、未作成時は新規作成・保存する。状態はNodesStateで一元管理される。
+confidence: high

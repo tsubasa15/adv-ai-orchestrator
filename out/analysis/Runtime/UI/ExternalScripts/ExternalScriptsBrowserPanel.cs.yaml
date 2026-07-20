@@ -1,0 +1,19 @@
+file: Runtime/UI/ExternalScripts/ExternalScriptsBrowserPanel.cs
+symbols:
+  - name: ExternalScriptsBrowserPanel
+    kind: class
+    purpose: 外部スクリプトのパス収集を処理するUIパネル
+    stateful: false
+    dependencies:
+      - NavigatorPanel
+      - IExternalScriptsUI
+      - ScriptManager
+      - ExternalScriptLoader
+      - Awaitable
+      - Async
+    extension_points:
+      - NavigatorPanel継承によるUI構造の拡張
+      - IExternalScriptsUIインターフェースの実装
+      - LocateAllScriptPathsメソッドのオーバーライド
+notes: ScriptManager.ExternalScriptLoader.CollectPathsを呼び出すのみで、実際のUI表示ロジックは親クラスに委譲している。非同期処理は即座に完了するAwaitableを返す。
+confidence: high

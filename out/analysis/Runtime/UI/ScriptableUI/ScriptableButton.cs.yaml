@@ -1,0 +1,16 @@
+file: Runtime/UI/ScriptableUI/ScriptableButton.cs
+symbols:
+  - name: ScriptableButton
+    kind: class
+    purpose: Unity UI ButtonをNaninovelのUIシステムに統合し、クリックイベントを公開するUIコントロール
+    stateful: true
+    dependencies:
+      - ScriptableUIControl<Button>
+      - UnityEngine.UI.Button
+      - System.Action
+    extension_points:
+      - OnButtonClick (protected virtual)
+      - BindUIEvents (protected override)
+      - UnbindUIEvents (protected override)
+notes: CanvasGroupプロパティは本ファイル内で宣言されていないが、親クラスまたは外部設定から参照されている。UIComponentはScriptableUIControl<Button>から継承されたButton型への参照と推測される。
+confidence: high

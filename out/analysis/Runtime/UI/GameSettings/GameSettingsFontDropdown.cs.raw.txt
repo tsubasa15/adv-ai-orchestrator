@@ -1,0 +1,23 @@
+file: Runtime/UI/GameSettings/GameSettingsFontDropdown.cs
+symbols:
+  - name: GameSettingsFontDropdown
+    kind: class
+    purpose: ゲーム設定UIのフォント選択ドロップダウンを管理し、ロケールに応じたフォントオプションの表示とUIマネージャーへの設定反映を行う
+    stateful: true
+    dependencies:
+      - ScriptableDropdown
+      - IUIManager
+      - ILocalizationManager
+      - ICommunityLocalization
+      - Engine
+      - UIComponent
+      - ListPool
+      - Error
+    extension_points:
+      - InitializeOptions: 仮想メソッド。ドロップダウンのオプション生成ロジックを拡張・上書き可能
+      - GetCurrentIndex: 仮想メソッド。現在選択されているフォントのインデックス取得ロジックを拡張・上書き可能
+      - HandleLocaleChanged: 仮想メソッド。ロケール変更時の処理を拡張・上書き可能
+      - uis.Configuration.FontOptions: IUIManager設定経由で表示するフォントオプションリストを外部から設定可能
+      - DefaultFontName: [ManagedText]属性によりNaninovelのテキストシステムでローカライズ・設定可能
+notes: ロケール変更時にドロップダウンのオプションを動的に再構築する。コミュニティローカライズ有効時やオプションが1つ以下の場合は親GameObjectを非表示にする。ListPoolを使用して文字列リストの割り当てを最適化している。現在のフォントインデックスが見つからない場合はErrorをスローする。
+confidence: high
